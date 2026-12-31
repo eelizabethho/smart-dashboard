@@ -179,7 +179,7 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
 .row{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:10px 0;border:0;border-top:1px solid #1d1d1f1a;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .row:hover b{color:var(--blue)}.row b{font-weight:600;overflow-wrap:anywhere}.row small{display:block;font-size:14px;color:var(--soft)}.row>span:last-child{flex:none;font-variant-numeric:tabular-nums}
 .cats{display:grid;gap:14px}.cats p{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-variant-numeric:tabular-nums}.cats .track{height:8px;margin-top:6px}
-.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:170px;margin-top:auto;font-size:13px;color:var(--soft);text-align:center}.flow div{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px}.flow span{display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid #1d1d1f2e}.flow i{width:min(18px,45%);border-radius:4px 4px 0 0;background:#b9d2fc}.flow i+i{background:var(--blue)}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:170px;margin-top:auto;font-size:13px;color:var(--soft);text-align:center}.flow div{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px}.flow span{display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--ghost)}.flow i{width:min(18px,45%);border-radius:4px 4px 0 0}.flow i,#p-finance .key .l1{background:color-mix(in srgb,var(--blue) 32%,var(--card))}.flow i+i{background:var(--blue)}
 @media(min-width:620px){#p-finance .two{grid-column:span 2}}
 div.row{cursor:default}div.row:hover b{color:inherit}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
@@ -703,7 +703,7 @@ function drawBank(rec,b,now,md,still){
  $('fflow').innerHTML=months.map(m=>`<div title="${esc(m.n)}: ${money(m.in)} in, ${money(m.out)} out"><span><i style="height:${Math.max(0,100*m.in/top)}%"></i><i style="height:${Math.max(0,100*m.out/top)}%"></i></span>${esc(m.n)}</div>`).join('')
  $('fnetw').textContent=`${money(bank.accounts.reduce((n,x)=>n+x.amount,0))} in total.`
  $('faccts').innerHTML=bank.accounts.map(x=>still(x.name,{cash:'Checking',savings:'Savings',card:'Credit card, owed',loan:'Loan, owed'}[x.type]||'Other',x.amount===null?'–':money(x.amount))).join('')
- const subs=rec.filter(x=>!x.bill).sort((x,y)=>x.d-y.d);$('fsubs-t').textContent=subs.length?`${money(subs.reduce((n,x)=>n+x.amount,0))} a month.`:''
+ const subs=rec.filter(x=>!x.bill).sort((x,y)=>x.d-y.d);$('fsubs-t').textContent=subs.length?`${money(subs.reduce((n,x)=>n+x.amount,0))} a month, estimated.`:''
  $('fsubs').innerHTML=subs.map(x=>still(x.name,'Next '+md(x.d),money(x.amount))).join('')||'<p style="color:var(--soft)">None found.</p>'}
 // a dialog stays open until its change is stored, so a failed save loses nothing
 async function fsave(box,fn){
