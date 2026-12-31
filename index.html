@@ -64,10 +64,11 @@ a{color:inherit;text-decoration:none}
 .next{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
 .next .day{font:600 clamp(110px,15vw,190px)/.85 -apple-system,"SF Pro Display",Inter,system-ui,sans-serif;letter-spacing:-.05em;margin:auto 0 14px -.04em}
 .next em,.strip em{font-style:normal;font-weight:600;color:#d70015}.k em{color:#ff6961}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:auto;text-align:center;font-size:13px;color:var(--soft)}
-.week div{height:110px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;margin-bottom:6px}
-.week i{height:22px;border-radius:7px;background:var(--blue)}.week i.no{height:4px;background:var(--ghost)}
-.week b{color:var(--ink)}
+.week{display:grid}.week>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid #1d1d1f1a}
+.week h3{font-size:14px;color:var(--soft);padding-top:8px}.week h3 b{display:block;font-size:24px;line-height:1.1;color:var(--ink)}.week .now h3,.week .now h3 b{color:var(--blue)}
+.week .it{display:block;width:100%;min-height:44px;padding:8px 10px;margin-bottom:6px;border:0;border-left:3px solid var(--c);border-radius:8px;background:#fff;font:inherit;font-size:15px;line-height:1.3;color:inherit;text-align:left;text-decoration:none;overflow-wrap:anywhere;cursor:pointer}
+.week .it:hover b{color:var(--blue)}.week .it b{display:block;font-weight:600}.week .it small,.week p{font-size:13px;color:var(--soft)}.week p{padding-top:12px}
+.fit{display:grid;gap:0 24px;margin-top:10px}
 .nums a{display:block;border-radius:32px}.nums a:hover section{filter:brightness(.97)}
 .strip h2{font-size:22px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .strip .day{font:600 92px/.9 -apple-system,"SF Pro Display",Inter,system-ui,sans-serif;letter-spacing:-.05em;margin:0 0 auto -.03em}
@@ -186,7 +187,9 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
  #dock label:hover{transform:none;background:#fff}#dock label:has(:checked):hover{background:var(--blue)}
  #dock span{bottom:auto;left:calc(100% + 16px)}
 }
-@media(min-width:1000px){.bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto minmax(200px,1fr)}.a{grid-area:1/1/3/3}.c{grid-area:1/3/2/5}}
+@media(min-width:620px){.fit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto minmax(200px,1fr)}.a{grid-area:1/1/3/3}.c{grid-area:1/3/2/5}#p-home .bento>:not(.a){grid-row:1/3}
+ .week{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.week>div{display:block;border:0;padding:0}.week h3{padding:0 0 10px}.week .it{padding:8px}.week p{padding-top:0}.fit{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1180px){
  :root{--s:234px}
  #dock{width:220px;padding:14px;gap:4px}
@@ -201,9 +204,10 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
 <main id="p-home">
  <header><h1 id="hi">Hello.</h1><p><b id="day" style="font-weight:600"></b><span id="now"></span></p></header>
  <div class="note" role="status"></div>
+ <section style="margin-bottom:12px"><h2>Your week. <span id="wcount"></span></h2><div class="week" id="week"></div>
+  <div id="wfit"><h3>Goals to fit in. <span>No set day.</span></h3><div class="fit" id="wgoals"></div></div></section>
  <div class="bento">
   <section class="a"><h2>Next up. <span id="when"></span></h2><div class="next" id="next"></div></section>
-  <section class="c"><h3>Next seven days. <span id="wcount"></span></h3><div class="week" id="week"></div></section>
   <section><h3>Today. <span id="tsub"></span></h3><div class="big" id="tnum" style="margin-top:auto">–</div></section>
   <a href="#goals" style="display:grid"><section><h3>Goals. <span id="ghome"></span></h3><div class="sq small" id="gmini" style="--n:14" aria-hidden="true"></div></section></a>
  </div>
@@ -221,8 +225,8 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
  <div class="note" role="status"></div>
  <div class="cal"><section><div id="grid"></div></section>
   <aside><section><h2 id="miniT"></h2><div class="mini" id="mini"></div></section><section><h2>My calendars</h2><div id="cals"></div></section></aside></div>
- <dialog id="ev" aria-label="Event"></dialog>
 </main>
+<dialog id="ev" aria-label="Event"></dialog>
 <main id="p-goals" hidden>
  <header><h1>Goals.</h1><p><b id="gstreak" style="font-weight:600"></b><span id="gtoday"></span></p></header>
  <div class="note" id="gnote" role="status" hidden></div>
@@ -354,12 +358,27 @@ function drawHome(){
  const now=new Date(),evs=(soon||[]).filter(e=>!e.hol),left=evs.filter(e=>e.e>now),top=left.find(e=>!e.all)||left[0]
  $('when').textContent=top?until(top):''
  $('next').innerHTML=!soon?'<p>Your next event will appear here.</p>':top?`<div class="day">${top.s.getDate()}</div><em>${esc(fmt(top.s,{weekday:'long'})+', '+fmt(top.s,{month:'long'}))}</em><h2 style="overflow-wrap:anywhere">${esc(top.t)}</h2><p style="color:var(--soft)">${esc([span(top),top.where].filter(Boolean).join(', '))}</p>`:'<p>Nothing in the next 30 days.</p>'
- const days=Array.from({length:7},(_,i)=>add(now,i)),per=days.map(d=>on(evs,d).length),total=evs.filter(e=>e.s<add(now,7)).length
- $('wcount').textContent=soon?`${total} event${total==1?'':'s'}.`:''
- $('week').innerHTML=days.map((d,i)=>`<span><div role="img" aria-label="${per[i]} events">${per[i]?'<i></i>'.repeat(Math.min(per[i],4)):'<i class="no"></i>'}</div>${esc(fmt(d,{weekday:'short'}))}<br><b>${d.getDate()}</b></span>`).join('')
- $('tnum').textContent=soon?per[0]:'–';$('tsub').textContent=soon?(per[0]==1?'Event.':'Events.'):''
+ const n=on(evs,day0(now)).length
+ $('tnum').textContent=soon?n:'–';$('tsub').textContent=soon?(n==1?'Event.':'Events.'):''
  const rest=left.filter(e=>e!=top).slice(0,12)
- $('strip').innerHTML=rest.map((e,i)=>`<section class="${i%2?'':'k'}"><em>${esc(fmt(e.s,{weekday:'short'})+', '+fmt(e.s,{month:'short'}))}</em><div class="day">${e.s.getDate()}</div><h2>${esc(e.t)}</h2><p>${esc(span(e))}</p></section>`).join('')||`<section><h2>${soon?'Nothing else soon.':'Events appear here.'}</h2></section>`}
+ $('strip').innerHTML=rest.map((e,i)=>`<section class="${i%2?'':'k'}"><em>${esc(fmt(e.s,{weekday:'short'})+', '+fmt(e.s,{month:'short'}))}</em><div class="day">${e.s.getDate()}</div><h2>${esc(e.t)}</h2><p>${esc(span(e))}</p></section>`).join('')||`<section><h2>${soon?'Nothing else soon.':'Events appear here.'}</h2></section>`
+ drawWeek()}
+// agenda:start
+// Seven days from today: events that are not over yet, and monthly bills on the day they are due.
+function agenda(evs,bills,now){
+ return Array.from({length:7},(_,i)=>{const d=add(now,i)
+  return{d,items:[...bills.filter(b=>same(due(b.day,now),d)).map(bill=>({bill})),...on(evs,d).filter(e=>e.e>now||e.s>=now).map(e=>({e}))]}})}
+// agenda:end
+let wevs=[]
+function drawWeek(){
+ const now=new Date(),days=agenda((soon||[]).filter(e=>!e.hol),(fitems||[]).filter(x=>x.kind=='bill'),now),md=d=>fmt(d,{month:'short',day:'numeric'});wevs=[]
+ $('wcount').textContent=`${md(days[0].d)} – ${md(days[6].d)}.`
+ $('week').innerHTML=days.map(({d,items},i)=>`<div class="${i?'':'now'}"><h3>${i?esc(fmt(d,{weekday:'short'})):'Today'} <b>${d.getDate()}</b></h3><div>${items.map(({e,bill})=>bill?`<a class="it" href="#finance" style="--c:var(--ink)"><b>Pay ${esc(bill.name)}</b><small>${money(bill.amount)} due</small></a>`
+  :`<button class="it" data-w="${wevs.push(e)-1}" style="--c:${e.c}"><b>${esc(e.t)}</b><small>${esc([e.all||e.s<d&&e.e>=add(d,1)?'All day':e.s<d?'Until '+clock(e.e):span(e),e.where].filter(Boolean).join(', '))}</small></button>`).join('')||`<p>${soon?i?'Nothing planned':'Nothing left today':'–'}</p>`}</div></div>`).join('')
+ const todo=(goals||[]).map(g=>({...g,done:num(g.start)+Object.values(log||{}).reduce((n,r)=>n+num(r[g.id]),0)})).filter(g=>g.done<num(g.total))
+ $('wfit').hidden=!todo.length
+ $('wgoals').innerHTML=todo.map(g=>`<a class="row" href="#goals"><span><b>${esc(g.name)}</b><small>${g.done} of ${num(g.total)} ${esc(g.unit)}</small></span><span aria-hidden="true">›</span></a>`).join('')}
+$('week').onclick=e=>{const b=e.target.closest('[data-w]');if(b)openEvent(wevs[b.dataset.w])}
 
 // calendar page
 const keep={get:k=>{try{return JSON.parse(localStorage['cal-'+k])}catch{}},set:(k,v)=>{try{localStorage['cal-'+k]=JSON.stringify(v)}catch{}}}
@@ -520,7 +539,7 @@ function drawGoals(){
  if(f&&$(f)!=document.activeElement)($(f)||$(f.replace(/^m-/,'a-')))?.focus({preventScroll:true})}
 // writes run one at a time; snapshots wait until they finish, so quick taps never jump back
 function gsave(fn){gbusy++;gq=gq.then(fn).then(()=>gsay(''),()=>gsay('That did not save. Please try again.')).then(()=>{if(!--gbusy)gapply()})}
-function gapply(){if(gbusy)return;goals=gsaw.goals??goals;log=gsaw.log??log;drawGoals()}
+function gapply(){if(gbusy)return;goals=gsaw.goals??goals;log=gsaw.log??log;drawGoals();drawWeek()}
 function bump(id,n){
  const k=gkey(gsel),v=Math.max(0,steps(gsel,id)+n)
  log={...log,[k]:{...log[k],[id]:v}};drawGoals()
@@ -607,7 +626,7 @@ async function loadFinance(){
   const all=s.docs.map(d=>({...d.data(),id:d.id}));fplan=all.find(x=>x.id=='plan')||null
   if(!s.metadata.fromCache){clearTimeout(slow);fsay('');fitems=[]}
   if(fitems||all.length)fitems=all.filter(x=>x.id!='plan')
-  drawFinance()},()=>{clearTimeout(slow);fsay('Your finances could not be loaded. Reopen the page to try again.')})}
+  drawFinance();drawWeek()},()=>{clearTimeout(slow);fsay('Your finances could not be loaded. Reopen the page to try again.')})}
 drawFinance();loadFinance()
 
 // health: an iPhone shortcut posts to the viewer's own Google script (below), which keeps the last 15 days in one Google Sheet
