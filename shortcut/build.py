@@ -9,13 +9,11 @@ Each type is sent as soon as it is read, because "Find Health Samples" stops the
 import plistlib, sys, uuid
 
 DAYS = 15
-TYPES = [  # name for the page, label in the Shortcuts picker, unit, group by day
-    ("steps", "Steps", "count", True),
-    ("energy", "Active Energy", "kcal", True),
-    ("exercise", "Exercise Minutes", "min", True),
-    ("resting", "Resting Heart Rate", "count/min", False),
-    ("sleep", "Sleep", None, False),
-    ("stand", "Stand Hours", None, False)]  # last: its label is the least certain
+TYPES = [  # name for the page, the name Shortcuts stores (its picker shows another one for all but Steps), unit, group by
+    ("steps", "Steps", "count", "Day"),
+    ("energy", "Active Calories", "kcal", "Day"),
+    ("exercise", "Exercise Time", "min", "Day"),
+    ("stand", "Stand Time", "min", "Hour")]  # there is no Stand Hours type, so every hour with stand minutes counts as one
 actions = []
 O = "\ufffc"  # marks where a value goes in a text
 
@@ -47,27 +45,26 @@ def item(prop, date=None):
     return {"Type": "Variable", "VariableName": "Repeat Item", "Aggrandizements": a}
 
 
-url = add("gettext", WFTextActionText="")
-for name, label, unit, by_day in TYPES:
-    extra = {"WFHKSampleFilteringUnit": unit} if unit else {}
-    if by_day:
-        extra |= {"WFHKSampleFilteringGroupBy": "Day", "WFHKSampleFilteringFillMissing": False}
+url = add("url", WFURLActionURL="")  # not a Text action: Shortcuts crashes when it previews a URL in one
+for name, label, unit, group_by in TYPES:
     found = add("filter.health.quantity", CustomOutputName=label, WFContentItemFilter={
         "WFSerializationType": "WFContentPredicateTableTemplate",
-        "Value": {"WFActionParameterFilterPrefix": 1, "WFContentPredicateBoundedDate": False, "WFActionParameterFilterTemplates": [
-            {"Property": "Type", "Operator": 4, "Removable": False,
+        "Value": {"WFActionParameterFilterPrefix": 1, "WFContentPredicateBoundedDate": True, "WFActionParameterFilterTemplates": [
+            {"Property": "Type", "Operator": 4, "Removable": False, "Bounded": True,
              "Values": {"Enumeration": {"Value": label, "WFSerializationType": "WFStringSubstitutableState"}}},
-            {"Property": "Start Date", "Operator": 1001, "Removable": True, "Values": {"Unit": 16, "Number": DAYS}}]}}, **extra)
+            {"Property": "Start Date", "Operator": 1001, "Removable": True, "Bounded": True,
+             "Values": {"Unit": 16, "Number": str(DAYS)}}]}},
+        WFHKSampleFilteringUnit=unit, WFHKSampleFilteringGroupBy=group_by, WFHKSampleFilteringFillMissing=False)
     group = str(uuid.uuid4()).upper()
     add("repeat.each", WFInput=attach(out(found, label)), GroupingIdentifier=group, WFControlFlowMode=0)
-    if name == "sleep":
-        line = text(f"{O}-{O}={O}", item("Start Date", "yyMMddHHmm"), item("End Date", "yyMMddHHmm"), item("Value"))
+    if name == "stand":
+        line = text(f"{O}=Stood", item("Start Date", "yyyy-MM-dd HH"))
     else:
-        line = text(f"{O}={O}", item("Start Date", "yyyy-MM-dd HH" if name == "stand" else "yyyy-MM-dd"), item("Value"))
+        line = text(f"{O}={O}", item("Start Date", "yyyy-MM-dd"), item("Value"))
     add("gettext", WFTextActionText=line)
     end = add("repeat.each", GroupingIdentifier=group, WFControlFlowMode=2)
     joined = add("text.combine", text=attach(out(end, "Repeat Results")), WFTextSeparator="Custom", WFTextCustomSeparator=";")
-    add("downloadurl", WFURL=text(O, out(url, "Text")), WFHTTPMethod="POST", WFHTTPBodyType="JSON", ShowHeaders=False,
+    add("downloadurl", WFURL=text(O, out(url, "URL")), WFHTTPMethod="POST", WFHTTPBodyType="JSON", ShowHeaders=False,
         WFJSONValues={"WFSerializationType": "WFDictionaryFieldValue", "Value": {"WFDictionaryFieldValueItems": [
             {"WFItemType": 0, "WFKey": text("name"), "WFValue": text(name)},
             {"WFItemType": 0, "WFKey": text("data"), "WFValue": text(O, out(joined, "Combined Text"))}]}})
@@ -76,7 +73,7 @@ with open(sys.argv[1], "wb") as f:
     plistlib.dump({
         "WFWorkflowMinimumClientVersion": 900, "WFWorkflowMinimumClientVersionString": "900", "WFWorkflowClientVersion": "5206.0.6.502",
         "WFWorkflowIcon": {"WFWorkflowIconStartColor": 463140863, "WFWorkflowIconGlyphNumber": 59511},
-        "WFWorkflowImportQuestions": [{"Category": "Parameter", "ActionIndex": 0, "ParameterKey": "WFTextActionText",
+        "WFWorkflowImportQuestions": [{"Category": "Parameter", "ActionIndex": 0, "ParameterKey": "WFURLActionURL",
                                        "Text": "Paste your Web app URL from Google", "DefaultValue": ""}],
         "WFWorkflowInputContentItemClasses": [], "WFWorkflowOutputContentItemClasses": [], "WFWorkflowTypes": [],
         "WFWorkflowActions": actions}, f, fmt=plistlib.FMT_BINARY)
