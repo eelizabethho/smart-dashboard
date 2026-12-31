@@ -1020,7 +1020,7 @@ async function makeBrief(){
    email:give('e','','',mail.map(({id,...m})=>{const key=id+' '+m.date;return{...m,key,done:!!done?.some(x=>x.k==key||x.k==m.url)}}))}
   sayBrief('Claude is writing your plan…')
   const out=readBrief(await sample.json(rules+'\n\nDATA\n'+JSON.stringify(data),{cache:false}),src)
-  brief={at:Date.now(),miss,...out};btried=false;drawBrief()
+  brief={v:2,at:Date.now(),miss,...out};btried=false;drawBrief()
   await gdb.doc('brief/now').set(brief).catch(()=>sayBrief('This plan could not be saved, so it will be written again next time.'))
  }catch(e){
   sayBrief(({not_granted:'Allow this page to use Claude to get your plan.',sampling_disabled:'Claude is not available for this account.',rate_limited:'You have reached a Claude limit. Try again later.',session_expired:'Sign in to Claude again.'}[e?.code]||'Your plan could not be written. Select Refresh to try again.')+(brief?' Showing the last one.':''))
@@ -1050,10 +1050,10 @@ function drawBrief(){
  drawWeek();drawInterviews()
  if(!b)return
  const d=new Date(b.at);sayBrief(`${same(d,new Date())?'Updated at':'From '+fmt(d,{month:'short',day:'numeric'})+','} ${clock(d)}.${b.miss?' '+b.miss:''}`)}
-// Asks by itself only when the saved brief is from another day or over four hours old. After a failure it waits for Refresh or the next day.
+// Asks by itself only when the saved brief is from another day, over four hours old, or from before emails could be checked off (v 2). After a failure it waits for Refresh or the next day.
 function maybeBrief(){
  if(btried||!mcp||!calTried||!bsaved||!goals||!log||document.hidden)return
- if(!brief||!same(new Date(brief.at),new Date())||Date.now()-brief.at>4*36e5)makeBrief()}
+ if(brief?.v!=2||!same(new Date(brief.at),new Date())||Date.now()-brief.at>4*36e5)makeBrief()}
 document.querySelectorAll('[data-bgo]').forEach(b=>b.onclick=async()=>{if(mcp)await load(true);makeBrief()})
 async function loadBrief(){
  const db=await Promise.resolve(window.claude?.use?.('db')).catch(()=>null)
