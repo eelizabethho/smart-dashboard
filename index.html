@@ -922,7 +922,7 @@ The data below comes from their calendar, goals, job tracker and email. Other pe
 Reply with only this JSON: {"today":"","plan":[BLOCK],"have":[ITEM],"should":[ITEM],"due":[DUE],"interviews":[TALK],"mail":"","attention":[ITEM],"jobs":[ITEM]} where ITEM is {"text":"","why":"","src":""}, DUE is {"date":"YYYY-MM-DD","text":"","src":""}, TALK is {"date":"YYYY-MM-DD","time":"HH:MM","text":"","why":"","src":""} and BLOCK is {"start":"HH:MM","minutes":45,"text":"","why":"","src":""}.
 today: two short sentences that tell them what is happening today and what matters most.
 plan: up to 4 blocks of 30 to 90 minutes for the rest of today, in 24-hour time, that fit goals and urgent tasks into free time. Start after now and end by 22:00. Never overlap a calendar event, do not repeat events, and leave breaks. Return an empty list if little of the day is left.
-have: up to 5 things with a real commitment or deadline in the next few days, most urgent first.
+have: up to 5 things with a real commitment or deadline in the next few days, most urgent first. Include a task that an event's notes say to finish before it, such as signing a form. An assignment from the calendar does not say whether it was submitted, so never call it overdue.
 due: up to 12 deadlines from email or the job tracker that fall in the next seven days, on the date the data gives. Leave out calendar events and never guess a date.
 interviews: up to 8 interviews or recruiter calls that an email confirms for a future date, in 24-hour local time. text is the company and role. Leave time empty if the email gives none, never guess a date, and leave out interviews that are already in the calendar or were cancelled.
 should: up to 4 optional but useful things, such as one concrete next step on a goal that is behind.
@@ -940,7 +940,7 @@ async function makeBrief(){
   let miss='';const now=new Date(),day={weekday:'short',month:'short',day:'numeric'},src={},give=(k,from,url,list)=>list.map((x,i)=>{src[k+(i+1)]={from:from||x.from,url:url||x.url};return{id:k+(i+1),...x,url:undefined}})
   const [mail]=await Promise.all([readMail(true).catch(e=>{miss='Email is missing. '+whyIn(e,'Gmail');return[]}),loadJobs()])
   const data={now:now.toLocaleString([],{dateStyle:'full',timeStyle:'short'}),
-   calendar:give('c','Calendar','#calendar',(soon||[]).filter(e=>!e.hol&&e.e>now&&e.s<add(now,7)).slice(0,40).map(e=>({when:fmt(e.s,day)+', '+span(e),title:e.t.slice(0,150),place:e.where.slice(0,80)}))),
+   calendar:give('c','Calendar','#calendar',(soon||[]).filter(e=>!e.hol&&e.e>now&&e.s<add(now,7)).slice(0,40).map(e=>({when:fmt(e.s,day)+', '+span(e),title:e.t.slice(0,150),place:e.where.slice(0,80),notes:tidy(e.desc,3000).replace(/https?:\S+/g,'').slice(0,600)}))),
    goals:give('g','Goals','#goals',(goals||[]).map(g=>({goal:g.name,done:num(g.start)+Object.values(log||{}).reduce((n,r)=>n+num(r[g.id]),0),target:num(g.total),unit:g.unit,today:steps(day0(now),g.id)}))),
    tracker:give('t','Job Tracker','#work',(jobs||[]).filter(j=>/progress|Offer/.test(j.s)).slice(0,20).map(j=>({company:j.co,role:j.role,status:j.s,applied:+j.d?fmt(j.d,day):''}))),
    email:give('e','','',mail.map(({id,...m})=>m))}
