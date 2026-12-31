@@ -48,7 +48,7 @@ a{color:inherit;text-decoration:none}
 .btn{border:0;border-radius:99px;background:var(--blue);color:#fff;font:600 15px/1 system-ui;font-family:inherit;min-height:44px;padding:0 20px;cursor:pointer}
 .btn.quiet{background:var(--fill);color:var(--ink)}.btn:hover{filter:brightness(.95)}
 #wbars{margin-top:auto;padding-top:20px;box-sizing:content-box}#wbars i{position:relative}#wbars b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font:600 12px/18px -apple-system,Inter,system-ui,sans-serif;color:var(--ink)}#wbars{gap:10px;height:auto;flex:1;min-height:180px;padding-top:28px}#wbars i{max-width:40px;margin-inline:auto}#wbars b{font-size:16px;line-height:24px}.dl{display:flex;gap:10px;font-size:14px;color:var(--soft);text-align:center;margin-top:-8px}.dl span{flex:1}.dl span:last-child{color:var(--ink);font-weight:600}
-#p-work section{gap:14px}#p-work .row{font-size:17px;padding:14px 0}#p-work .row small{font-size:15px;margin-top:2px}#p-work .row time{width:104px}
+#p-work section{gap:14px}.qb{display:flex;gap:3px;height:36px;border-radius:12px;overflow:hidden}.qk{display:flex;flex-wrap:wrap;gap:8px 32px;margin:14px 0 18px;font-size:16px;color:var(--soft)}.qk span{display:flex;align-items:center;gap:8px}.qk b{font-size:28px;color:var(--ink)}.qk i{width:12px;height:12px;border-radius:4px}#queue .nd{flex:none;max-width:50%;text-align:right;color:var(--soft)}#queue summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--link);font-weight:600}#p-work .row{font-size:17px;padding:14px 0}#p-work .row small{font-size:15px;margin-top:2px}#p-work .row time{width:104px}
 .todo.mail{background:none;border-radius:0;border-top:1px solid var(--line);margin:0;padding:0;font-size:17px}.todo.mail .tk{margin-left:-14px}.todo.mail small{font-size:15px;display:block;margin-top:2px}.todo.mail a{flex:1;padding:14px 0}.todo.mail b{display:block;font-weight:600;overflow-wrap:anywhere}.todo.mail a:hover b{color:var(--link)}#bundo button{border:0;background:none;font:inherit;font-weight:600;color:var(--link);min-height:44px;padding:0 6px;cursor:pointer}
 .a .bars{flex:1;height:auto;min-height:220px}
 /* home */
@@ -64,7 +64,7 @@ button.it{cursor:pointer}button.it:hover b{color:var(--link)}.it.must time{color
 #glance a{display:flex;align-items:baseline;gap:16px;min-height:52px;padding:14px 28px;border-radius:16px}#glance a:hover{background:var(--hover)}#glance b{flex:none;width:96px;font-size:18px;font-weight:600}#glance span{flex:1;min-width:0;font-size:17px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #strip{display:grid}.dd{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);min-height:56px;align-items:center}.dd h3{font-size:15px;white-space:nowrap;letter-spacing:0;color:var(--soft)}.dd h3 b{color:var(--ink);font-size:22px;margin-left:4px}
 .dd button{display:block;width:100%;border:0;border-left:4px solid var(--c,var(--red));border-radius:4px;background:none;font:inherit;font-size:16px;line-height:1.3;color:inherit;text-align:left;padding:4px 0 4px 10px;margin:4px 0;cursor:pointer;overflow-wrap:anywhere}.dd button:hover{color:var(--link)}.dd button small{display:block;font-size:14px;color:var(--soft)}.dd.past{opacity:.55}.dd.cur h3{color:var(--link)}.dd.cur h3 b{display:inline-grid;place-items:center;width:36px;height:36px;margin:-6px 0 -6px 4px;border-radius:50%;background:var(--blue);color:#fff;font-size:19px}.arrows button:disabled{opacity:.4;cursor:default}.dd p{color:var(--soft);font-size:16px}
-.foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:20px;color:var(--soft);font-size:14px}.foot button{border:0;background:none;font:inherit;font-weight:600;color:var(--link);min-height:44px;padding:0 6px;cursor:pointer}.foot button:disabled{opacity:.5}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:20px;color:var(--soft);font-size:14px}.foot button{border:0;background:none;font:inherit;font-weight:600;color:var(--link);min-height:44px;padding:0 6px;cursor:pointer}.foot button:disabled{opacity:.5}.foot a{font-weight:600;color:var(--link);display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:900px){#strip{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}.dd{display:block;padding:14px 0 0}.dd h3{margin-bottom:8px}}
 @media(max-width:619px){#p-home section{padding:20px}#p-home .cal>section{padding:8px}.it{grid-template-columns:74px minmax(0,1fr) auto;gap:4px 10px}.it time{font-size:15px}.it b{font-size:18px}#glance a{padding:14px 20px}.dd.past{display:none}}
 .duo{display:grid;gap:12px}.duo h2{font-size:24px}
@@ -372,6 +372,7 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
   <section><h2>Coming up</h2><div id="wint"></div></section>
   <section><h2>AI news <span id="nwhen"></span></h2><div id="news"></div><div class="foot" style="margin:auto 0 0"><span id="nsay" role="status"></span><button id="ngo">Update news</button></div></section>
   <section><h2>Applications <span>Last 7 days</span></h2><div class="bars" id="wbars" role="img" aria-label="No applications loaded yet"></div><div class="dl" id="wdays" aria-hidden="true"></div><p class="sub" id="wlast" hidden></p></section>
+  <section style="grid-column:1/-1"><h2>Job queue <span id="qsum"></span></h2><div id="queue"><p class="sub" id="qsay" role="status">Your job queue will appear here</p></div><div class="foot" style="margin:auto 0 0"><a id="qlink" target="_blank" rel="noopener">Open the Google Sheet</a></div></section>
  </div>
  <div class="foot"><span data-bwhen></span><button data-bgo>Refresh</button></div>
 </main>
@@ -1202,6 +1203,27 @@ async function loadJobs(refresh){
   jobs=got.flatMap(g=>readTracker(g.values||[]));say('');drawWork()
  }catch(e){if(denied.includes(e?.code)){jobs=null;drawWork()}
   say('Job Tracker: '+whyIn(e,'Google Drive or Google Sheets'))}}
+// The sheet where Claude lists jobs and Agent applies to them. Its notes hold private answers, so only a short reason made here is shown.
+const queueId='YOUR_GOOGLE_SHEET_ID'
+$('qlink').href=`https://docs.google.com/spreadsheets/d/${queueId}/edit`
+// queue:start
+const needFor=n=>/creat\w* (the |an? )?[\w ]{0,30}account|create one|account creation/i.test(n)?'Create an account with your own password':/reset [\w ]{0,20}password/i.test(n)?'Reset your password':/acknowledg|agreement|consent/i.test(n)?'Approve their terms':/captcha|verif\w+ code/i.test(n)?'Complete the verification':'See the sheet for details'
+function readQueue(v){
+ const h=v[0]||[],at=n=>h.indexOf(n),c=at('Company'),st=at('Status');if(c<0||st<0)return null
+ const get=(r,n)=>String(r[at(n)]??'').trim()
+ return v.slice(1).filter(r=>r[c]).map(r=>{const t=get(r,'Status'),url=get(r,'Apply link'),is=/^applied/i.test(t)?'applied':/needs/i.test(t)?'you':'open'
+  return{co:get(r,'Company'),role:get(r,'Role and term').replace(/\s*\((summer|term|fall|spring|winter)[^)]*\)$/i,''),url:/^https:\/\//.test(url)?url:'',is,need:is=='you'?needFor(get(r,'Agent notes')):''}})}
+// queue:end
+async function loadQueue(refresh){
+ if(!mcp)return
+ try{
+  const x=await mcp.callTool('Google Sheets','get_values',{spreadsheetId:queueId,range:'Jobs!A1:H1000'},{cache:{staleTime:300000,refresh}}),q=readQueue((x.payload?.content||x.payload||{}).values||[])
+  if(!q){$('queue').innerHTML='<p class="sub">The Jobs tab has different columns now, so it could not be counted</p>';return}
+  const n=k=>q.filter(j=>j.is==k).length,parts=[['applied','Agent applied','var(--blue)'],['you','Need you','var(--red)'],['open','Not applied yet','var(--pale)']].map(([k,t,col])=>({t,col,n:n(k)})).filter(p=>p.n),mine=q.filter(j=>j.is=='you')
+  const row=j=>`<a class="row" href="${esc(j.url||$('qlink').href)}" target="_blank" rel="noopener"><span><b>${esc(j.co)}</b><small>${esc(j.role)}</small></span><span class="nd">${esc(j.need)}</span></a>`
+  $('qsum').textContent=`${q.length} suggested by Claude`
+  $('queue').innerHTML=(q.length?`<div class="qb" role="img" aria-label="${parts.map(p=>`${p.t}: ${p.n}`).join(', ')}">${parts.map(p=>`<i style="flex:${p.n};background:${p.col}"></i>`).join('')}</div><div class="qk">${parts.map(p=>`<span><b>${p.n}</b><i style="background:${p.col}"></i>${p.t}</span>`).join('')}</div>`:'<p class="sub">The sheet has no jobs yet</p>')+mine.slice(0,4).map(row).join('')+(mine.length>4?`<details><summary>Show ${mine.length-4} more that need you</summary>${mine.slice(4).map(row).join('')}</details>`:'')
+ }catch(e){if(!$('qsum').textContent||denied.includes(e?.code)){$('qsum').textContent='';$('queue').innerHTML=`<p class="sub">${esc(whyIn(e,'Google Sheets'))}</p>`}}}
 function drawWork(){
  const now=day0(new Date()),days=Array.from({length:7},(_,i)=>add(now,i-6)),per=days.map(d=>(jobs||[]).filter(j=>same(j.d,d)).length),top=Math.max(1,...per),sum=per.reduce((a,b)=>a+b,0),md=d=>fmt(d,{month:'short',day:'numeric'})
  $('wsent').textContent=jobs?`${per[6]} applied today`:'';$('wsub').textContent=jobs?`${sum} in the last 7 days`:''
@@ -1210,7 +1232,7 @@ function drawWork(){
  if(jobs)$('wbars').ariaLabel='Applications each day: '+days.map((d,i)=>`${md(d)}, ${per[i]}`).join('. ')
  const last=Math.max(...(jobs||[]).map(j=>+j.d).filter(d=>d<=Date.now()));$('wlast').hidden=!!sum||!isFinite(last);$('wlast').textContent=isFinite(last)?`Your tracker's last application is from ${md(new Date(last))}`:''
  drawInterviews()}
-const openWork=()=>{if(location.hash=='#work'&&!document.hidden){loadJobs();maybeNews()}}
+const openWork=()=>{if(location.hash=='#work'&&!document.hidden){loadJobs();loadQueue();maybeNews()}}
 addEventListener('hashchange',openWork);addEventListener('visibilitychange',openWork)
 
 // AI news: Claude searches the web once a day, when Home or Work is opened, and the result is saved in brief/news.
@@ -1244,7 +1266,7 @@ async function getNews(){
  try{
   const sample=await Promise.resolve(window.claude?.use?.('sample')).catch(()=>null)
   if(!sample||!gdb)end='Open this page in Claude, signed in, to get the news'
-  else if(!(await sample.limits()).webSearch)end='Claude cannot search the web from this page right now'
+  else if(!(await sample.limits()).webSearch){log={limits:JSON.stringify(await sample.limits())};end='This view cannot search the web. The news shown was saved earlier.'}
   else{
    const now=new Date(),a=await sample(newsAsk(now),{webSearch:true,cache:false}),items=a.truncated?null:readNews(a.text,a.sources,now)
    log={cut:!!a.truncated,text:String(a.text).slice(0,4000),urls:(a.sources||[]).slice(0,40).map(x=>String(x?.url)),kept:items?items.length:-1}
