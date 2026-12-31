@@ -170,14 +170,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 
 /* finance */
 .sum{display:grid;gap:10px;margin-top:auto}.sum p{display:flex;justify-content:space-between;gap:16px;color:var(--soft)}.sum b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-.k .sum b{color:#fff}#p-finance .track{margin:0}#p-finance .bars{gap:2px}#p-finance .bars i{border-radius:2px 2px 0 0}#p-finance .bars i.no{background:var(--ghost)}
+.k .sum b{color:#fff}#p-finance .track{margin:0}
 .row{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .row:hover b{color:var(--link)}.row b{font-weight:600;overflow-wrap:anywhere}.row small{display:block;font-size:14px;color:var(--soft)}.row>span:last-child{flex:none;font-variant-numeric:tabular-nums}
-.cats{display:grid;gap:14px}.cats p{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-variant-numeric:tabular-nums}.cats .track{height:8px;margin-top:6px}
-.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:170px;margin-top:auto;font-size:13px;color:var(--soft);text-align:center}.flow div{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px}.flow span{display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--ghost)}.flow i{width:min(18px,45%);border-radius:4px 4px 0 0}.flow i,#p-finance .key .l1{background:light-dark(#b0caf8,#b9d2fc)}.flow i+i{background:var(--blue)}
+.cats{display:grid;gap:14px}.cats p{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-variant-numeric:tabular-nums}.cats .track{height:8px;margin-top:6px}#p-finance .cats .track{height:20px;margin-top:6px}#p-finance .cats .track,#p-finance .cats .track i{border-radius:0 6px 6px 0}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;min-height:190px;flex:1;font-size:13px;color:var(--soft);text-align:center}.flow div{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px}.flow span{display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--ghost)}.flow i{width:min(18px,45%);border-radius:4px 4px 0 0}.flow i,#p-finance .key .l1{background:light-dark(#b0caf8,#b9d2fc)}.flow i+i{background:var(--blue)}
 #p-finance .bento{grid-template-rows:none}.hero{grid-column:1/-1}@media(min-width:620px){#p-finance .two{grid-column:span 2}}
-.hero .big{font-size:clamp(56px,8vw,88px)}.split{display:flex;gap:3px;height:20px;border-radius:99px;overflow:hidden;background:var(--ghost)}.split i{background:var(--c)}
-.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px}.parts p{color:var(--soft);font-size:15px}.parts b{display:block;font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}.parts i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px}
+.fpie{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 32px;margin:auto 0}.hole{position:relative;width:210px;flex:none}.hole svg{display:block;fill:none;stroke-width:22;transform:rotate(-90deg)}.hole>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--soft);font-size:15px}.hole b{font-size:34px;font-weight:600;letter-spacing:-.03em;color:var(--ink);line-height:1.15}
+.leg{display:grid;gap:14px;flex:1;min-width:140px}.leg p{color:var(--soft);font-size:15px}.leg b{display:block;font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px}
+.fill{display:flex;flex-direction:column;flex:1}.plot{position:relative;flex:1;min-height:190px;border-bottom:1px solid var(--ghost);outline-offset:6px;touch-action:pan-y}.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-width:2.5;stroke-linejoin:round}.plot svg *{vector-effect:non-scaling-stroke}.plot>i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--card)}.plot>u{position:absolute;top:0;bottom:0;width:1px;background:var(--ghost)}.plot>em{position:absolute;left:0;font-style:normal;font-size:13px;color:var(--soft);transform:translateY(-100%);padding-bottom:3px}
+.fdays{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:6px}.lines{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin-top:12px}.lines i{display:inline-block;width:16px;height:3px;border-radius:3px;vertical-align:middle;margin-right:7px;background:var(--c)}
+.blank{display:grid;place-content:center;min-height:200px;flex:1;text-align:center;color:var(--soft);border-radius:18px;background:var(--hover);padding:20px}
 .fr{gap:12px;align-items:center}.fr>i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:15px}.fr>i+span{flex:1}
 div.row{cursor:default}div.row:hover b{color:inherit}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
@@ -273,16 +276,16 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
  <div class="note" id="fnote" role="status" hidden></div>
  <div class="note" id="fbank" role="status" hidden><span></span><button class="btn">Try again</button></div>
  <div class="bento">
-  <section class="hero"><div class="bar"><h2 id="fleft-t">You can spend</h2><button class="btn quiet" id="fedit" disabled>Edit plan</button></div><div class="big" id="fleft">–</div><div class="split" id="fused" aria-hidden="true"></div><div class="parts" id="fsum"></div></section>
-  <section class="two"><h3>All your money</h3><div class="big" id="fall-in">–</div><div class="sum" id="fworth"></div></section>
-  <section class="two k"><h3>Savings <span id="fgoal"></span></h3><div class="big" id="fsaved">–</div><div class="track" aria-hidden="true"><i id="fpart" style="width:0"></i></div><div class="sum" id="fput"></div></section>
+  <section class="two"><div class="bar"><h3 id="fleft-t">You can spend</h3><button class="btn quiet" id="fedit" disabled>Edit plan</button></div><div class="fpie"><div class="hole"><svg viewBox="0 0 200 200" id="fpie" aria-hidden="true"></svg><div><b id="fleft"></b><span id="fleft-s"></span></div></div><div class="leg" id="fsum"></div></div></section>
+  <section class="two"><h3>Spending over time <span id="ftrend-t"></span></h3><div id="ftrend" class="fill"></div></section>
+  <section class="two"><h3>Where it went <span id="fcat-t"></span></h3><div class="cats" id="fcats"></div></section>
+  <section class="two"><h3>Money in and out <span id="fnet"></span></h3><div id="fflow" class="fill"></div></section>
+  <section class="two"><h3>All your money <span id="fall-in"></span></h3><div class="cats" id="fworth"></div></section>
+  <section class="two k"><h3>Savings <span id="fgoal"></span></h3><div class="big" id="fsaved">–</div><div class="track" aria-hidden="true" style="height:22px"><i id="fpart" style="width:0"></i></div><div class="sum" id="fput"></div></section>
   <section class="two" style="gap:10px"><div class="bar"><h3>Outside your bank</h3><div class="bar" style="gap:8px"><button class="btn quiet" data-new="have" disabled>Add money</button><button class="btn quiet" data-new="owe" disabled>Add debt</button></div></div><div id="fout"></div></section>
   <section class="two" data-bank hidden style="gap:10px"><h3>Accounts <span id="fnetw"></span></h3><div id="faccts"></div></section>
-  <section class="two" data-typed><h3>Spending <span>Each day</span></h3><div class="bars" id="fbars" role="img"></div></section>
   <section class="two" style="gap:10px"><div class="bar"><h3>Subscriptions <span id="fsubs-t"></span></h3><button class="btn quiet" data-new="sub" disabled>Add</button></div><div id="fsubs"></div><div id="fask" hidden><p style="font-weight:600;margin:14px 0 8px">Possible, please confirm</p><div id="fwait"></div></div></section>
   <section class="two" style="gap:10px"><div class="bar"><h3>Bills <span id="fbills-t">Monthly</span></h3><div class="bar" style="gap:8px"><button class="btn quiet" data-new="bill" disabled>Add bill</button><button class="btn quiet" data-new="card" disabled>Add card</button></div></div><div id="fcards"></div><div id="fbills"></div></section>
-  <section class="two" data-bank hidden><h3>Spending <span id="fcat-t"></span></h3><div class="cats" id="fcats"></div></section>
-  <section class="two" data-bank hidden><h3>Cash flow <span>Six months</span></h3><div class="sum" id="fnet" style="margin:0"></div><div class="flow" id="fflow" role="img"></div><div class="key" aria-hidden="true"><i class="l1"></i>In<i class="l3" style="margin-left:10px"></i>Out</div></section>
  </div>
  <section style="margin-top:12px;gap:10px"><div class="bar"><h2>This month</h2><div data-typed style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn quiet" data-new="save" disabled>Add savings</button><button class="btn" data-new="spend" disabled>Add spending</button></div></div><div id="flist"></div><button class="btn quiet" id="fall" style="align-self:start" hidden>Show all</button></section>
  <dialog class="sheet" id="fplan" aria-labelledby="fp-t"><form><h2 id="fp-t">Monthly plan</h2>
@@ -696,32 +699,36 @@ function drawFinance(){
  document.querySelectorAll('#fedit,#p-finance [data-new]').forEach(x=>x.disabled=!fitems)
  $('fedit').textContent=fitems&&!fplan?'Set up plan':'Edit plan'
  $('fdaily').textContent=fplan?`${money(b.daily)} a day`:'';$('fdays').textContent=fplan?(b.days==1?'Last day of the month':`${b.days} days left this month`):''
- $('fleft-t').textContent=b.left<0&&fplan?'Over your plan by':'You can spend'
- $('fleft').textContent=fplan?money(Math.abs(b.left)):'–';const parts=[['Spent so far',b.spent,'var(--deep)'],[bank?'Bills still to pay':'Bills and subscriptions',b.bills,'var(--blue)'],['Set aside for savings',b.hold,'var(--pale)']],full=Math.max(1,p.income,b.spent+b.bills+b.hold)
- $('fused').innerHTML=fplan?parts.map(([,v,c])=>`<i style="width:${100*Math.max(0,v)/full}%;--c:${c}"></i>`).join(''):''
- $('fsum').innerHTML=fplan?[['Coming in',p.income],...parts].map(([n,v,c])=>`<p>${c?`<i style="--c:${c}"></i>`:''}${n}<b>${money(v)}</b></p>`).join(''):`<p>${fitems?'Select Set up plan to enter your monthly income and savings':'Your plan will appear here'}</p>`
+ $('fleft-t').textContent=b.left<0&&fplan?'Over your plan':'You can spend'
+ const parts=[['Spent',b.spent,'var(--blue)'],[bank?'Bills still to pay':'Bills and subscriptions',b.bills,'light-dark(#eb6834,#d95926)'],['For savings',b.hold,'light-dark(#1baa7a,#199e70)']],full=Math.max(1,p.income,b.spent+b.bills+b.hold)
+ let from=0;const arc=(v,c)=>{const l=100*Math.max(0,v)/full,a=`<circle cx="100" cy="100" r="86" pathLength="100" stroke="${c}" stroke-dasharray="${Math.max(0,l-.8)} 100" stroke-dashoffset="${-from}"/>`;from+=l;return l>.8?a:''}
+ $('fpie').innerHTML='<circle cx="100" cy="100" r="86" stroke="var(--ghost)"/>'+(fplan?parts.map(([,v,c])=>arc(v,c)).join(''):'')
+ $('fleft').textContent=fplan?money(Math.abs(b.left)):'';$('fleft-s').textContent=fplan?`${b.left<0?'over':'left'} of ${money(p.income)}`:'No plan yet'
+ $('fsum').innerHTML=fplan?parts.map(([n,v,c])=>`<p><i style="--c:${c}"></i>${n}<b>${money(v)}</b></p>`).join(''):`<p>${fitems?'Select Set up plan and enter your monthly income to see what is left to spend':'Your plan will appear here'}</p>`
  $('fsaved').textContent=fitems||bank?money(b.saved):'–';$('fgoal').textContent=p.goal?`Goal ${money(p.goal)}`:'';$('fpart').style.width=p.goal?`${Math.min(100,100*b.saved/p.goal)}%`:0
  $('fput').innerHTML=fplan&&!bank?`<p>Saved this month<b>${money(b.put)} of ${money(p.save)}</b></p>`:''
  if(p.goal)$('fput').innerHTML+=b.saved<p.goal?sumRow('Still to save',p.goal-b.saved):'<p>You reached your goal</p>'
  const mine=items.filter(x=>(x.kind=='spend'||x.kind=='save')&&x.date.startsWith(b.k)).sort((x,y)=>y.date.localeCompare(x.date)||(y.at||0)-(x.at||0)),per=Array(b.last).fill(0)
  for(const x of mine)if(x.kind=='spend')per[+x.date.slice(8)-1]+=x.amount
- const top=Math.max(1,...per);$('fbars').setAttribute('aria-label',`${money(b.spent)} spent this month`)
- $('fbars').innerHTML=per.map((v,i)=>`<i class="${v?'':'no'}" style="height:${v?Math.max(4,100*v/top):2}%" title="${esc(md(new Date(now.getFullYear(),now.getMonth(),i+1)))}: ${money(v)}"></i>`).join('')
+ // last month comes from the bank, or from typed spending
+ const spends=bank?bank.moves.filter(x=>x.kind=='out'):(fitems||[]).filter(x=>x.kind=='spend')
+ drawTrend(per,spends,fplan?b.spent+b.left:0,now,md);drawCats(spends.filter(x=>x.date.startsWith(b.k)),b);drawFlow(now)
  const av=n=>`<i aria-hidden="true">${esc((words(n)[0]||'·')[0].toUpperCase())}</i>`,row=(x,sub,v)=>`<button class="row fr" data-id="${esc(x.id)}">${av(x.name)}<span><b>${esc(x.name)}</b><small>${esc(sub)}</small></span><span>${v}</span></button>`
  const still=(a,s,v)=>`<div class="row fr">${av(a)}<span><b>${esc(a)}</b><small>${esc(s)}</small></span><span>${v}</span></div>`,recd=(real?.all||[]).map(x=>({...x,d:asDay(x.next)}))
  $('fbills-t').textContent=bank?'Coming up':'Monthly'
  drawCards(now,md,row,still)
  $('fbills').innerHTML=[...(real?.own||(fitems||[]).filter(x=>x.kind=='bill')).map(x=>({...x,d:due(x.day,now)})),...recd.filter(x=>x.bill&&!x.maybe)].sort((x,y)=>x.d-y.d).map(x=>(x.id?row:(x,s,v)=>still(x.name,s,v))(x,'Due '+md(x.d),money(x.amount))).join('')||(($('fcards').innerHTML)?'':'<p style="color:var(--soft)">No bills yet</p>')
  const mineOf=k=>(fitems||[]).filter(x=>x.kind==k),none=t=>`<p style="color:var(--soft)">${t}</p>`,have=add(mineOf('have'),x=>1),owe=add(mineOf('owe'),x=>1),held=bank?add(bank.accounts,x=>1):0
- $('fall-in').textContent=fitems&&(bank||have||owe)?money(held+have-owe):'–'
- $('fworth').innerHTML=(bank?sumRow('In linked accounts',held):'')+sumRow('Outside your bank',have)+sumRow('You owe',owe?-owe:0)+none(`${bank?'':'Your bank is left out until it is connected. '}Money and debts you add count here, not in what you can spend this month`)
+ $('fall-in').textContent=fitems&&(bank||have||owe)?money(held+have-owe):''
+ const piles=[...(bank?[['In linked accounts',held]]:[]),['Outside your bank',have],['You owe',-owe]],most=Math.max(1,...piles.map(x=>Math.abs(x[1])))
+ $('fworth').innerHTML=piles.map(([n,v])=>hbar(n,money(v||0),Math.abs(v)/most,v<0?'var(--red)':'')).join('')+`<p style="font-weight:400;color:var(--soft);font-size:14px">${bank?'':'Your bank is left out until it is connected. '}Money and debts you add count here, not in what you can spend this month</p>`
  $('fout').innerHTML=[...mineOf('have').map(x=>row(x,'Added by you',money(x.amount))),...mineOf('owe').map(x=>row(x,'You owe this, pay later',money(-x.amount)))].join('')||none('Add cash, or money you owe someone')
  // a subscription you added stays editable and takes its date from the bank when the bank shows it too
  const subs=mineOf('sub'),wait=mineOf('maybe'),found=recd.filter(x=>!x.bill&&!subs.some(y=>payee(y,x))).sort((x,y)=>x.maybe-y.maybe||x.d-y.d)
  $('fsubs-t').textContent=subs.length||found.some(x=>!x.maybe)?`${found.some(x=>!x.maybe)?'About ':''}${money(add(subs,x=>1)+add(found,x=>!x.maybe))} a month`:''
  $('fsubs').innerHTML=subs.map(x=>{const y=recd.find(y=>payee(x,y));return row(x,y?`Added by you, in your bank too, next ${md(y.d)}`:x.day?`Added by you, next ${md(due(x.day,now))}`:'Added by you, monthly',money(x.amount))}).join('')+found.map(x=>still(x.name,x.maybe?'Possible: same amount two months running, not in the total':`Found in your bank, next ${md(x.d)}`,money(x.amount))).join('')||none(bank?'None found':'Add one, or connect your bank to find them')
  $('fask').hidden=!wait.length;$('fwait').innerHTML=wait.map(x=>row(x,x.note||'',x.amount?money(x.amount):'Price?')).join('')
- if(bank)drawBank(b,now,still)
+ if(bank)drawBank(still)
  $('fall').hidden=!bank||fmore||mine.length<=8
  $('flist').innerHTML=bank?mine.slice(0,fmore?undefined:8).map(x=>still(x.name,`${md(asDay(x.date))}, ${x.cat}`,money(x.amount))).join('')||'<p style="color:var(--soft)">No spending this month</p>':mine.map(x=>row(x,`${md(asDay(x.date))}, ${x.kind=='save'?'savings':'spending'}`,money(x.amount))).join('')||'<p style="color:var(--soft)">Nothing added this month</p>'
 }
@@ -738,15 +745,40 @@ function drawCards(now,md,row,still){
   const d=due(x.day,now),old=x.at<+new Date(d.getFullYear(),d.getMonth()-1,Math.min(x.day,new Date(d.getFullYear(),d.getMonth(),0).getDate()))
   l.push([d,row({...x,name:'Pay '+x.name},`Due ${md(d)}, typed by you${old?', amount is from an earlier bill':''}`,old?'Update':money(x.amount))])}
  $('fcards').innerHTML=l.sort((x,y)=>x[0]-y[0]).map(x=>x[1]).join('')+(bank?.cardsAsk?'<button class="btn quiet" data-ask style="margin:10px 0">Allow card due dates</button>':'')+(l.length?'<p style="color:var(--soft);font-size:14px;padding:10px 0">Card payments do not lower what you can spend, because the purchases already count</p>':'')}
-function drawBank(b,now,still){
- const cats={};for(const x of bank.moves)if(x.kind=='out'&&x.date.startsWith(b.k))cats[x.cat]=(cats[x.cat]||0)+x.amount
- const l=Object.entries(cats).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]),show=l.length>6?[...l.slice(0,5),['Everything else',l.slice(5).reduce((n,x)=>n+x[1],0)]]:l
- $('fcat-t').textContent=`${money(b.spent)} this month`
- $('fcats').innerHTML=show.map(([n,v])=>`<div><p><span>${esc(n)}</span><span>${money(v)}</span></p><div class="track" aria-hidden="true"><i style="width:${100*v/Math.max(...show.map(x=>x[1]))}%"></i></div></div>`).join('')||'<p style="color:var(--soft)">No spending this month</p>'
- const months=[5,4,3,2,1,0].map(i=>{const d=new Date(now.getFullYear(),now.getMonth()-i,1),k=gkey(d).slice(0,7),sum=t=>bank.moves.reduce((n,x)=>n+(x.kind==t&&x.date.startsWith(k)?x.amount:0),0);return{n:fmt(d,{month:'short'}),in:sum('in'),out:sum('out')}}),top=Math.max(1,...months.flatMap(m=>[m.in,m.out])),m=months[5]
- $('fnet').innerHTML=`<p>${m.in<m.out?'More out than in this month':'Left over this month'}<b>${money(Math.abs(m.in-m.out))}</b></p>`
- $('fflow').setAttribute('aria-label',months.map(m=>`${m.n}: ${money(m.in)} in, ${money(m.out)} out`).join('. '))
- $('fflow').innerHTML=months.map(m=>`<div title="${esc(m.n)}: ${money(m.in)} in, ${money(m.out)} out"><span><i style="height:${Math.max(0,100*m.in/top)}%"></i><i style="height:${Math.max(0,100*m.out/top)}%"></i></span>${esc(m.n)}</div>`).join('')
+const hbar=(n,v,f,c)=>`<div><p><span>${esc(n)}</span><span>${v}</span></p><div class="track" aria-hidden="true"><i style="width:${100*Math.max(0,f)}%${c?`;background:${c}`:''}"></i></div></div>`
+const blank=t=>`<div class="blank">${t}</div>`
+function drawCats(l,b){
+ // without a bank there are no categories, so typed spending is grouped by what it was for
+ const by={};for(const x of l){const n=bank?x.cat:x.name;by[n]=(by[n]||0)+x.amount}
+ const a=Object.entries(by).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]),show=a.length>6?[...a.slice(0,5),['Everything else',a.slice(5).reduce((n,x)=>n+x[1],0)]]:a,sum=show.reduce((n,x)=>n+x[1],0),most=Math.max(...show.map(x=>x[1]))
+ $('fcat-t').textContent=a.length?'This month':''
+ $('fcats').innerHTML=show.map(([n,v])=>hbar(n,`${money(v)} <small style="color:var(--soft);font-weight:400">${Math.round(100*v/sum)}%</small>`,v/most)).join('')||blank(bank?'No spending yet this month':'Connect your bank or add spending to see where your money goes')}
+// running totals, so the slope shows how fast the money goes
+function drawTrend(per,l,limit,now,md){
+ const run=a=>{let n=0;return a.map(v=>n+=v)},today=now.getDate(),prev=new Date(now.getFullYear(),now.getMonth()-1,1),pk=gkey(prev).slice(0,7),was=Array(new Date(now.getFullYear(),now.getMonth(),0).getDate()).fill(0)
+ for(const x of l)if(x.date.startsWith(pk))was[+x.date.slice(8)-1]+=x.amount
+ const cur=run(per.slice(0,today)),old=run(was),any=cur.at(-1)>0,past=old.at(-1)>0,top=Math.max(1,...cur,...old,limit)*1.12,days=Math.max(per.length,was.length),x=i=>100*i/(days-1),y=v=>100-100*v/top
+ $('ftrend-t').textContent=any?`${money(cur.at(-1))} so far`:''
+ if(!any&&!past)return $('ftrend').innerHTML=blank(bank?'No spending yet this month':'Connect your bank or add spending to see your month build up')
+ const path=a=>a.map((v,i)=>`${i?'L':'M'}${x(i)} ${y(v)}`).join('')
+ $('ftrend').innerHTML=`<div class="plot" tabindex="0" role="slider" aria-label="Spending by day" aria-valuemin="1" aria-valuemax="${days}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${limit>0?`<path d="M0 ${y(limit)}H100" stroke="var(--soft)" stroke-dasharray="4 5" style="stroke-width:1.5"/>`:''}${past?`<path d="${path(old)}" stroke="var(--soft)" opacity=".55"/>`:''}<path d="${path(cur)}L${x(today-1)} 100L0 100Z" fill="var(--blue)" opacity=".12"/><path d="${path(cur)}" stroke="var(--blue)"/></svg>${limit>0?`<em style="top:${y(limit)}%">Your limit ${money(limit)}</em>`:''}<u></u><i></i></div><div class="fdays"><span>1</span><span>${Math.ceil(days/2)}</span><span>${days}</span></div><div class="lines" aria-live="off"></div>`
+ const box=$('ftrend').firstElementChild,say=$('ftrend').lastElementChild;let at=today
+ const show=d=>{at=Math.min(days,Math.max(1,d));const mine=at<=cur.length,v=mine?cur[at-1]:null
+  box.children[box.children.length-2].style.left=x(at-1)+'%';const dot=box.lastElementChild;dot.hidden=!mine;if(mine){dot.style.left=x(at-1)+'%';dot.style.top=y(v)+'%'}
+  const lines=[mine&&['var(--blue)',`${md(new Date(now.getFullYear(),now.getMonth(),at))}: ${money(v)}`],past&&at<=old.length&&['var(--soft)',`${md(new Date(prev.getFullYear(),prev.getMonth(),at))}: ${money(old[at-1])}`]].filter(Boolean)
+  say.innerHTML=lines.map(([c,t])=>`<span><i style="--c:${c}"></i>${t}</span>`).join('');box.setAttribute('aria-valuenow',at);box.setAttribute('aria-valuetext',lines.map(z=>z[1]).join(', '))}
+ box.onpointermove=box.onpointerdown=e=>{const q=box.getBoundingClientRect();show(Math.round((e.clientX-q.left)/q.width*(days-1))+1)}
+ box.onpointerleave=()=>show(today)
+ box.onkeydown=e=>{const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(d){e.preventDefault();show(at+d)}}
+ show(today)}
+function drawFlow(now){
+ $('fnet').textContent=''
+ if(!bank)return $('fflow').innerHTML=blank('Connect your bank to compare what comes in with what goes out')
+ const months=[5,4,3,2,1,0].map(i=>{const d=new Date(now.getFullYear(),now.getMonth()-i,1),k=gkey(d).slice(0,7),sum=t=>bank.moves.reduce((n,x)=>n+(x.kind==t&&x.date.startsWith(k)?x.amount:0),0);return{n:fmt(d,{month:'short'}),in:sum('in'),out:sum('out')}}),top=Math.max(...months.flatMap(m=>[m.in,m.out])),m=months[5]
+ if(top<=0)return $('fflow').innerHTML=blank('No money in or out in the last six months')
+ $('fnet').textContent=m.in<m.out?`${money(m.out-m.in)} more out this month`:`${money(m.in-m.out)} kept this month`
+ $('fflow').innerHTML=`<div class="flow" role="img" aria-label="${esc(months.map(m=>`${m.n}: ${money(m.in)} in, ${money(m.out)} out`).join('. '))}">${months.map(m=>`<div title="${esc(m.n)}: ${money(m.in)} in, ${money(m.out)} out"><span><i style="height:${Math.max(0,100*m.in/top)}%"></i><i style="height:${Math.max(0,100*m.out/top)}%"></i></span>${esc(m.n)}</div>`).join('')}</div><div class="lines"><span><i style="--c:light-dark(#b0caf8,#b9d2fc)"></i>In</span><span><i style="--c:var(--blue)"></i>Out</span></div>`}
+function drawBank(still){
  $('fnetw').textContent=`${money(bank.accounts.reduce((n,x)=>n+x.amount,0))} in total`
  $('faccts').innerHTML=bank.accounts.map(x=>still(x.name,{cash:'Checking',savings:'Savings',card:'Credit card, owed',loan:'Loan, owed'}[x.type]||'Other',x.amount===null?'–':money(x.amount))).join('')}
 // a dialog stays open until its change is stored, so a failed save loses nothing
