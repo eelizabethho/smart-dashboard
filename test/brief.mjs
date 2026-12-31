@@ -15,9 +15,6 @@ const readTracker=new Function(html.match(/const stage=[\s\S]*?\n(?=const whyIn)
 const rows=['📤 Applied','Applied','💻 OA / Assessment','🗣️ Interviewing','🎉 Offer','❌ Rejected','👻 Ghosted','Role closed','📝 Applying'].map(s=>['Nov 9, 2026','Acme','Intern',s])
 assert.deepEqual(readTracker([['Job Tracker'],[],['Date Applied','Company','Role','Status'],...rows]).map(j=>j.s),['Waiting','Waiting','In progress','In progress','Offer','Rejected','Closed','Closed'])
 assert.deepEqual(readTracker([['Date Found','Company']]),[],'other tabs are skipped')
-const readLeads=new Function(html.match(/function readLeads[\s\S]*?\n(?=const whyIn)/)[0]+'return readLeads')()
-const lead=(co,role,notes,pri='normal',posted='Nov 9, 2026')=>['Nov 9, 2026',co,role,posted,'https://jobs.example/x',pri,notes]
-assert.deepEqual(readLeads([['New Leads'],['Date Found','Company','Role','Date Posted','Apply Link','Priority','Notes'],lead('Old','Intern',''),lead('New','Intern','','normal','Nov 12, 2026'),lead('Star','Intern','BLOCKED: needs a password','⭐ top choice'),lead('Soon','Intern','posting open (closes Jan 31, 2027), form left'),lead('Late','Intern','Deadline Nov 20, 2026'),lead('Sent','Intern','note | APPLIED 11/09/2026'),lead('Shut','Intern','SKIPPED: posting closed'),lead('Acme','Intern','')],[{co:'ACME',role:'Intern'}],new Date(2027,0,4)).map(x=>x.co),['Soon','Star','New','Old'],'closing date, then top choice, then newest; handled and past ones are left out')
 const now=new Date(2027,0,4,12),at=(h,m=0)=>new Date(2027,0,4,h,m),ev=(s,e,all)=>({s,e,all,t:'Event',where:''})
 const plan=readBrief({plan:[{start:'13:00',minutes:60,text:'Fits',src:'c1'},{start:'14:30',minutes:60,text:'Hits event',src:'c1'},{start:'13:30',minutes:30,text:'Hits block',src:'c1'},{start:'09:00',minutes:30,text:'Past',src:'c1'},{start:'25:00',text:'Bad time',src:'c1'},{start:'16:00',minutes:9999,text:'Long',src:'c1'}]},src).plan
 assert.deepEqual(plan.map(b=>b.minutes),[60,60,30,30,180],'bad times are dropped, lengths are capped')
@@ -32,4 +29,9 @@ assert.deepEqual(suggest({skip:['Long'],plan:[...plan,{start:'19:30',minutes:30,
 assert.deepEqual(suggest({plan:plan.slice(0,1)},[],now,'Brisk walk').map(x=>x.text),['Brisk walk','Fits'],'the planned workout is offered')
 assert.equal(+freeSlot([ev(at(12),at(13,30))],now),+at(13,30),'next free hour')
 assert.equal(+freeSlot([],at(20,45)),+new Date(2027,0,5,9),'late evening moves to the next morning')
+const readNews=new Function(html.split('// news:start')[1].split('// news:end')[0]+'return readNews')()
+const story=(title,date,url)=>({about:'AI',title,text:'It shipped.',date,url}),from=[{url:'https://www.example.com/a/'},{url:'https://example.com/old'},{url:'https://example.com/next'},{url:'javascript:alert(1)'}]
+const read=readNews('Here: '+JSON.stringify({items:[story('Older','2026-12-28','https://example.com/a'),story('New','2027-01-03','https://example.com/a?ref=x'),story('Invented','2027-01-03','https://example.com/made-up'),story('Old','2026-11-01','https://example.com/old'),story('Future','2027-02-01','https://example.com/next'),story('No date','','https://example.com/a'),story('Script','2027-01-03','javascript:alert(1)'),null]}),from,now)
+assert.deepEqual(read.map(x=>x.title),['New','Older'],'news needs a real source and a recent date, newest first')
+assert.equal(read[0].text,'It shipped');assert.equal(read[0].url,from[0].url,'links come from the search, never from the answer');assert.equal(readNews('no json',from,now),null)
 console.log('ok')
