@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert'
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8')
-const {readBrief,dayPlan,interviews}=new Function(html.split('// brief:start')[1].split('// brief:end')[0]+'return{readBrief,dayPlan,interviews}')()
+const {readBrief,dayPlan,interviews,suggest,freeSlot}=new Function(html.split('// brief:start')[1].split('// brief:end')[0]+'return{readBrief,dayPlan,interviews,suggest,freeSlot}')()
 const src={e1:{from:'Acme',url:'https://mail.google.com/x'},c1:{from:'Calendar',url:'#calendar'}}
 const b=readBrief({have:[{text:'Join call',why:'3 PM',src:'c1'},{text:'Invented',src:'e9'},{text:'Proto',src:'constructor'},{src:'e1'},null],attention:[{text:'Reply',src:'e1',url:'https://evil.example'}],attention2:7,should:'no'},src)
 assert.deepEqual(b.have,[{text:'Join call',why:'3 PM',from:'Calendar',url:'#calendar'}],'items need a real source and text')
@@ -26,4 +26,9 @@ assert.deepEqual(dayPlan(plan.slice(0,1),[ev(at(13),at(13))],now).map(x=>x.text)
 const talk=(t,s,e,all=false)=>({...ev(s,e,all),t})
 const found=readBrief({interviews:[{date:'2027-01-04',time:'14:30',text:'Same as calendar',src:'e1'},{date:'2027-01-04',time:'17:00',text:'Second one',src:'e1'},{date:'2027-01-06',time:'late',text:'No time',src:'e1'},{date:'2027-01-03',time:'10:00',text:'Past',src:'e1'},{date:'2027-01-07',text:'Invented',src:'e9'}]},src).interviews
 assert.deepEqual(interviews([talk('Interview with Acme',at(14),at(15)),talk('Interview prep',at(16),at(17)),talk('Interview over',at(9),at(10)),talk('Dentist',at(13),at(14))],found,now).map(x=>x.text),['Interview with Acme','Second one','No time'],'only real interviews ahead, each listed once')
+const ideas=suggest({skip:['Long'],plan:[...plan,{start:'19:30',minutes:30,text:'Read'}],interviews:found,should:[{text:'READ'},{text:'Extra'}]},[ev(at(15),at(16))],now).map(x=>x.text)
+assert.deepEqual(ideas,['Interview: Same as calendar','Interview: Second one','Interview: No time'],'interviews missing from the calendar come first, three at most')
+assert.deepEqual(suggest({skip:['Long'],plan:[...plan,{start:'19:30',minutes:30,text:'Read'}],should:[{text:'READ'},{text:'Extra'}]},[ev(at(15),at(16))],now).map(x=>x.text),['Fits','Read','Extra'],'dismissed ideas stay away, repeats are dropped')
+assert.equal(+freeSlot([ev(at(12),at(13,30))],now),+at(13,30),'next free hour')
+assert.equal(+freeSlot([],at(20,45)),+new Date(2027,0,5,9),'late evening moves to the next morning')
 console.log('ok')
