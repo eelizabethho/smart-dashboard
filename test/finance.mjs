@@ -40,4 +40,10 @@ assert.deepEqual(card({},[T(-150,'LOAN_PAYMENTS','',{account_type:'credit'}),T(-
 // what the charge view shows comes straight from the bank, and a prediction keeps the charges behind it
 let one=readBank([],[T(12,'OTHER','',{description:'SHOP 0042',account_name:'Card',account_mask:'0000',pending:true})]).moves[0];assert.deepEqual([one.text,one.acct,one.pending],['SHOP 0042','Card, ending 0000',true])
 assert.deepEqual(recurring(shop,now).map(x=>x.seen.length),[3,2])
+// later starts, yearly fees, dismissed charges and the bank's own price
+assert.equal(budget(plan,asBills([{...sub('Gym',1500),from:'2026-03-24'},{kind:'year',name:'Fee',amount:4900,date:'2026-03-07'}],now),now).bills,0)
+assert.equal(budget(plan,asBills([{...sub('Gym',1500),from:'2026-02-24'},{kind:'year',name:'Fee',amount:4900,date:'2025-02-27'}],now),now).bills,6400)
+const wash=out('Corner Shop','Shopping',900,'2026-01-09','2026-02-09');assert.equal(bankItems({moves:wash},[],now).all.length,1);assert.equal(bankItems({moves:wash},[{kind:'hide',name:'Corner Shop'}],now).all.length,0)
+assert.equal(bankItems({moves:out('Tool Co','Shopping',800,'2025-12-20','2026-01-20')},[sub('Tool',700)],now).items.find(x=>x.kind=='bill').amount,800)
+assert.ok(payee(sub('Apple',300),{name:'iCloud Subscription',amount:300}))
 console.log('ok')
