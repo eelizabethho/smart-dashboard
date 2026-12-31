@@ -11,4 +11,17 @@ b=budget(plan,[...items,{kind:'save',amount:60000,date:'2026-02-11'}],now)
 assert.equal(b.left,69950) // saving more than planned lowers what is left
 b=budget(plan,[...items,{kind:'spend',amount:200000,date:'2026-02-28'}],new Date(2026,1,28))
 assert.equal(b.left,-100050);assert.equal(b.daily,0);assert.equal(b.days,1)
+const page=readFileSync(new URL('../index.html',import.meta.url),'utf8'),{recurring,bankItems,readBank}=new Function(page.match(/function readBank[\s\S]*?\n(?=const asDay)/)[0]+'return{recurring,bankItems,readBank}')()
+const out=(name,cat,amount,...dates)=>dates.map(date=>({name,cat,amount,date,kind:'out'}))
+const moves=[...out('Music','Subscriptions',1000,'2025-12-05','2026-01-05','2026-02-05'),...out('Rent','Rent',90000,'2025-11-28','2025-12-28','2026-01-28'),...out('Cafe','Food',500,'2026-02-01','2026-02-03','2026-02-10'),{name:'To savings',cat:'Transfer',kind:'move',amount:20000,date:'2026-02-02'},{name:'Pay',cat:'Income',kind:'in',amount:150000,date:'2026-02-01'}]
+assert.deepEqual(recurring(moves,now).map(x=>[x.name,x.next,x.bill]),[['Music','2026-03-05',false],['Rent','2026-02-28',true]])
+const typed=[{kind:'bill',name:'rent',amount:90000,day:28},{kind:'bill',name:'Gym',amount:3000,day:25},{kind:'spend',name:'typed',amount:777,date:'2026-02-03'}]
+b=budget(plan,bankItems({moves},typed,now).items,now)
+assert.equal(b.spent,2500);assert.equal(b.bills,93000) // rent counted once, music already paid, transfers and typed spending ignored
+assert.equal(recurring(out('Old','Subscriptions',900,'2025-09-01','2025-10-01','2025-11-01'),now).length,0)
+const T=(amount,category,category_detail='',o={})=>({amount,category,category_detail,date:'2026-02-03',merchant_name:null,description:'x',currency:'USD',...o})
+const read=readBank([{name:'C',type:'depository',subtype:'checking',balances:{current:10.1}},{name:'S',type:'depository',subtype:'savings',balances:{current:null,available:5}},{name:'V',type:'credit',subtype:'credit card',balances:{current:20,available:900}},{name:'L',type:'loan',balances:{}},{name:'E',type:'depository',currency:'EUR',balances:{current:1}}],
+ [T(12.34,'FOOD_AND_DRINK'),T(-5,'Food and drink'),T(-900,'INCOME','INCOME_WAGES'),T(50,'TRANSFER_OUT'),T(70,'LOAN_PAYMENTS','LOAN_PAYMENTS_CREDIT_CARD_PAYMENT'),T(80,'LOAN_PAYMENTS','LOAN_PAYMENTS_CAR_PAYMENT'),T(-9,null),T(NaN,'OTHER'),T(3,'OTHER','',{date:null})])
+assert.deepEqual(read.accounts.map(x=>[x.type,x.amount]),[['cash',1010],['savings',500],['card',-2000],['loan',null]]);assert.equal(read.skipped,true)
+assert.deepEqual(read.moves.map(x=>[x.kind,x.amount]),[['out',1234],['out',-500],['in',90000],['move',5000],['move',7000],['out',8000],['in',900]]);assert.equal(read.moves[0].cat,'Food and drink')
 console.log('ok')
