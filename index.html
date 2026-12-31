@@ -6,7 +6,8 @@
 <script>{let l;try{l=localStorage.look}catch{}document.documentElement.dataset.look=l||document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}</script>
 <style>
 :root{color-scheme:light;--bg:light-dark(#fff,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--soft:light-dark(#6e6e73,#a1a1a6);--card:light-dark(#f5f5f7,#1c1c1e);--top:light-dark(#fff,#2c2c2e);--fill:light-dark(#e8e8ed,#3a3a3c);--fill2:light-dark(#d8d8de,#4a4a4d);--line:light-dark(#1d1d1f1f,#ffffff24);--hover:light-dark(#1d1d1f12,#ffffff1a);--ghost:light-dark(#1d1d1f1c,#ffffff2b);--blue:#1e6ef4;--link:light-dark(#1e6ef4,#78aaff);--red:light-dark(#c9000f,#ff6961);--deep:light-dark(#0b3d91,#b9d2fc);--pale:light-dark(#78aaff,#4d7fd0);--s:0px;--end:150px}
-:root[data-look=dark]{color-scheme:dark}
+/* important, so that a color-scheme set by the app around the page cannot override the switch */
+:root[data-look=light]{color-scheme:light!important}:root[data-look=dark]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -19,7 +20,7 @@ h1{font-size:clamp(44px,7.4vw,80px)}
 #me b{display:none}
 h2{font-size:clamp(24px,2.9vw,32px)}
 h3{font-size:21px}
-h2 span,h3 span{color:var(--soft)}
+h2 span,h3 span{color:var(--soft)}:is(h2,h3):not(#gsum)>span{margin-left:.3em}
 main{--g:max(20px,(100vw - var(--s) - 1120px)/2);--l:calc(var(--s) + var(--g));padding:clamp(32px,6.5vh,72px) var(--g) var(--end) var(--l)}
 [hidden]{display:none!important}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:clamp(24px,4.5vh,44px)}
@@ -225,18 +226,18 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
 @media(min-width:1180px){#look{left:28px;width:192px;display:flex;align-items:center;gap:12px;padding:0 14px}#look span{display:inline}}
 </style></head><body>
 <main id="p-home">
- <header><h1 id="hi">Hello.</h1><p><b id="day" style="font-weight:600"></b><span id="now"></span></p></header>
+ <header><h1 id="hi">Hello</h1><p><b id="day" style="font-weight:600"></b><span id="now"></span></p></header>
  <div class="note" role="status"></div>
  <p id="btoday" hidden></p>
  <div class="duo">
-  <section><h2>Today.</h2><div id="bday"></div><div id="bhavebox"><h3>To do.</h3><div id="bhave"></div></div>
+  <section><h2>Today</h2><div id="bday"></div><div id="bhavebox"><h3>To do</h3><div id="bhave"></div></div>
    <details id="bmore"><summary>More ideas</summary><div id="bshould"></div></details></section>
-  <section><h2>This week. <span id="wcount"></span></h2><div id="week"></div></section>
+  <section><h2>This week <span id="wcount"></span></h2><div id="week"></div></section>
  </div>
  <div class="foot"><span data-bwhen role="status"></span><button data-bgo>Refresh</button></div>
 </main>
 <main id="p-calendar" hidden>
- <header><h1 id="mname" aria-live="polite">Calendar.</h1><div class="tools">
+ <header><h1 id="mname" aria-live="polite">Calendar</h1><div class="tools">
   <button class="btn" id="mnew">Create</button>
   <div class="seg" id="modes" role="group" aria-label="View"><button data-m="day">Day</button><button data-m="week">Week</button><button data-m="month">Month</button></div>
   <button class="btn quiet" id="mtoday">Today</button>
@@ -247,12 +248,12 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
 </main>
 <dialog id="ev" aria-label="Event"></dialog>
 <main id="p-goals" hidden>
- <header><h1>Goals.</h1><p><b id="gstreak" style="font-weight:600"></b><span id="gtoday"></span></p></header>
+ <header><h1>Goals</h1><p><b id="gstreak" style="font-weight:600"></b><span id="gtoday"></span></p></header>
  <div class="note" id="gnote" role="status" hidden></div>
  <section class="k">
-  <div class="gbar"><h2 id="gsum">Your year.</h2><select id="gpick" aria-label="Show one goal or all" hidden></select></div>
+  <div class="gbar"><h2 id="gsum">Your year</h2><select id="gpick" aria-label="Show one goal or all" hidden></select></div>
   <div class="yr" id="gyr"><div class="sq" id="gsq" role="group" aria-label="Steps each day over the last year. Use the arrow keys to change the day."></div></div>
-  <div class="gbar"><p style="color:var(--soft);font-size:15px">Select a square to see or change that day.</p><div class="key" aria-hidden="true">Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div></div>
+  <div class="gbar"><p style="color:var(--soft);font-size:15px">Select a square to see or change that day</p><div class="key" aria-hidden="true">Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div></div>
  </section>
  <div class="head" style="margin:36px 0 16px;flex-wrap:wrap"><h2 id="gday"></h2><div style="display:flex;gap:8px"><button class="btn quiet" id="gnow" hidden>Back to today</button><button class="btn" id="gnew" disabled>Add goal</button></div></div>
  <div id="glist"></div>
@@ -265,21 +266,21 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
  </form></dialog>
 </main>
 <main id="p-finance" hidden>
- <header><h1>Finance.</h1><p><b id="fdaily" style="font-weight:600"></b><span id="fdays"></span></p></header>
+ <header><h1>Finance</h1><p><b id="fdaily" style="font-weight:600"></b><span id="fdays"></span></p></header>
  <div class="note" id="fnote" role="status" hidden></div>
  <div class="note" id="fbank" role="status" hidden><span></span><button class="btn">Try again</button></div>
  <div class="bento">
-  <section class="a"><div class="bar"><h2 id="fleft-t">You can spend.</h2><button class="btn quiet" id="fedit" disabled>Edit plan</button></div><div class="big" id="fleft">–</div><div class="track" aria-hidden="true"><i id="fused" style="width:0"></i></div><div class="sum" id="fsum"></div></section>
-  <section class="c k"><h3>Savings. <span id="fgoal"></span></h3><div class="big" id="fsaved">–</div><div class="track" aria-hidden="true"><i id="fpart" style="width:0"></i></div><div class="sum" id="fput"></div></section>
-  <section class="two" data-bank hidden><h3>Spending. <span id="fcat-t"></span></h3><div class="cats" id="fcats"></div></section>
-  <section class="two" data-bank hidden><h3>Cash flow. <span>Six months.</span></h3><div class="sum" id="fnet" style="margin:0"></div><div class="flow" id="fflow" role="img"></div><div class="key" aria-hidden="true"><i class="l1"></i>In<i class="l3" style="margin-left:10px"></i>Out</div></section>
-  <section class="two" data-bank hidden style="gap:10px"><h3>Accounts. <span id="fnetw"></span></h3><div id="faccts"></div></section>
-  <section class="two" data-bank hidden style="gap:10px"><h3>Subscriptions. <span id="fsubs-t"></span></h3><div id="fsubs"></div></section>
-  <section data-typed><h3>Spending. <span>Each day.</span></h3><div class="bars" id="fbars" role="img"></div></section>
-  <section id="fbillbox" style="gap:10px"><div class="bar"><h3>Bills. <span id="fbills-t">Monthly.</span></h3><button class="btn quiet" data-new="bill" disabled>Add</button></div><div id="fbills"></div></section>
+  <section class="a"><div class="bar"><h2 id="fleft-t">You can spend</h2><button class="btn quiet" id="fedit" disabled>Edit plan</button></div><div class="big" id="fleft">–</div><div class="track" aria-hidden="true"><i id="fused" style="width:0"></i></div><div class="sum" id="fsum"></div></section>
+  <section class="c k"><h3>Savings <span id="fgoal"></span></h3><div class="big" id="fsaved">–</div><div class="track" aria-hidden="true"><i id="fpart" style="width:0"></i></div><div class="sum" id="fput"></div></section>
+  <section class="two" data-bank hidden><h3>Spending <span id="fcat-t"></span></h3><div class="cats" id="fcats"></div></section>
+  <section class="two" data-bank hidden><h3>Cash flow <span>Six months</span></h3><div class="sum" id="fnet" style="margin:0"></div><div class="flow" id="fflow" role="img"></div><div class="key" aria-hidden="true"><i class="l1"></i>In<i class="l3" style="margin-left:10px"></i>Out</div></section>
+  <section class="two" data-bank hidden style="gap:10px"><h3>Accounts <span id="fnetw"></span></h3><div id="faccts"></div></section>
+  <section class="two" data-bank hidden style="gap:10px"><h3>Subscriptions <span id="fsubs-t"></span></h3><div id="fsubs"></div></section>
+  <section data-typed><h3>Spending <span>Each day</span></h3><div class="bars" id="fbars" role="img"></div></section>
+  <section id="fbillbox" style="gap:10px"><div class="bar"><h3>Bills <span id="fbills-t">Monthly</span></h3><button class="btn quiet" data-new="bill" disabled>Add</button></div><div id="fbills"></div></section>
  </div>
- <section style="margin-top:12px;gap:10px"><div class="bar"><h2>This month.</h2><div data-typed style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn quiet" data-new="save" disabled>Add savings</button><button class="btn" data-new="spend" disabled>Add spending</button></div></div><div id="flist"></div><button class="btn quiet" id="fall" style="align-self:start" hidden>Show all</button></section>
- <dialog class="sheet" id="fplan" aria-labelledby="fp-t"><form><h2 id="fp-t">Monthly plan.</h2>
+ <section style="margin-top:12px;gap:10px"><div class="bar"><h2>This month</h2><div data-typed style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn quiet" data-new="save" disabled>Add savings</button><button class="btn" data-new="spend" disabled>Add spending</button></div></div><div id="flist"></div><button class="btn quiet" id="fall" style="align-self:start" hidden>Show all</button></section>
+ <dialog class="sheet" id="fplan" aria-labelledby="fp-t"><form><h2 id="fp-t">Monthly plan</h2>
   <label>Money coming in each month, after tax<input id="fp-income" type="number" inputmode="decimal" min="0" max="10000000" step=".01" required></label>
   <label>Save each month<input id="fp-save" type="number" inputmode="decimal" min="0" max="10000000" step=".01" required></label>
   <label>Already saved<input id="fp-start" type="number" inputmode="decimal" min="0" max="10000000" step=".01" required></label>
@@ -304,15 +305,15 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
  <div class="head" style="margin:36px 0 16px;flex-wrap:wrap"><h2 id="hlday" aria-live="polite"></h2><div class="tools"><button class="btn quiet" id="hgoals" disabled>Set goals</button><div class="arrows"><button id="hprev" aria-label="Previous day"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hnext" aria-label="Next day"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
  <div id="hlog"></div>
  <div class="head" style="margin:36px 0 16px"><h2>Apple Watch</h2></div>
- <section id="hsetup" hidden><h2>Connect your watch. <span>Free, about ten minutes, once.</span></h2>
-  <h3>1. On your Mac, make a private inbox in Google.</h3><ol>
+ <section id="hsetup" hidden><h2>Connect your watch <span>Free, about ten minutes, once</span></h2>
+  <h3>1. On your Mac, make a private inbox in Google</h3><ol>
   <li>Open <a href="https://script.google.com/create" target="_blank" rel="noopener">a new Google script</a>. Use the Google account that you connected to Claude.</li>
   <li>Delete the text in the editor, paste the script below, then save.</li>
   <li>Select Deploy, New deployment, then the gear and Web app. Set Execute as to Me and Who has access to Anyone, then select Deploy.</li>
   <li>Select Authorize access. Google warns that it has not verified the app, because the app is your own script. Select Advanced, then continue.</li>
   <li>Copy the Web app URL and open it once. It should say Ready. Keep the URL private, because anyone who has it can send data to this page.</li></ol>
   <textarea id="hscript" readonly rows="6" aria-label="Google script" spellcheck="false"></textarea><button class="btn quiet" id="hcopy" style="align-self:start">Copy script</button>
-  <h3>2. On your iPhone, add the shortcut.</h3><ol>
+  <h3>2. On your iPhone, add the shortcut</h3><ol>
   <li>Open the file Health to Dashboard.shortcut, select Add Shortcut and paste your Web app URL when it asks.</li>
   <li>Run it once. Allow access to each health type and to script.google.com.</li>
   <li>In Shortcuts, open Automation and add a new one. Choose App, pick an app that you open once or twice a day, then choose Is Opened and Run Immediately. Select Health to Dashboard.</li></ol></section>
@@ -323,25 +324,25 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
  </form></dialog>
 </main>
 <main id="p-work" hidden>
- <header><h1>Work.</h1><p><b id="wsent" style="font-weight:600"></b><span id="wsub"></span></p></header>
+ <header><h1>Work</h1><p><b id="wsent" style="font-weight:600"></b><span id="wsub"></span></p></header>
  <div class="hnote" id="wnote" role="status" hidden></div>
  <div class="duo">
-  <section><h2>Needs you. <span>From your email.</span></h2><div id="battn"></div><p class="sub" id="bundo" role="status" hidden></p></section>
-  <section><h2>Coming up.</h2><div id="wint"></div></section>
-  <section><h2>What to apply to. <span id="wleadn"></span></h2><div id="wlead"></div><button class="btn quiet" id="wmore" style="align-self:start" hidden>Show all</button></section>
-  <section><h2>Applications. <span>Last 7 days.</span></h2><div class="bars" id="wbars" role="img" aria-label="No applications loaded yet"></div><div class="dl" id="wdays" aria-hidden="true"></div><p class="sub" id="wlast" hidden></p></section>
+  <section><h2>Needs you <span>From your email</span></h2><div id="battn"></div><p class="sub" id="bundo" role="status" hidden></p></section>
+  <section><h2>Coming up</h2><div id="wint"></div></section>
+  <section><h2>What to apply to <span id="wleadn"></span></h2><div id="wlead"></div><button class="btn quiet" id="wmore" style="align-self:start" hidden>Show all</button></section>
+  <section><h2>Applications <span>Last 7 days</span></h2><div class="bars" id="wbars" role="img" aria-label="No applications loaded yet"></div><div class="dl" id="wdays" aria-hidden="true"></div><p class="sub" id="wlast" hidden></p></section>
  </div>
  <div class="foot"><span data-bwhen></span><button data-bgo>Refresh</button></div>
 </main>
 <main id="p-school" hidden>
- <header><h1>School.</h1><p><b id="sleft" style="font-weight:600"></b><span id="sleft2"></span></p></header>
+ <header><h1>School</h1><p><b id="sleft" style="font-weight:600"></b><span id="sleft2"></span></p></header>
  <div class="note" role="status"></div>
  <div class="sch">
   <section><div class="bar"><h2 id="srange" aria-live="polite" style="font-size:24px"></h2><div class="arrows"><button id="sprev" aria-label="Previous week"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="snext" aria-label="Next week"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
    <div class="pie" id="spie"></div><button class="btn quiet" id="snow">Back to this week</button></section>
   <section><div class="bar"><div class="seg" id="stabs" role="group" aria-label="Show"></div><button class="btn" id="sadd" disabled>Add task</button></div><p id="ssay" role="alert"></p><div id="slist"></div></section>
  </div>
- <section id="ssetup" hidden><h2>Connect Canvas. <span>About two minutes, once.</span></h2><ol>
+ <section id="ssetup" hidden><h2>Connect Canvas <span>About two minutes, once</span></h2><ol>
   <li>Open <a href="https://canvas.instructure.com/calendar" target="_blank" rel="noopener">your Canvas calendar</a>. Select Calendar Feed on the right side, then copy the link. Keep it private, because anyone who has it can see your calendar.</li>
   <li>Open <a href="https://calendar.google.com/calendar/r/settings/addbyurl" target="_blank" rel="noopener">Add by URL in Google Calendar</a>, on a computer. Use the Google account that you connected to Claude. Paste the link and select Add calendar.</li>
   <li>Keep the word Canvas in the calendar's name, because this page looks for it. Then come back and select Refresh.</li></ol>
@@ -380,8 +381,9 @@ $('dock').onchange=e=>location.hash=e.target.value
 addEventListener('hashchange',show);show()
 // light or dark: the choice is kept in this browser; until one is made, the page follows Claude or the device
 const root=document.documentElement,sayLook=()=>{const d=root.dataset.look=='dark';$('look').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d?'M12 7a5 5 0 100 10 5 5 0 000-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM3.500 4.900l1.400-1.400 2.800 2.800-1.400 1.400zM16.300 17.700l1.400-1.400 2.800 2.800-1.400 1.400zM3.500 19.100l2.800-2.800 1.400 1.400-2.800 2.800zM16.300 6.300l2.800-2.800 1.400 1.400-2.800 2.800z':'M20.500 14.300A8.800 8.800 0 019.700 3.500 9 9 0 1020.500 14.300z'}"/></svg><span>${d?'Light mode':'Dark mode'}</span>`;$('look').ariaLabel=`Switch to ${d?'light':'dark'} mode`}
-const device=matchMedia('(prefers-color-scheme:dark)'),follow=()=>{let own;try{own=localStorage.look}catch{};if(!own)root.dataset.look=root.dataset.theme||(device.matches?'dark':'light');sayLook()}
-$('look').onclick=()=>{root.dataset.look=root.dataset.look=='dark'?'light':'dark';try{localStorage.look=root.dataset.look}catch{};sayLook()}
+let picked=''
+const device=matchMedia('(prefers-color-scheme:dark)'),follow=()=>{let own=picked;try{own||=localStorage.look}catch{};if(!own)root.dataset.look=root.dataset.theme||(device.matches?'dark':'light');sayLook()}
+$('look').onclick=()=>{picked=root.dataset.look=root.dataset.look=='dark'?'light':'dark';try{localStorage.look=picked}catch{};sayLook()}
 device.addEventListener('change',follow);new MutationObserver(follow).observe(root,{attributeFilter:['data-theme']});sayLook()
 
 // calendar
@@ -425,10 +427,10 @@ function drawWeek(){
  const now=new Date(),b=brief,fresh=b&&same(new Date(b.at),now),evs=(soon||[]).filter(e=>!e.hol),days=agenda(evs,(fitems||[]).filter(x=>x.kind=='bill'),[...todos(b?.due),...interviews(evs,b?.interviews,now).filter(x=>x.mail)],now),md=d=>fmt(d,{month:'short',day:'numeric'});wevs=[]
  // today: what has no time first, then the plan around the calendar
  const plan=dayPlan(fresh?b.plan||[]:[],evs,now)
- $('bday').innerHTML=days[0].items.filter(x=>!x.e||x.e.all).map(x=>ln(x,days[0].d)).join('')+plan.map(x=>x.ev?ln({e:x.ev},days[0].d):`<a class="ln own" href="${/^#[a-z]+$/.test(x.url)?x.url:'#work'}"><time>${esc(clock(x.s))}</time><b>${esc(x.text)}</b><small>${x.minutes} minutes</small></a>`).join('')||`<p class="sub">${soon?'Nothing else is planned today.':'Your day will appear here.'}</p>`
- $('wcount').textContent=`Through ${md(days[6].d)}.`
+ $('bday').innerHTML=days[0].items.filter(x=>!x.e||x.e.all).map(x=>ln(x,days[0].d)).join('')+plan.map(x=>x.ev?ln({e:x.ev},days[0].d):`<a class="ln own" href="${/^#[a-z]+$/.test(x.url)?x.url:'#work'}"><time>${esc(clock(x.s))}</time><b>${esc(x.text)}</b><small>${x.minutes} minutes</small></a>`).join('')||`<p class="sub">${soon?'Nothing else is planned today':'Your day will appear here'}</p>`
+ $('wcount').textContent=`Through ${md(days[6].d)}`
  const busy=days.slice(1).filter(x=>x.items.length)
- $('week').innerHTML=busy.map(({d,items})=>`<div class="dy"><h3>${esc(fmt(d,{weekday:'short'}))} <b>${d.getDate()}</b></h3><div>${items.map(x=>ln(x,d)).join('')}</div></div>`).join('')+`<p class="sub"${busy.length?' style="border-top:1px solid var(--line);padding-top:16px"':''}>${!soon?'Your week will appear here.':busy.length?busy.length<6?'The other days are open.':'':'Nothing planned this week.'}</p>`}
+ $('week').innerHTML=busy.map(({d,items})=>`<div class="dy"><h3>${esc(fmt(d,{weekday:'short'}))} <b>${d.getDate()}</b></h3><div>${items.map(x=>ln(x,d)).join('')}</div></div>`).join('')+`<p class="sub"${busy.length?' style="border-top:1px solid var(--line);padding-top:16px"':''}>${!soon?'Your week will appear here':busy.length?busy.length<6?'The other days are open':'':'Nothing planned this week'}</p>`}
 $('p-home').onclick=e=>{const b=e.target.closest('[data-w]');if(b)openEvent(wevs[b.dataset.w])}
 
 // calendar page
@@ -463,7 +465,7 @@ function drawMonth(){
  $('mprev').ariaLabel='Previous '+mode;$('mnext').ariaLabel='Next '+mode
  $('miniT').textContent=fmt(cur,my)
  $('mini').innerHTML=range(7,first).map(d=>`<span>${esc(fmt(d,{weekday:'narrow'}))}</span>`).join('')+range(42,first).map(d=>`<button data-go="${+d}" class="${d.getMonth()==cur.getMonth()?'':'out'} ${same(d,now)?'now':''}"${same(d,cur)?' aria-current="date"':''} aria-label="${esc(fmt(d,{weekday:'long',month:'long',day:'numeric'}))}">${d.getDate()}</button>`).join('')
- $('cals').innerHTML=cals.map((c,i)=>`<label style="--c:${c.c}"><input type="checkbox" data-c="${i}" ${off.has(c.id)?'':'checked'}>${esc(c.name)}</label>`).join('')||'<p style="color:var(--soft);font-size:15px">Your calendars appear here.</p>'
+ $('cals').innerHTML=cals.map((c,i)=>`<label style="--c:${c.c}"><input type="checkbox" data-c="${i}" ${off.has(c.id)?'':'checked'}>${esc(c.name)}</label>`).join('')||'<p style="color:var(--soft);font-size:15px">Your calendars appear here</p>'
  if(mode=='month'){drawn=mode
   const weeks=range(6,first).map((_,i)=>add(first,i*7))
   $('grid').innerHTML=`<div class="wdays">${range(7,first).map(d=>`<span>${esc(fmt(d,{weekday:'short'}))}</span>`).join('')}</div>`+weeks.map(w=>{const l=lanes(shown,w,7),days=range(7,w)
@@ -485,7 +487,7 @@ async function load(refresh){
  try{
   cals=((await call('list_calendars',{},refresh)).payload?.calendars||[]).map((c,i)=>({id:c.id,name:(c.summary||'Calendar').trim(),hol:/#holiday@/.test(c.id),c:/#holiday@/.test(c.id)?'#d92d20':tint[i%tint.length]}))
   const t=day0(new Date());soon=await fetchRange(t,add(t,31),refresh);drawBrief();await loadMonth(refresh);await loadSchool(refresh)
-  note(`Calendar updated at ${clock(new Date(at))}.${missed.length?` Could not load ${missed.join(', ')}.`:''}`,'Refresh')
+  note(`Calendar updated at ${clock(new Date(at))}${missed.length?'.'+` Could not load ${missed.join(', ')}.`:''}`,'Refresh')
  }catch(e){if(denied.includes(e?.code)){soon=month=sfeed=null;drawBrief();drawMonth();drawSchool()}
   note(why(e)+(soon?' Showing the last events loaded.':''),'Try again')}
  calTried=true;maybeBrief()}
@@ -570,7 +572,7 @@ function drawGoals(){
  if(!goals?.some(g=>g.id==gone))gone=''
  const cells=Array.from({length:365+now.getDay()},(_,i)=>add(start,i)),total=cells.reduce((n,d)=>n+steps(d,gone),0),n=streak(),t=steps(now)
  $('gstreak').textContent=!ready?'':n?`${n}-day streak`:'Start a streak today';$('gtoday').textContent=ready?`${plural(t,'step')} today`:''
- $('gsum').innerHTML=ready?`${plural(total,'step')} <span>in the last year.</span>`:'Your year.'
+ $('gsum').innerHTML=ready?`${plural(total,'step')} <span>in the last year</span>`:'Your year'
  let was=-1
  const months=Array.from({length:53},(_,w)=>{const d=add(start,w*7),m=d.getMonth();if(m==was)return'';was=m
   return w<51&&add(d,14).getMonth()==m?`<span style="grid-area:1/${w+2}">${esc(fmt(d,{month:'short'}))}</span>`:''}).join('')
@@ -579,9 +581,9 @@ function drawGoals(){
    return`<button id="s-${gkey(d)}" data-d="${+d}" class="l${level(c)}" style="grid-area:${i%7+2}/${Math.floor(i/7)+2}" aria-pressed="${on}" tabindex="${on?0:-1}" aria-label="${esc(l)}" title="${esc(l)}"></button>`}).join('')
  $('gpick').hidden=!goals?.length
  $('gpick').innerHTML=[{id:'',name:'All goals'},...goals||[]].map(g=>`<option value="${esc(g.id)}" ${g.id==gone?'selected':''}>${esc(g.name)}</option>`).join('')
- $('gday').textContent=same(gsel,now)?'Today.':fmt(gsel,{weekday:'long',month:'long',day:'numeric'})+'.'
+ $('gday').textContent=same(gsel,now)?'Today':fmt(gsel,{weekday:'long',month:'long',day:'numeric'})
  $('gnew').disabled=!ready;$('gnow').hidden=same(gsel,now)
- $('glist').innerHTML=!ready?'<p style="color:var(--soft)">Your goals will appear here.</p>':goals.map(g=>{const c=steps(gsel,g.id),done=num(g.start)+Object.values(log).reduce((n,r)=>n+num(r[g.id]),0),id=esc(g.id),name=esc(g.name)
+ $('glist').innerHTML=!ready?'<p style="color:var(--soft)">Your goals will appear here</p>':goals.map(g=>{const c=steps(gsel,g.id),done=num(g.start)+Object.values(log).reduce((n,r)=>n+num(r[g.id]),0),id=esc(g.id),name=esc(g.name)
   const total=num(g.total)||1,when=same(gsel,now)?'today':'on '+fmt(gsel,{month:'short',day:'numeric'})
   const bar=total<=12?`<div class="bits" aria-hidden="true">${Array.from({length:total},(_,i)=>`<i class="${i<done?'on':''}"></i>`).join('')}</div>`:`<div class="track" aria-hidden="true"><i style="width:${Math.min(100,100*done/total)}%"></i></div>`
   return`<section class="g"><div class="top"><div><h3>${name}</h3><p>${esc(g.unit)}</p></div><button class="edit" id="e-${id}" data-e="${id}" aria-label="Edit ${name}"><svg viewBox="0 0 24 24" width="20" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
@@ -600,7 +602,7 @@ $('gnow').onclick=()=>{gsel=day0(new Date());drawGoals();$('s-'+gkey(gsel)).focu
 $('gsq').onclick=e=>{const b=e.target.closest('button');if(b){gsel=new Date(+b.dataset.d);drawGoals()}}
 $('gsq').onkeydown=e=>{const n={ArrowUp:-1,ArrowDown:1,ArrowLeft:-7,ArrowRight:7}[e.key];if(!n)return;e.preventDefault()
  const b=$('s-'+gkey(add(gsel,n)));if(b){gsel=add(gsel,n);b.focus();drawGoals()}}
-function gopen(g){gedit=g?.id||'';$('gft').textContent=g?'Edit goal.':'New goal.'
+function gopen(g){gedit=g?.id||'';$('gft').textContent=g?'Edit goal':'New goal'
  $('gf-name').value=g?.name||'';$('gf-unit').value=g?.unit||'';$('gf-total').value=g?num(g.total):10;$('gf-start').value=num(g?.start)
  $('gf-del').hidden=!g;$('gf-del').textContent='Delete';$('gform').showModal()}
 $('gnew').onclick=()=>gopen();$('gf-no').onclick=()=>$('gform').close()
@@ -664,10 +666,10 @@ function drawFinance(){
  document.querySelectorAll('#fedit,#p-finance [data-new]').forEach(x=>x.disabled=!fitems)
  $('fedit').textContent=fitems&&!fplan?'Set up plan':'Edit plan'
  $('fdaily').textContent=fplan?`${money(b.daily)} a day`:'';$('fdays').textContent=fplan?(b.days==1?'Last day of the month':`${b.days} days left this month`):''
- $('fleft-t').textContent=b.left<0&&fplan?'Over your plan by.':'You can spend.'
+ $('fleft-t').textContent=b.left<0&&fplan?'Over your plan by':'You can spend'
  $('fleft').textContent=fplan?money(Math.abs(b.left)):'–';$('fused').style.width=fplan?`${Math.min(100,100*b.spent/Math.max(1,b.spent+b.left))}%`:0
- $('fsum').innerHTML=fplan?sumRow('Coming in',p.income)+sumRow(bank?'Bills still to pay':'Bills',-b.bills)+sumRow('Set aside for savings',-b.hold)+sumRow('Spent so far',-b.spent):`<p>${fitems?'Select Set up plan to enter your monthly income and savings.':'Your plan will appear here.'}</p>`
- $('fsaved').textContent=fitems||bank?money(b.saved):'–';$('fgoal').textContent=p.goal?`Goal ${money(p.goal)}.`:'';$('fpart').style.width=p.goal?`${Math.min(100,100*b.saved/p.goal)}%`:0
+ $('fsum').innerHTML=fplan?sumRow('Coming in',p.income)+sumRow(bank?'Bills still to pay':'Bills',-b.bills)+sumRow('Set aside for savings',-b.hold)+sumRow('Spent so far',-b.spent):`<p>${fitems?'Select Set up plan to enter your monthly income and savings':'Your plan will appear here'}</p>`
+ $('fsaved').textContent=fitems||bank?money(b.saved):'–';$('fgoal').textContent=p.goal?`Goal ${money(p.goal)}`:'';$('fpart').style.width=p.goal?`${Math.min(100,100*b.saved/p.goal)}%`:0
  $('fput').innerHTML=fplan&&!bank?`<p>Saved this month<b>${money(b.put)} of ${money(p.save)}</b></p>`:''
  const mine=items.filter(x=>x.kind!='bill'&&x.date.startsWith(b.k)).sort((x,y)=>y.date.localeCompare(x.date)||(y.at||0)-(x.at||0)),per=Array(b.last).fill(0)
  for(const x of mine)if(x.kind=='spend')per[+x.date.slice(8)-1]+=x.amount
@@ -675,32 +677,32 @@ function drawFinance(){
  $('fbars').innerHTML=per.map((v,i)=>`<i class="${v?'':'no'}" style="height:${v?Math.max(4,100*v/top):2}%" title="${esc(md(new Date(now.getFullYear(),now.getMonth(),i+1)))}: ${money(v)}"></i>`).join('')
  const row=(x,sub,v)=>`<button class="row" data-id="${esc(x.id)}"><span><b>${esc(x.name)}</b><small>${esc(sub)}</small></span><span>${v}</span></button>`
  const still=(a,s,v)=>`<div class="row"><span><b>${esc(a)}</b><small>${esc(s)}</small></span><span>${v}</span></div>`,recd=(real?.rec||[]).map(x=>({...x,d:asDay(x.next)}))
- $('fbillbox').className=bank?'two':'';$('fbills-t').textContent=bank?'Coming up.':'Monthly.'
- $('fbills').innerHTML=[...(real?.own||(fitems||[]).filter(x=>x.kind=='bill')).map(x=>({...x,d:due(x.day,now)})),...recd.filter(x=>x.bill)].sort((x,y)=>x.d-y.d).map(x=>(x.id?row:(x,s,v)=>still(x.name,s,v))(x,'Due '+md(x.d),money(x.amount))).join('')||'<p style="color:var(--soft)">No bills yet.</p>'
+ $('fbillbox').className=bank?'two':'';$('fbills-t').textContent=bank?'Coming up':'Monthly'
+ $('fbills').innerHTML=[...(real?.own||(fitems||[]).filter(x=>x.kind=='bill')).map(x=>({...x,d:due(x.day,now)})),...recd.filter(x=>x.bill)].sort((x,y)=>x.d-y.d).map(x=>(x.id?row:(x,s,v)=>still(x.name,s,v))(x,'Due '+md(x.d),money(x.amount))).join('')||'<p style="color:var(--soft)">No bills yet</p>'
  if(bank)drawBank(recd,b,now,md,still)
  $('fall').hidden=!bank||fmore||mine.length<=8
- $('flist').innerHTML=bank?mine.slice(0,fmore?undefined:8).map(x=>still(x.name,`${md(asDay(x.date))}, ${x.cat}`,money(x.amount))).join('')||'<p style="color:var(--soft)">No spending this month.</p>':mine.map(x=>row(x,`${md(asDay(x.date))}, ${x.kind=='save'?'savings':'spending'}`,money(x.amount))).join('')||'<p style="color:var(--soft)">Nothing added this month.</p>'
+ $('flist').innerHTML=bank?mine.slice(0,fmore?undefined:8).map(x=>still(x.name,`${md(asDay(x.date))}, ${x.cat}`,money(x.amount))).join('')||'<p style="color:var(--soft)">No spending this month</p>':mine.map(x=>row(x,`${md(asDay(x.date))}, ${x.kind=='save'?'savings':'spending'}`,money(x.amount))).join('')||'<p style="color:var(--soft)">Nothing added this month</p>'
 }
 function drawBank(rec,b,now,md,still){
  const cats={};for(const x of bank.moves)if(x.kind=='out'&&x.date.startsWith(b.k))cats[x.cat]=(cats[x.cat]||0)+x.amount
  const l=Object.entries(cats).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]),show=l.length>6?[...l.slice(0,5),['Everything else',l.slice(5).reduce((n,x)=>n+x[1],0)]]:l
- $('fcat-t').textContent=`${money(b.spent)} this month.`
- $('fcats').innerHTML=show.map(([n,v])=>`<div><p><span>${esc(n)}</span><span>${money(v)}</span></p><div class="track" aria-hidden="true"><i style="width:${100*v/Math.max(...show.map(x=>x[1]))}%"></i></div></div>`).join('')||'<p style="color:var(--soft)">No spending this month.</p>'
+ $('fcat-t').textContent=`${money(b.spent)} this month`
+ $('fcats').innerHTML=show.map(([n,v])=>`<div><p><span>${esc(n)}</span><span>${money(v)}</span></p><div class="track" aria-hidden="true"><i style="width:${100*v/Math.max(...show.map(x=>x[1]))}%"></i></div></div>`).join('')||'<p style="color:var(--soft)">No spending this month</p>'
  const months=[5,4,3,2,1,0].map(i=>{const d=new Date(now.getFullYear(),now.getMonth()-i,1),k=gkey(d).slice(0,7),sum=t=>bank.moves.reduce((n,x)=>n+(x.kind==t&&x.date.startsWith(k)?x.amount:0),0);return{n:fmt(d,{month:'short'}),in:sum('in'),out:sum('out')}}),top=Math.max(1,...months.flatMap(m=>[m.in,m.out])),m=months[5]
  $('fnet').innerHTML=`<p>${m.in<m.out?'More out than in this month':'Left over this month'}<b>${money(Math.abs(m.in-m.out))}</b></p>`
  $('fflow').setAttribute('aria-label',months.map(m=>`${m.n}: ${money(m.in)} in, ${money(m.out)} out`).join('. '))
  $('fflow').innerHTML=months.map(m=>`<div title="${esc(m.n)}: ${money(m.in)} in, ${money(m.out)} out"><span><i style="height:${Math.max(0,100*m.in/top)}%"></i><i style="height:${Math.max(0,100*m.out/top)}%"></i></span>${esc(m.n)}</div>`).join('')
- $('fnetw').textContent=`${money(bank.accounts.reduce((n,x)=>n+x.amount,0))} in total.`
+ $('fnetw').textContent=`${money(bank.accounts.reduce((n,x)=>n+x.amount,0))} in total`
  $('faccts').innerHTML=bank.accounts.map(x=>still(x.name,{cash:'Checking',savings:'Savings',card:'Credit card, owed',loan:'Loan, owed'}[x.type]||'Other',x.amount===null?'–':money(x.amount))).join('')
- const subs=rec.filter(x=>!x.bill).sort((x,y)=>x.d-y.d);$('fsubs-t').textContent=subs.length?`${money(subs.reduce((n,x)=>n+x.amount,0))} a month, estimated.`:''
- $('fsubs').innerHTML=subs.map(x=>still(x.name,'Next '+md(x.d),money(x.amount))).join('')||'<p style="color:var(--soft)">None found.</p>'}
+ const subs=rec.filter(x=>!x.bill).sort((x,y)=>x.d-y.d);$('fsubs-t').textContent=subs.length?`${money(subs.reduce((n,x)=>n+x.amount,0))} a month, estimated`:''
+ $('fsubs').innerHTML=subs.map(x=>still(x.name,'Next '+md(x.d),money(x.amount))).join('')||'<p style="color:var(--soft)">None found</p>'}
 // a dialog stays open until its change is stored, so a failed save loses nothing
 async function fsave(box,fn){
  const err=box.querySelector('[role=alert]'),all=box.querySelectorAll('button');err.textContent='';all.forEach(x=>x.disabled=true)
  try{await fn();box.close()}catch(e){err.textContent='That did not save. Please try again.'}finally{all.forEach(x=>x.disabled=false)}}
 function fopen(kind,x){
  fkind=kind;fedit=x||null;const bill=kind=='bill'
- $('fi-t').textContent=(x?'Edit ':'New ')+{bill:'bill',spend:'spending',save:'savings'}[kind]+'.';$('fi-what').textContent={bill:'Bill',spend:'What it was for',save:'Where it came from'}[kind]
+ $('fi-t').textContent=(x?'Edit ':'New ')+{bill:'bill',spend:'spending',save:'savings'}[kind];$('fi-what').textContent={bill:'Bill',spend:'What it was for',save:'Where it came from'}[kind]
  $('fi-name').value=x?.name||'';$('fi-amount').value=x?x.amount/100:'';$('fi-date').value=bill?'':x?.date||gkey(new Date());$('fi-day').value=x?.day||''
  $('fi-dl').hidden=bill;$('fi-ml').hidden=!bill;$('fi-date').required=!bill;$('fi-day').required=bill
  $('fi-del').hidden=!x;$('fi-del').textContent='Delete';$('fitem').querySelector('[role=alert]').textContent='';$('fitem').showModal()}
@@ -799,8 +801,8 @@ function drawSchool(){
  const dayName=d=>same(d,now)?'Today':same(d,add(now,1))?'Tomorrow':fmt(d,{weekday:'long',month:'short',day:'numeric'})
  const row=x=>{const h=dayName(x.d),top=h==was?'':`<h3>${esc(h)}</h3>`;was=h
   return top+`<div class="todo" style="--c:${color(x.c)}">${x.event?'<span class="tk dot"></span>':`<button class="tk" id="sk-${esc(x.id)}" data-k="${esc(x.id)}" aria-pressed="${x.done}" aria-label="${esc(x.t)}, done"></button>`}<button class="nm" id="so-${esc(x.id)}" data-o="${esc(x.id)}"><b>${esc(x.t)}</b><small>${[x.late&&(x.mine?'<em>Past due</em>':'Due date passed'),esc(x.event?span(x.ev):!x.all?clock(x.d):x.late||x.mine?'':'End of day')].filter(Boolean).join(', ')}</small></button>${x.c?`<span class="co">${esc(x.c)}</span>`:''}</div>`}
- const next=w.next?`Next up: ${w.next.t}, ${md(w.next.d)}.`:''
- const empty={work:!sfeed?['Your assignments will appear here.','']:!scan?['Canvas is not connected yet.','Follow the steps below. You can add your own tasks now.']:lists.done.length?['Nothing left.',next]:[`No assignments ${which}.`,next||'Enjoy the time off.'],mine:[`No tasks ${which}.`,'Select Add task for anything Canvas does not list.'],events:[`No events ${which}.`,scan?'Dates your instructors add to the Canvas calendar show here.':''],done:['Nothing ticked off yet.','Select the circle beside an item when you finish it.']}[stab]
+ const next=w.next?`Next up: ${w.next.t}, ${md(w.next.d)}`:''
+ const empty={work:!sfeed?['Your assignments will appear here','']:!scan?['Canvas is not connected yet','Follow the steps below. You can add your own tasks now.']:lists.done.length?['Nothing left',next]:[`No assignments ${which}`,next||'Enjoy the time off'],mine:[`No tasks ${which}`,'Select Add task for anything Canvas does not list'],events:[`No events ${which}`,scan?'Dates your instructors add to the Canvas calendar show here':''],done:['Nothing ticked off yet','Select the circle beside an item when you finish it']}[stab]
  $('slist').innerHTML=lists[stab].map(row).join('')||`<div class="free"><h3>${esc(empty[0])}</h3><p>${esc(empty[1])}</p></div>`
  $('ssetup').hidden=!sfeed||scan;$('sadd').disabled=!sdocs
  $('sf-list').innerHTML=w.names.filter(Boolean).map(c=>`<option value="${esc(c)}">`).join('')
@@ -821,7 +823,7 @@ async function stick(id){
  finally{sbusy.delete(id)}}
 function sopen(x){
  sedit=x?.id||'';const now=new Date(),wk0=add(now,-now.getDay())
- $('sf-t').textContent=x?'Edit task.':'New task.';$('sf-name').value=x?.t||'';$('sf-course').value=x?.c||''
+ $('sf-t').textContent=x?'Edit task':'New task';$('sf-name').value=x?.t||'';$('sf-course').value=x?.c||''
  $('sf-date').max=local(add(wk0,7*sOn+6)).slice(0,10);$('sf-date').value=local(x?.d||(swk?add(wk0,7*swk+1):now)).slice(0,10)
  $('sf-del').hidden=!x;$('sf-del').textContent='Delete';$('sform').querySelector('[role=alert]').textContent='';$('sform').showModal()}
 $('sprev').onclick=()=>{swk--;drawSchool()};$('snext').onclick=()=>{swk++;drawSchool()};$('snow').onclick=()=>{swk=0;drawSchool();$('snext').focus()}
@@ -908,7 +910,7 @@ async function loadHealth(refresh){
   if(me!=hturn)return
   hdays=got.days;const any=Object.keys(hdays).length,none=[['steps','steps'],['energy','Move'],['exercise','Exercise'],['stand','Stand']].filter(([n])=>!Object.values(hdays).some(d=>d[n]!=null)).map(x=>x[1])
   $('hsetup').hidden=!!any;drawHealth()
-  hnote(any?`Synced ${fmt(new Date(got.at),{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.${none.length?` Your shortcut has not sent: ${none.join(', ')}.`:''}`:files.length?'Google is ready. Run the shortcut on your iPhone.':'Not set up yet.','Refresh')
+  hnote(any?`Synced ${fmt(new Date(got.at),{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${none.length?`. Your shortcut has not sent: ${none.join(', ')}`:''}`:files.length?'Google is ready. Run the shortcut on your iPhone.':'Not set up yet','Refresh')
  }catch(e){if(me!=hturn)return
   if(denied.includes(e?.code)){hdays={};drawHealth()}
   hnote(why(e).replaceAll('Google Calendar','Google Drive').replace('show your events','show your health data')+(Object.keys(hdays).length?' Showing the last data loaded.':''),'Try again')}}
@@ -975,8 +977,8 @@ $('hlog').onclick=e=>{const b=e.target.closest('button');if(!b)return
   return hwrite(k,o=>({food:was?(o.food||[]).map(x=>x.id==id?{id,text}:x):[...(o.food||[]),{id,text}]}))},was&&(()=>hwrite(k,o=>({food:(o.food||[]).filter(x=>x.id!=id)}))))}
 async function loadLog(){
  hdb=await Promise.resolve(window.claude?.use?.('db')).catch(()=>null)||null
- if(!hdb)return hsay('Open this page in Claude, signed in, to keep your plan and logs.')
- const slow=setTimeout(()=>hsay('Your plan and logs are taking a while to load.'),10000)
+ if(!hdb)return hsay('Open this page in Claude, signed in, to keep your plan and logs')
+ const slow=setTimeout(()=>hsay('Your plan and logs are taking a while to load'),10000)
  hdb.collection('health').onSnapshot(s=>{hsaw=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]))
   if(!s.metadata.fromCache){clearTimeout(slow);if(!hready)hsay('');hready=true}
   if(!hbusy){hlog=hsaw;drawLog()}},()=>{clearTimeout(slow);hsay('Your plan and logs could not be loaded. Reopen the page to try again.')})}
@@ -1014,9 +1016,9 @@ function drawWork(){
  $('wbars').innerHTML=per.map((n,i)=>`<i style="height:${n/top*100}%" title="${esc(md(days[i]))}: ${n}"><b>${jobs?n:''}</b></i>`).join('')
  $('wdays').innerHTML=days.map((d,i)=>`<span>${i==6?'Today':esc(fmt(d,{weekday:'short'}))}</span>`).join('')
  if(jobs)$('wbars').ariaLabel='Applications each day: '+days.map((d,i)=>`${md(d)}, ${per[i]}`).join('. ')
- const last=Math.max(...(jobs||[]).map(j=>+j.d).filter(d=>d<=Date.now()));$('wlast').hidden=!!sum||!isFinite(last);$('wlast').textContent=isFinite(last)?`Your tracker's last application is from ${md(new Date(last))}.`:''
- $('wleadn').textContent=leads?.length?`${leads.length} saved.`:''
- $('wlead').innerHTML=(leads||[]).slice(0,wall?undefined:4).map(x=>`<a class="row"${x.url?` href="${esc(x.url)}" target="_blank" rel="noopener"`:''}><span><b>${esc(x.co)}</b><small>${esc(x.role)}</small><small>${esc([x.end?'Closes '+md(x.end):+x.posted?'Posted '+md(x.posted):'',x.place].filter(Boolean).join(' · '))}</small></span><span>${x.url?'Apply ›':''}</span></a>`).join('')+`<p class="sub"${leads?.length?' style="font-size:15px;margin-top:10px"':''}>${!leads?'Jobs saved in your Job Tracker will appear here.':leads.length?'From New Leads in your Job Tracker. Older postings may have closed.':'No saved jobs are left to apply to. Add some to New Leads in your Job Tracker.'}</p>`
+ const last=Math.max(...(jobs||[]).map(j=>+j.d).filter(d=>d<=Date.now()));$('wlast').hidden=!!sum||!isFinite(last);$('wlast').textContent=isFinite(last)?`Your tracker's last application is from ${md(new Date(last))}`:''
+ $('wleadn').textContent=leads?.length?`${leads.length} saved`:''
+ $('wlead').innerHTML=(leads||[]).slice(0,wall?undefined:4).map(x=>`<a class="row"${x.url?` href="${esc(x.url)}" target="_blank" rel="noopener"`:''}><span><b>${esc(x.co)}</b><small>${esc(x.role)}</small><small>${esc([x.end?'Closes '+md(x.end):+x.posted?'Posted '+md(x.posted):'',x.place].filter(Boolean).join(' · '))}</small></span><span>${x.url?'Apply ›':''}</span></a>`).join('')+`<p class="sub"${leads?.length?' style="font-size:15px;margin-top:10px"':''}>${!leads?'Jobs saved in your Job Tracker will appear here':leads.length?'From New Leads in your Job Tracker, where older postings may have closed':'No saved jobs are left to apply to. Add some to New Leads in your Job Tracker.'}</p>`
  $('wmore').hidden=wall||!(leads?.length>4)
  drawInterviews()}
 $('wmore').onclick=()=>{wall=true;drawWork()}
@@ -1038,11 +1040,13 @@ async function readMail(refresh){
  await Promise.allSettled(pick.map(async m=>{const x=await gmail('get_thread',{threadId:m.id,messageFormat:'PLAIN_TEXT'},refresh);m.text=tidy(x.messages?.at(-1)?.plaintextBody,1500)||m.text}))
  return list}
 // brief:start
+// Tile text has no closing period, unless it holds several sentences or ends in an abbreviation.
+const bare=t=>/[.!?]\s/.test(t)||/\b([ap]\.m|inc|jr|sr|st|co|ltd|etc)\.$/i.test(t)?t:t.replace(/\.$/,'')
 // Claude's answer is checked here: each item must name an entry that was really sent, and links come from that entry, never from Claude.
 const day=/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/,clock24=/^([01]\d|2[0-3]):[0-5]\d$/
 function readBrief(x,src){
  const str=(v,n)=>typeof v=='string'?v.trim().slice(0,n):''
- const list=(v,n)=>(Array.isArray(v)?v:[]).filter(i=>str(i?.text,1)&&Object.hasOwn(src,i.src)).slice(0,n).map(i=>({text:str(i.text,140),why:str(i.why,220),...src[i.src]}))
+ const list=(v,n)=>(Array.isArray(v)?v:[]).filter(i=>str(i?.text,1)&&Object.hasOwn(src,i.src)).slice(0,n).map(i=>({text:bare(str(i.text,140)),why:bare(str(i.why,220)),...src[i.src]}))
  const plan=(Array.isArray(x?.plan)?x.plan:[]).filter(i=>clock24.test(i?.start)).flatMap(i=>list([i],1).map(o=>({...o,start:i.start,minutes:Math.min(180,Math.max(15,Math.round(i.minutes)||30))}))).slice(0,6)
  const due=(Array.isArray(x?.due)?x.due:[]).filter(i=>day.test(i?.date)).flatMap(i=>list([i],1).map(o=>({...o,date:i.date}))).slice(0,12)
  const talks=(Array.isArray(x?.interviews)?x.interviews:[]).filter(i=>day.test(i?.date)).flatMap(i=>list([i],1).map(o=>({...o,date:i.date,time:clock24.test(i.time)?i.time:''}))).slice(0,8)
@@ -1089,17 +1093,17 @@ async function makeBrief(){
    email:give('e','','',mail.map(({id,...m})=>{const key=id+' '+m.date;return{...m,key,done:!!done?.some(x=>x.k==key||x.k==m.url)}}))}
   sayBrief('Claude is writing your plan…')
   const out=readBrief(await sample.json(rules+'\n\nDATA\n'+JSON.stringify(data),{cache:false}),src)
-  brief={v:2,at:Date.now(),miss,...out};btried=false;drawBrief()
+  brief={v:3,at:Date.now(),miss,...out};btried=false;drawBrief()
   await gdb.doc('brief/now').set(brief).catch(()=>sayBrief('This plan could not be saved, so it will be written again next time.'))
  }catch(e){
   sayBrief(({not_granted:'Allow this page to use Claude to get your plan.',sampling_disabled:'Claude is not available for this account.',rate_limited:'You have reached a Claude limit. Try again later.',session_expired:'Sign in to Claude again.'}[e?.code]||'Your plan could not be written. Select Refresh to try again.')+(brief?' Showing the last one.':''))
  }finally{bbusy=false;document.querySelectorAll('[data-bgo]').forEach(b=>b.disabled=false)}}
 const sayBrief=t=>{document.querySelectorAll('[data-bwhen]').forEach(x=>x.textContent=t);document.querySelectorAll('[data-bgo]').forEach(b=>b.disabled=bbusy)}
 const rows=(l,none)=>(l||[]).map(i=>{const mail=/^https:\/\/mail\.google\.com\//.test(i.url),to=mail||/^#[a-z]+$/.test(i.url)
-  return`<a class="row"${to?` href="${esc(i.url)}"`:''}${mail?' target="_blank" rel="noopener"':''}>${i.s?`<time>${esc(i.day||clock(i.s))}</time>`:''}<span><b>${esc(i.text)}</b><small>${esc([i.why,i.from].filter(Boolean).join(' · '))}</small></span><span aria-hidden="true">${to?'›':''}</span></a>`}).join('')||`<p class="sub">${brief?none:'Your plan will appear here.'}</p>`
+  return`<a class="row"${to?` href="${esc(i.url)}"`:''}${mail?' target="_blank" rel="noopener"':''}>${i.s?`<time>${esc(i.day||clock(i.s))}</time>`:''}<span><b>${esc(i.text)}</b><small>${esc([i.why,i.from].filter(Boolean).join(' · '))}</small></span><span aria-hidden="true">${to?'›':''}</span></a>`}).join('')||`<p class="sub">${brief?none:'Your plan will appear here'}</p>`
 function drawInterviews(){
  const now=new Date(),l=interviews((soon||[]).filter(e=>!e.hol),brief?.interviews,now)
- $('wint').innerHTML=l.length?rows(l.map(x=>({...x,day:same(x.s,now)?'Today':fmt(x.s,{weekday:'short',month:'short',day:'numeric'}),why:[x.all?'':clock(x.s),x.why].filter(Boolean).join(', '),from:''}))):`<p class="sub">${soon?'No interviews or career events in the next month.':'Your interviews will appear here.'}</p>`}
+ $('wint').innerHTML=l.length?rows(l.map(x=>({...x,day:same(x.s,now)?'Today':fmt(x.s,{weekday:'short',month:'short',day:'numeric'}),why:[x.all?'':clock(x.s),x.why].filter(Boolean).join(', '),from:''}))):`<p class="sub">${soon?'No interviews or career events in the next month':'Your interviews will appear here'}</p>`}
 // Emails checked off, kept in brief/done. A new message in the same thread has a new key, so it can come back.
 let done=null,undo=null
 const todos=l=>(l||[]).filter(i=>!done?.some(x=>x.k==(i.key||i.url)))
@@ -1114,15 +1118,15 @@ function drawBrief(){
  const short=l=>(l||[]).slice(0,3).map(i=>{const mail=/^https:\/\/mail\.google\.com\//.test(i.url);return`<a class="row" href="${mail?esc(i.url):/^#[a-z]+$/.test(i.url)?i.url:'#home'}"${mail?' target="_blank" rel="noopener"':''}><span><b>${esc(i.text)}</b></span><span aria-hidden="true">›</span></a>`}).join('')
  $('bhave').innerHTML=short(todos(b?.have));$('bhavebox').hidden=!todos(b?.have).length;$('bshould').innerHTML=short(b?.should);$('bmore').hidden=!b?.should?.length
  const todo=todos(b?.attention)
- $('battn').innerHTML=!b||!done?'<p class="sub">Emails that need you will appear here.</p>':todo.map(i=>`<div class="todo mail"><button class="tk" data-k="${esc(i.key||i.url)}" aria-label="Mark done: ${esc(i.text)}"></button><a${/^https:\/\/mail\.google\.com\//.test(i.url)?` href="${esc(i.url)}" target="_blank" rel="noopener"`:''}><b>${esc(i.text)}</b><small>${esc([i.why,i.from].filter(Boolean).join(' · '))}</small></a></div>`).join('')||`<p class="sub">${esc(b.miss||'No email needs you right now.')}</p>`
+ $('battn').innerHTML=!b||!done?'<p class="sub">Emails that need you will appear here</p>':todo.map(i=>`<div class="todo mail"><button class="tk" data-k="${esc(i.key||i.url)}" aria-label="Mark done: ${esc(i.text)}"></button><a${/^https:\/\/mail\.google\.com\//.test(i.url)?` href="${esc(i.url)}" target="_blank" rel="noopener"`:''}><b>${esc(i.text)}</b><small>${esc([i.why,i.from].filter(Boolean).join(' · '))}</small></a></div>`).join('')||`<p class="sub">${esc(b.miss||'No email needs you right now')}</p>`
  $('bundo').hidden=!undo;$('bundo').innerHTML=undo?'Marked done here. Gmail is unchanged. <button>Undo</button>':''
  drawWeek();drawInterviews()
  if(!b)return
- const d=new Date(b.at);sayBrief(`${same(d,new Date())?'Updated at':'From '+fmt(d,{month:'short',day:'numeric'})+','} ${clock(d)}.${b.miss?' '+b.miss:''}`)}
-// Asks by itself only when the saved brief is from another day, over four hours old, or from before emails could be checked off (v 2). After a failure it waits for Refresh or the next day.
+ const d=new Date(b.at);sayBrief(`${same(d,new Date())?'Updated at':'From '+fmt(d,{month:'short',day:'numeric'})+','} ${clock(d)}${b.miss?'. '+b.miss:''}`)}
+// Asks by itself only when the saved brief is from another day, over four hours old, or in an older form (v). After a failure it waits for Refresh or the next day.
 function maybeBrief(){
  if(btried||!mcp||!calTried||!bsaved||!goals||!log||document.hidden)return
- if(brief?.v!=2||!same(new Date(brief.at),new Date())||Date.now()-brief.at>4*36e5)makeBrief()}
+ if(brief?.v!=3||!same(new Date(brief.at),new Date())||Date.now()-brief.at>4*36e5)makeBrief()}
 document.querySelectorAll('[data-bgo]').forEach(b=>b.onclick=async()=>{if(mcp)await load(true);makeBrief()})
 async function loadBrief(){
  const db=await Promise.resolve(window.claude?.use?.('db')).catch(()=>null)
@@ -1132,7 +1136,7 @@ async function loadBrief(){
 drawWork();drawBrief();loadBrief()
 let today=day0(new Date())
 const tick=()=>{const n=new Date(),h=n.getHours()
- $('hi').textContent='Good '+(h<12?'morning':h<18?'afternoon':'evening')+'.'
+ $('hi').textContent='Good '+(h<12?'morning':h<18?'afternoon':'evening')
  $('day').textContent=fmt(n,{weekday:'long',month:'long',day:'numeric'});$('now').textContent=clock(n);nowLine()
  if(!same(n,today)){if(same(gsel,today))gsel=day0(n);if(same(hsel,today))hsel=day0(n);today=day0(n);btried=false;drawGoals();drawFinance();drawSchool();drawWork();drawLog();if(mcp)load()}}
 tick();setInterval(tick,1000);drawBrief();drawMonth();note('Connecting to your calendar…')
