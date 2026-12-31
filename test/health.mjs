@@ -10,6 +10,8 @@ assert.deepEqual(week.map(x=>x.text),['','Old walk','','Swim','Lift','','Hike'])
 assert.deepEqual(week.map(x=>x.planned),[false,false,false,false,true,false,true]) // a missed day is not still planned
 assert(week[4].now&&!week[4].next&&week[5].next)
 assert.equal(month.length,31);assert.equal(month.filter(x=>x.done).length,1)
+const jan=hdaysOf({'2027-01-04':{workout:'Yoga'},'2027-01-06':{workout:''}},['','Run','','Swim'],new Date(2026,11,31),new Date(2027,0,1)).month
+assert.equal(jan.length,31);assert.deepEqual([3,5,10].map(i=>jan[i].text),['Yoga','','Run']) // one day's own workout or rest wins
 assert.deepEqual(foodSum({plan:{Lunch:{kcal:500,protein:30.1},Dinner:null},food:[{kcal:300,protein:.1},{protein:.2},{text:'Tea'}]}),
  {plan:{kcal:500,protein:30.1,carbs:null,fat:null},ate:{kcal:300,protein:.3,carbs:null,fat:null}}) // unknown stays unknown, not zero
 assert.equal(foodSum(undefined).ate.kcal,null)
