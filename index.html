@@ -280,7 +280,7 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
 <main id="p-finance" hidden>
  <header><h1>Finance.</h1><p><b id="fdaily" style="font-weight:600"></b><span id="fdays"></span></p></header>
  <div class="note" id="fnote" role="status" hidden></div>
- <div class="note" id="fbank" role="status" hidden><span></span><button class="btn quiet">Try again</button></div>
+ <div class="note" id="fbank" role="status" hidden><span></span><button class="btn">Try again</button></div>
  <div class="bento">
   <section class="a"><div class="bar"><h2 id="fleft-t">You can spend.</h2><button class="btn quiet" id="fedit" disabled>Edit plan</button></div><div class="big" id="fleft">–</div><div class="track" aria-hidden="true"><i id="fused" style="width:0"></i></div><div class="sum" id="fsum"></div></section>
   <section class="c k"><h3>Savings. <span id="fgoal"></span></h3><div class="big" id="fsaved">–</div><div class="track" aria-hidden="true"><i id="fpart" style="width:0"></i></div><div class="sum" id="fput"></div></section>
@@ -737,9 +737,9 @@ async function loadFinance(){
   drawFinance();drawWeek()},()=>{clearTimeout(slow);fsay('Your finances could not be loaded. Reopen the page to try again.')})}
 drawFinance();loadFinance()
 // the bank is read each time and kept only in memory: never saved to db, the page or Claude's brief
-const banks=['Personal Finance','Plaid'];let bbank=false,bankAt=0
+const banks=['Personal Finance','Plaid'];let bbank=false,bankAt=0,basked=false,brefused=false
 try{bankOn=localStorage.bank=='1'}catch{}
-const bsay=(t,again)=>{$('fbank').hidden=!t;$('fbank').firstElementChild.textContent=t;$('fbank').lastElementChild.hidden=!again}
+const bsay=(t,again)=>{$('fbank').hidden=!t;$('fbank').firstElementChild.textContent=t;$('fbank').lastElementChild.hidden=!again;$('fbank').lastElementChild.textContent=basked?'Connect my bank':'Try again'}
 async function loadBank(refresh){
  if(bbank||!mcp||!refresh&&Date.now()-bankAt<6e5)return
  bbank=true;if(!bank)bsay('Reading your accounts. Claude may ask you to allow this first.')
@@ -757,11 +757,19 @@ async function loadBank(refresh){
  }catch(e){
   bankAt=Date.now() // waits for Try again, or ten minutes, instead of asking on every visit
   const c=e?.code,denied=/^(needs_reauth|server_not_connected|server_not_found|blocked_by_policy|approval_required|not_in_manifest|consent_required|not_granted|capability_disabled|held_export)$/.test(c);if(denied)bank=null
-  const gone='Your linked accounts could not be found. Check Personal Finance in Claude.',allow='Allow this page to read your accounts to see your real numbers.'
-  bsay(({needs_reauth:'Your bank link needs you to sign in again in Claude, under Personal Finance.',server_not_connected:gone,server_not_found:gone,selection_required:'Claude needs you to choose which finance connection to use.',approval_required:allow,not_in_manifest:'This page is not allowed to read your accounts.',consent_required:allow,blocked_by_policy:'Claude does not let this page read your accounts.',rate_limited:'Your accounts were read too often. Try again in a few minutes.',shape:'Your bank data came back in a form this page does not know.'}[c]||'Your accounts could not be read.')+(bank?' Showing the last numbers.':' Showing what you typed in.'),true)
+  const gone='Your linked accounts could not be found. Check Personal Finance in Claude.',allow=brefused?'Claude is still blocking your accounts on this page. Open the Permissions menu for this page in Claude, turn on Personal Finance (it may say Plaid), then select Connect my bank.':'This page does not have access to your accounts yet. Select Connect my bank, then allow Personal Finance.'
+  basked=/^(not_in_manifest|approval_required|consent_required|not_granted)$/.test(c)
+  bsay(({needs_reauth:'Your bank link needs you to sign in again in Claude, under Personal Finance.',server_not_connected:gone,server_not_found:gone,selection_required:'Claude needs you to choose which finance connection to use.',approval_required:allow,not_in_manifest:allow,not_granted:allow,consent_required:allow,blocked_by_policy:'Claude does not let this page read your accounts.',rate_limited:'Your accounts were read too often. Try again in a few minutes.',shape:'Your bank data came back in a form this page does not know.'}[c]||'Your accounts could not be read.')+(bank?' Showing the last numbers.':' Showing what you typed in.'),true)
  }finally{bbank=false;drawFinance()}}
 const openBank=()=>{if((location.hash=='#finance'||bankOn)&&!document.hidden)loadBank()}
-$('fbank').lastElementChild.onclick=()=>loadBank(true)
+// a refusal is remembered by Claude, so calling again is not enough: ask for the permission itself first
+$('fbank').lastElementChild.onclick=async()=>{
+ if(bbank)return
+ if(basked){
+  bsay('Asking Claude for access…')
+  const perms=await Promise.resolve(window.claude?.use?.('permissions')).catch(()=>null)
+  await Promise.resolve(perms?.request?.(['mcp:'+banks[0]])).catch(()=>{});brefused=true}
+ await loadBank(true);if(bank)brefused=basked=false}
 addEventListener('hashchange',openBank);addEventListener('visibilitychange',openBank)
 
 // school: assignments come from the Canvas feed that Google Calendar subscribes to. The feed does not say what is
