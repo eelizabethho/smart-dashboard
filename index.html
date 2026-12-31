@@ -72,11 +72,11 @@ button.it{cursor:pointer}button.it:hover b{color:var(--link)}.it.must time{color
 #tlist h3{font-size:22px;padding:28px 0 12px}
 #glance{display:grid;gap:var(--gap);margin-bottom:var(--gap)}#glance section{margin:0;padding:24px;gap:8px}#glance h2{font-size:22px}#glance h2 a{display:flex;justify-content:space-between;min-height:32px;align-items:center}#glance h2 a:hover{color:var(--link)}
 #glance .row{padding:14px 0;min-height:60px}#glance .row b{font-size:17px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#glance .row span{flex:1;min-width:0;color:var(--ink)}#glance .row small{font-size:15px;margin-top:2px}
-#strip{display:grid}.dd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);min-height:56px;align-items:center}.dd h3{font-size:15px;letter-spacing:0;color:var(--soft)}.dd h3 b{color:var(--ink);font-size:22px;margin-left:4px}
+#strip{display:grid}.dd{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);min-height:56px;align-items:center}.dd h3{font-size:15px;white-space:nowrap;letter-spacing:0;color:var(--soft)}.dd h3 b{color:var(--ink);font-size:22px;margin-left:4px}
 .dd button{display:block;width:100%;border:0;border-left:4px solid var(--c,var(--red));border-radius:4px;background:none;font:inherit;font-size:16px;line-height:1.3;color:inherit;text-align:left;padding:4px 0 4px 10px;margin:4px 0;cursor:pointer;overflow-wrap:anywhere}.dd button:hover{color:var(--link)}.dd button small{display:block;font-size:14px;color:var(--soft)}.dd.past{opacity:.55}.dd.cur h3{color:var(--link)}.dd.cur h3 b{display:inline-grid;place-items:center;width:36px;height:36px;margin:-6px 0 -6px 4px;border-radius:50%;background:var(--blue);color:#fff;font-size:19px}.arrows button:disabled{opacity:.4;cursor:default}.dd p{color:var(--soft);font-size:16px}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:20px;color:var(--soft);font-size:14px}.foot button{border:0;background:none;font:inherit;font-weight:600;color:var(--link);min-height:44px;padding:0 6px;cursor:pointer}.foot button:disabled{opacity:.5}
 @media(min-width:900px){#glance{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#strip{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}.dd{display:block;padding:14px 0 0}.dd h3{margin-bottom:8px}}
-@media(max-width:619px){#p-home section{padding:20px}#p-home .cal>section{padding:8px}.it{grid-template-columns:74px minmax(0,1fr) auto;gap:4px 10px}.it time{font-size:15px}.it b{font-size:18px}.it .do.two{grid-column:2/-1}#ask input{font-size:17px}}
+@media(max-width:619px){#p-home section{padding:20px}#p-home .cal>section{padding:8px}.it{grid-template-columns:74px minmax(0,1fr) auto;gap:4px 10px}.it time{font-size:15px}.it b{font-size:18px}.it .do.two{grid-column:2/-1}#ask input{font-size:17px}.dd.past{display:none}}
 .duo{display:grid;gap:12px}.duo h2{font-size:24px}
 @media(min-width:1000px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* light and dark */
@@ -250,7 +250,7 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
 <main id="p-home">
  <header><h1 id="hi">Hello</h1><p><b id="day" style="font-weight:600"></b><span id="now"></span></p></header>
  <p id="btoday"></p>
- <form id="ask"><input id="askq" maxlength="400" placeholder="Ask me anything about your day" aria-label="Ask me anything about your day" autocomplete="off"><button class="btn" id="askgo">Ask</button></form>
+ <form id="ask"><input id="askq" maxlength="400" placeholder="Ask about your day" aria-label="Ask me anything about your day" autocomplete="off"><button class="btn" id="askgo">Ask</button></form>
  <div id="aska" role="status" hidden></div>
  <div class="note" role="status"></div>
  <section id="tday"><div id="ttop"><div><h2 id="tname">Today</h2><p class="sub" id="tgoals"></p></div><div id="tring" aria-hidden="true"></div></div><div id="tbar"></div><div id="tgl"></div><div id="tlist"></div></section>
