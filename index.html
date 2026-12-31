@@ -129,12 +129,24 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-o
 .sq button[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
 .sq .l1,.key .l1{background:#b9d2fc}.sq .l2,.key .l2{background:#79a7f8}.sq .l3,.key .l3{background:var(--blue)}.sq .l4,.key .l4{background:#0d3c94}
 .key{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--soft)}.key i{width:12px}
-.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{background:#e8e8ed;color:var(--ink)}.pick [aria-pressed=true]{background:var(--ink);color:#fff}
-.g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:14px 0;border-top:1px solid #1d1d1f1a}
-.g h3{font-size:17px;overflow-wrap:anywhere}.g p{font-size:14px;color:var(--soft);overflow-wrap:anywhere}.g .track{grid-column:1/3;height:8px;margin:0}
-.g .arrows{align-items:center;gap:6px}.g .arrows b{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
-.g .arrows .plus{background:var(--blue);color:#fff}.g .arrows :disabled{opacity:.4;cursor:default}
-@media(max-width:560px){.g{grid-template-columns:minmax(0,1fr)}.g .track{grid-column:1}.g .arrows .quiet{margin-right:auto}}
+.k .sq :is(button,i),.k .key i{background:#2c2c2e}
+.k :is(.sq,.key) .l1{background:#1a4a9e}.k :is(.sq,.key) .l2{background:#1e6ef4}.k :is(.sq,.key) .l3{background:#79a7f8}.k :is(.sq,.key) .l4{background:#d3e3ff}
+.k .sq button[aria-pressed=true]{box-shadow:0 0 0 2px #000,0 0 0 4px #fff}
+.k .yr{color-scheme:dark}
+.gbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+#gpick{min-height:44px;max-width:100%;border:0;border-right:14px solid #2c2c2e;border-radius:99px;background:#2c2c2e;color:#fff;font:600 15px/1 inherit;font-family:inherit;padding:0 16px;color-scheme:dark;cursor:pointer}
+#glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:12px}
+.g{gap:0;padding:24px;min-height:232px}
+.g .top{display:flex;justify-content:space-between;align-items:start;gap:12px}.g h3,.g p{overflow-wrap:anywhere}
+.g p{font-size:15px;color:var(--soft);margin-top:4px}
+.g .edit{flex:none;width:44px;height:44px;margin:-12px -12px 0 0;border:0;border-radius:50%;background:none;color:var(--soft);cursor:pointer;display:grid;place-items:center}.g .edit:hover{background:#e8e8ed;color:var(--ink)}
+.g .cnt{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:auto;padding-top:20px;font-variant-numeric:tabular-nums}
+.g .big{font-size:48px}.g .big span{font-size:21px;color:var(--soft);letter-spacing:-.01em}
+.g .arrows{gap:8px}.g .cnt b{display:block;margin-bottom:6px;font-size:15px;color:var(--blue)}
+.g .plus{background:var(--blue);color:#fff}.g .plus:hover{background:#1558c9}
+.bits{display:flex;gap:4px;margin-top:18px}.bits i{flex:1;height:10px;border-radius:4px;background:var(--ghost)}.bits .on{background:var(--blue)}
+.g .track{height:10px;margin-top:18px}
+@media(max-width:560px){.g{min-height:0}}
 .sheet{border:0;border-radius:28px;padding:28px;width:min(420px,calc(100vw - 32px));color:var(--ink);box-shadow:0 30px 80px #0000004d}.sheet::backdrop{background:#0000004d}
 .sheet form{display:grid;gap:14px}.sheet label{display:grid;gap:6px;font-size:14px;font-weight:600}
 .sheet input{font:inherit;font-size:16px;font-weight:400;height:44px;border:1px solid #1d1d1f33;border-radius:12px;padding:0 12px;width:100%}
@@ -214,12 +226,13 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
 <main id="p-goals" hidden>
  <header><h1>Goals.</h1><p><b id="gstreak" style="font-weight:600"></b><span id="gtoday"></span></p></header>
  <div class="note" id="gnote" role="status" hidden></div>
- <section>
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px"><h2 id="gsum">Your year.</h2><div class="key" aria-hidden="true">Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div></div>
+ <section class="k">
+  <div class="gbar"><h2 id="gsum">Your year.</h2><select id="gpick" aria-label="Show one goal or all" hidden></select></div>
   <div class="yr" id="gyr"><div class="sq" id="gsq" role="group" aria-label="Steps each day over the last year. Use the arrow keys to change the day."></div></div>
-  <div class="pick" id="gpick" role="group" aria-label="Show one goal or all"></div>
+  <div class="gbar"><p style="color:var(--soft);font-size:15px">Select a square to see or change that day.</p><div class="key" aria-hidden="true">Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div></div>
  </section>
- <section style="margin-top:12px;gap:4px"><div class="head" style="margin:0 0 14px"><h2 id="gday"></h2><button class="btn" id="gnew" disabled>Add goal</button></div><div id="glist"></div></section>
+ <div class="head" style="margin:36px 0 16px;flex-wrap:wrap"><h2 id="gday"></h2><div style="display:flex;gap:8px"><button class="btn quiet" id="gnow" hidden>Back to today</button><button class="btn" id="gnew" disabled>Add goal</button></div></div>
+ <div id="glist"></div>
  <dialog class="sheet" id="gform" aria-labelledby="gft"><form><h2 id="gft"></h2>
   <label>Goal<input id="gf-name" required maxlength="60" autocomplete="off"></label>
   <label>What you count<input id="gf-unit" required maxlength="60" placeholder="problems solved" autocomplete="off"></label>
@@ -485,7 +498,7 @@ function drawGoals(){
  const now=day0(new Date()),ready=!!(goals&&log),f=document.activeElement?.id,start=add(now,-now.getDay()-364)
  if(!goals?.some(g=>g.id==gone))gone=''
  const cells=Array.from({length:365+now.getDay()},(_,i)=>add(start,i)),total=cells.reduce((n,d)=>n+steps(d,gone),0),n=streak(),t=steps(now)
- $('gstreak').textContent=ready?`${n}-day streak`:'';$('gtoday').textContent=ready?`${plural(t,'step')} today`:''
+ $('gstreak').textContent=!ready?'':n?`${n}-day streak`:'Start a streak today';$('gtoday').textContent=ready?`${plural(t,'step')} today`:''
  $('gsum').innerHTML=ready?`${plural(total,'step')} <span>in the last year.</span>`:'Your year.'
  let was=-1
  const months=Array.from({length:53},(_,w)=>{const d=add(start,w*7),m=d.getMonth();if(m==was)return'';was=m
@@ -495,12 +508,16 @@ function drawGoals(){
    return`<button id="s-${gkey(d)}" data-d="${+d}" class="l${level(c)}" style="grid-area:${i%7+2}/${Math.floor(i/7)+2}" aria-pressed="${on}" tabindex="${on?0:-1}" aria-label="${esc(l)}" title="${esc(l)}"></button>`}).join('')
  $('gmini').innerHTML=cells.slice(39*7).map((d,i)=>`<i class="l${level(steps(d))}" style="grid-area:${i%7+1}/${Math.floor(i/7)+1}"></i>`).join('')
  $('ghome').textContent=ready?`${plural(t,'step')} today.`:''
- $('gpick').innerHTML=goals?.length?[{id:'',name:'All goals'},...goals].map(g=>`<button class="btn" id="p-g-${esc(g.id)}" data-g="${esc(g.id)}" aria-pressed="${g.id==gone}">${esc(g.name)}</button>`).join(''):''
+ $('gpick').hidden=!goals?.length
+ $('gpick').innerHTML=[{id:'',name:'All goals'},...goals||[]].map(g=>`<option value="${esc(g.id)}" ${g.id==gone?'selected':''}>${esc(g.name)}</option>`).join('')
  $('gday').textContent=same(gsel,now)?'Today.':fmt(gsel,{weekday:'long',month:'long',day:'numeric'})+'.'
- $('gnew').disabled=!ready
+ $('gnew').disabled=!ready;$('gnow').hidden=same(gsel,now)
  $('glist').innerHTML=!ready?'<p style="color:var(--soft)">Your goals will appear here.</p>':goals.map(g=>{const c=steps(gsel,g.id),done=num(g.start)+Object.values(log).reduce((n,r)=>n+num(r[g.id]),0),id=esc(g.id),name=esc(g.name)
-  return`<div class="g"><div><h3>${name}</h3><p>${done} of ${num(g.total)} ${esc(g.unit)}</p></div><div class="arrows"><button class="btn quiet" style="width:auto;border-radius:99px" id="e-${id}" data-e="${id}" aria-label="Edit ${name}">Edit</button><button id="m-${id}" data-g="${id}" data-n="-1" aria-label="Remove one step from ${name}" ${c?'':'disabled'}><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><b>${c}</b><button class="plus" id="a-${id}" data-g="${id}" data-n="1" aria-label="Add one step to ${name}"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div><div class="track" aria-hidden="true"><i style="width:${Math.min(100,100*done/(num(g.total)||1))}%"></i></div></div>`}).join('')||'<p style="color:var(--soft)">No goals yet. Select Add goal to start.</p>'
- if(f&&$(f)!=document.activeElement)$(f)?.focus({preventScroll:true})}
+  const total=num(g.total)||1,when=same(gsel,now)?'today':'on '+fmt(gsel,{month:'short',day:'numeric'})
+  const bar=total<=12?`<div class="bits" aria-hidden="true">${Array.from({length:total},(_,i)=>`<i class="${i<done?'on':''}"></i>`).join('')}</div>`:`<div class="track" aria-hidden="true"><i style="width:${Math.min(100,100*done/total)}%"></i></div>`
+  return`<section class="g"><div class="top"><div><h3>${name}</h3><p>${esc(g.unit)}</p></div><button class="edit" id="e-${id}" data-e="${id}" aria-label="Edit ${name}"><svg viewBox="0 0 24 24" width="20" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
+   <div class="cnt"><div>${c?`<b>+${c} ${esc(when)}</b>`:''}<div class="big">${done} <span>of ${total}</span></div></div><div class="arrows">${c?`<button id="m-${id}" data-g="${id}" data-n="-1" aria-label="Remove one step from ${name}"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>`:''}<button class="plus" id="a-${id}" data-g="${id}" data-n="1" aria-label="Add one step to ${name}"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div></div>${bar}</section>`}).join('')||'<p style="color:var(--soft)">No goals yet. Select Add goal to start.</p>'
+ if(f&&$(f)!=document.activeElement)($(f)||$(f.replace(/^m-/,'a-')))?.focus({preventScroll:true})}
 // writes run one at a time; snapshots wait until they finish, so quick taps never jump back
 function gsave(fn){gbusy++;gq=gq.then(fn).then(()=>gsay(''),()=>gsay('That did not save. Please try again.')).then(()=>{if(!--gbusy)gapply()})}
 function gapply(){if(gbusy)return;goals=gsaw.goals??goals;log=gsaw.log??log;drawGoals()}
@@ -509,7 +526,8 @@ function bump(id,n){
  log={...log,[k]:{...log[k],[id]:v}};drawGoals()
  gsave(async()=>{const ref=gdb.doc('goaldays/'+k);(await ref.get()).exists?await ref.update({[id]:v}):await ref.set({[id]:v})})}
 $('glist').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.e?gopen(goals.find(g=>g.id==b.dataset.e)):bump(b.dataset.g,+b.dataset.n)}
-$('gpick').onclick=e=>{const b=e.target.closest('button');if(b){gone=b.dataset.g;drawGoals()}}
+$('gpick').onchange=e=>{gone=e.target.value;drawGoals()}
+$('gnow').onclick=()=>{gsel=day0(new Date());drawGoals();$('s-'+gkey(gsel)).focus({preventScroll:true})}
 $('gsq').onclick=e=>{const b=e.target.closest('button');if(b){gsel=new Date(+b.dataset.d);drawGoals()}}
 $('gsq').onkeydown=e=>{const n={ArrowUp:-1,ArrowDown:1,ArrowLeft:-7,ArrowRight:7}[e.key];if(!n)return;e.preventDefault()
  const b=$('s-'+gkey(add(gsel,n)));if(b){gsel=add(gsel,n);b.focus();drawGoals()}}
