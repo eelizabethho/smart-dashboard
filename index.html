@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Glass dashboard</title>
-<meta name="claude:search" content="A personal dashboard in a clean Apple style. Home and Calendar show the viewer's own Google Calendar, with day, week and month views where events can be added, changed and deleted. Goals is a year grid of daily progress, like a contribution graph. Health shows Apple Watch rings, sleep, heart rate and steps. Finance reads the viewer's own linked bank accounts and shows what is left to spend, savings, spending by category, cash flow, subscriptions and bills. School shows Canvas assignments week by week, with a progress ring and a to-do list. Home also has a Claude-written plan and the next seven days, and Work has upcoming interviews, application counts and a Gmail summary. White page, gray and black rounded cards, floating glass sidebar. Also known as a life dashboard or planner.">
+<meta name="claude:search" content="A personal dashboard in a clean Apple style, with light and dark modes. Home shows a Claude-written plan for today beside the week. Calendar is the viewer's own Google Calendar, with events to add, change and delete. Goals is a year grid of daily progress. School shows Canvas assignments. Work lists emails to check off, interviews, saved jobs to apply to and daily application counts. Health shows Apple Watch data. Finance reads linked bank accounts. Rounded cards, floating sidebar. Also known as a life dashboard or planner.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>{let l;try{l=localStorage.look}catch{}document.documentElement.dataset.look=l||document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}</script>
 <style>
@@ -27,7 +27,7 @@ header p{font-size:clamp(17px,2vw,24px);font-weight:600;letter-spacing:-.015em;l
 header p span{display:block;color:var(--soft)}
 
 section{background:var(--card);border-radius:32px;padding:28px;display:flex;flex-direction:column;gap:18px}
-.k{color-scheme:dark;background:#000;color:var(--ink)}
+.k{color-scheme:dark;background:#000;color:var(--ink)}:root[data-look=dark] .k{background:var(--card)}
 .bento{display:grid;gap:12px}
 .head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:clamp(48px,8vh,80px) 0 20px}
 .bars{height:130px;display:flex;align-items:flex-end;gap:clamp(2px,.4vw,5px);margin-top:auto;border-bottom:1px solid var(--line);background:repeating-linear-gradient(var(--hover) 0 1px,#0000 1px 25%)}
@@ -47,18 +47,18 @@ a{color:inherit;text-decoration:none}
 .note,.hnote{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:var(--soft);font-size:15px;margin:-12px 0 20px}
 .btn{border:0;border-radius:99px;background:var(--blue);color:#fff;font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 20px;cursor:pointer}
 .btn.quiet{background:var(--fill);color:var(--ink)}.btn:hover{filter:brightness(.95)}
-#wbars{margin-top:auto;padding-top:20px;box-sizing:content-box}#wbars i{position:relative}#wbars b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font:600 12px/18px -apple-system,Inter,system-ui,sans-serif;color:var(--ink)}#wbars{gap:10px;height:auto;flex:1;min-height:180px;padding-top:28px}#wbars b{font-size:16px;line-height:24px}.dl{display:flex;gap:10px;font-size:14px;color:var(--soft);text-align:center;margin-top:-8px}.dl span{flex:1}.dl span:last-child{color:var(--ink);font-weight:600}
-.duo.even{align-items:stretch}#p-work section{gap:14px}#p-work .row{font-size:17px;padding:14px 0}#p-work .row small{font-size:15px;margin-top:2px}#p-work .row time{width:104px}
+#wbars{margin-top:auto;padding-top:20px;box-sizing:content-box}#wbars i{position:relative}#wbars b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font:600 12px/18px -apple-system,Inter,system-ui,sans-serif;color:var(--ink)}#wbars{gap:10px;height:auto;flex:1;min-height:180px;padding-top:28px}#wbars i{max-width:40px;margin-inline:auto}#wbars b{font-size:16px;line-height:24px}.dl{display:flex;gap:10px;font-size:14px;color:var(--soft);text-align:center;margin-top:-8px}.dl span{flex:1}.dl span:last-child{color:var(--ink);font-weight:600}
+#p-work section{gap:14px}#p-work .row{font-size:17px;padding:14px 0}#p-work .row small{font-size:15px;margin-top:2px}#p-work .row time{width:104px}
 .todo.mail{background:none;border-radius:0;border-top:1px solid var(--line);margin:0;padding:0;font-size:17px}.todo.mail .tk{margin-left:-14px}.todo.mail small{font-size:15px;display:block;margin-top:2px}.todo.mail a{flex:1;padding:14px 0}.todo.mail b{display:block;font-weight:600;overflow-wrap:anywhere}.todo.mail a:hover b{color:var(--link)}#bundo button{border:0;background:none;font:inherit;font-weight:600;color:var(--link);min-height:44px;padding:0 6px;cursor:pointer}
 .a .bars{flex:1;height:auto;min-height:220px}
 /* home */
 #p-home header{margin-bottom:20px}#hi{font-size:clamp(34px,4vw,48px)}
 #btoday{font-size:clamp(19px,1.9vw,23px);line-height:1.45;letter-spacing:-.01em;max-width:62ch;margin-bottom:28px}
-.duo{display:grid;gap:12px;align-items:start}.duo h2{font-size:24px}
+.duo{display:grid;gap:12px}#bhavebox h3{margin-bottom:10px}#week p:empty{display:none}.duo h2{font-size:24px}
 .ln{display:grid;grid-template-columns:78px minmax(0,1fr);gap:2px 14px;width:100%;min-height:44px;align-content:center;padding:9px 10px;margin:0 -10px;width:calc(100% + 20px);border:0;border-radius:12px;background:none;font:inherit;line-height:1.35;color:inherit;text-align:left;cursor:pointer}.ln:hover{background:var(--hover)}
 .ln time{color:var(--soft);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}.ln b{font-weight:500;overflow-wrap:anywhere}.ln small{grid-column:2;font-size:14px;color:var(--soft);overflow-wrap:anywhere}.ln.must time{color:var(--red);font-weight:600}.ln.own b{font-weight:600}
-.wd{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}.wd h3{font-size:13px;letter-spacing:0;color:var(--soft);padding-top:10px}.wd h3 b{display:block;font-size:22px;color:var(--ink)}
-.wd .ln{grid-template-columns:74px minmax(0,1fr)}
+.dy{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}.dy h3{font-size:13px;letter-spacing:0;color:var(--soft);padding-top:10px}.dy h3 b{display:block;font-size:22px;color:var(--ink)}
+.dy .ln{grid-template-columns:74px minmax(0,1fr)}
 #p-home details{border-top:1px solid var(--line);padding-top:6px}#p-home summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--soft);font-weight:500;list-style:none}#p-home summary::-webkit-details-marker{display:none}#p-home summary::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px}#p-home [open] summary::after{rotate:225deg;translate:0 2px}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:20px;color:var(--soft);font-size:14px}.foot button{border:0;background:none;font:inherit;font-weight:600;color:var(--link);min-height:44px;padding:0 6px;cursor:pointer}.foot button:disabled{opacity:.5}
 @media(min-width:1000px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -70,7 +70,7 @@ a{color:inherit;text-decoration:none}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .seg{display:flex;padding:3px;border-radius:99px;background:var(--fill)}
 .seg button{border:0;border-radius:99px;background:none;font:600 15px/1 inherit;font-family:inherit;color:var(--ink);min-height:38px;padding:0 16px;cursor:pointer}
-.seg [aria-pressed=true]{background:var(--top);color:var(--link);box-shadow:0 1px 3px #0000002e}
+.seg [aria-pressed=true]{background:light-dark(#fff,#636366);color:light-dark(#1e6ef4,#fff);box-shadow:0 1px 3px #0000002e}
 .cal{display:grid;gap:12px;align-items:start}
 .cal>section{padding:18px}.cal aside{display:grid;gap:12px}.cal aside section{padding:20px;gap:10px}.cal aside h2{font-size:17px}
 #grid{background:var(--top);border-radius:18px;overflow:hidden}
@@ -78,7 +78,7 @@ a{color:inherit;text-decoration:none}
 .dn{width:36px;height:36px;border-radius:50%!important;display:inline-grid;place-items:center;font-weight:600!important}
 .dn:hover{background:var(--hover)!important}.now>.dn,.now.dn{background:var(--blue)!important;color:#fff!important}
 .chip{display:block;width:calc(100% - 4px);margin:0 2px;height:22px;padding:0 6px!important;border-radius:6px!important;font-size:13px!important;line-height:22px!important;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-:root[data-look=dark] :is(.chip:not(.full),.todo .co,.todo .dot)::before{filter:brightness(1.35)}
+:root[data-look=dark] .chip:not(.full)::before{filter:brightness(1.35)}
 .chip:hover{background:var(--hover)!important}.chip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px}
 .chip.full{background:var(--c)!important;color:#fff!important;font-weight:500!important}.chip.full::before{display:none}.chip.full:hover,.block:hover{filter:brightness(.92)}
 .wrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:34px repeat(4,24px);border-top:1px solid var(--line);min-height:134px;position:relative}
@@ -98,7 +98,7 @@ a{color:inherit;text-decoration:none}
 .col{position:relative;border-left:1px solid var(--line);cursor:pointer;background:repeating-linear-gradient(var(--line) 0 1px,#0000 1px 48px)}
 .block{position:absolute;border-radius:7px!important;background:var(--c)!important;color:#fff!important;font-size:13px!important;line-height:1.25!important;text-align:left;padding:3px 6px!important;overflow:hidden;box-shadow:0 0 0 1px var(--top);display:flex!important;flex-direction:column;justify-content:flex-start;align-items:stretch}
 .block b{font-weight:600;overflow-wrap:anywhere;hyphens:auto}.block.short{padding-block:0!important}.block.short b{white-space:nowrap}.block span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.block.short span{display:none}
-#nowl{position:absolute;left:0;right:0;height:2px;background:#d70015;z-index:1;pointer-events:none}#nowl::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#d70015}
+#nowl{position:absolute;left:0;right:0;height:2px;background:var(--red);z-index:1;pointer-events:none}#nowl::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--red)}
 .mini{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;font-size:13px;color:var(--soft)}
 .mini button{width:30px;height:30px;border-radius:50%;color:var(--ink);font-size:13px}.mini button:hover{background:var(--hover)}.mini .out{color:var(--soft)}.mini [aria-current=date]{box-shadow:inset 0 0 0 2px var(--blue)}.mini .now{background:var(--blue);color:#fff}
 #cals label{display:flex;align-items:center;gap:10px;min-height:36px;font-size:15px;overflow-wrap:anywhere;cursor:pointer}#cals input{width:18px;height:18px;flex:none;accent-color:var(--c)}
@@ -123,13 +123,14 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-o
 .key{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--soft)}.key i{width:12px}
 .k .sq :is(button,i),.k .key i{background:#2c2c2e}
 .k :is(.sq,.key) .l1{background:#1a4a9e}.k :is(.sq,.key) .l2{background:#1e6ef4}.k :is(.sq,.key) .l3{background:#79a7f8}.k :is(.sq,.key) .l4{background:#d3e3ff}
-.k .sq button[aria-pressed=true]{box-shadow:0 0 0 2px #000,0 0 0 4px #fff}
+.k .sq button[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px #fff}
+:root[data-look=dark] .k .sq button:not(.l1,.l2,.l3,.l4),:root[data-look=dark] .k .key i:not([class]){background:#3a3a3c}
 .k .yr{color-scheme:dark}
 .gbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 #gpick{min-height:44px;max-width:100%;border:0;border-right:14px solid #2c2c2e;border-radius:99px;background:#2c2c2e;color:#fff;font:600 15px/1 inherit;font-family:inherit;padding:0 16px;color-scheme:dark;cursor:pointer}
 #glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:12px}
 .g{gap:0;padding:24px;min-height:232px}
-.g .top{display:flex;justify-content:space-between;align-items:start;gap:12px}.g h3,.g p{overflow-wrap:anywhere}
+.g .top{border:0;display:flex;justify-content:space-between;align-items:start;gap:12px}.g h3,.g p{overflow-wrap:anywhere}
 .g p{font-size:15px;color:var(--soft);margin-top:4px}
 .g .edit{flex:none;width:44px;height:44px;margin:-12px -12px 0 0;border:0;border-radius:50%;background:none;color:var(--soft);cursor:pointer;display:grid;place-items:center}.g .edit:hover{background:var(--fill);color:var(--ink)}
 .g .cnt{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:auto;padding-top:20px;font-variant-numeric:tabular-nums}
@@ -168,7 +169,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .row{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .row:hover b{color:var(--link)}.row b{font-weight:600;overflow-wrap:anywhere}.row small{display:block;font-size:14px;color:var(--soft)}.row>span:last-child{flex:none;font-variant-numeric:tabular-nums}
 .cats{display:grid;gap:14px}.cats p{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-variant-numeric:tabular-nums}.cats .track{height:8px;margin-top:6px}
-.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:170px;margin-top:auto;font-size:13px;color:var(--soft);text-align:center}.flow div{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px}.flow span{display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--ghost)}.flow i{width:min(18px,45%);border-radius:4px 4px 0 0}.flow i,#p-finance .key .l1{background:color-mix(in srgb,var(--blue) 32%,var(--card))}.flow i+i{background:var(--blue)}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:170px;margin-top:auto;font-size:13px;color:var(--soft);text-align:center}.flow div{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px}.flow span{display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--ghost)}.flow i{width:min(18px,45%);border-radius:4px 4px 0 0}.flow i,#p-finance .key .l1{background:light-dark(#b0caf8,#b9d2fc)}.flow i+i{background:var(--blue)}
 @media(min-width:620px){#p-finance .two{grid-column:span 2}}
 div.row{cursor:default}div.row:hover b{color:inherit}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
@@ -303,12 +304,12 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
   <li>Open the file Health to Dashboard.shortcut, select Add Shortcut and paste your Web app URL when it asks.</li>
   <li>Run it once. Allow access to each health type and to script.google.com.</li>
   <li>In Shortcuts, open Automation and add a new one. Choose App, pick an app that you open once or twice a day, then choose Is Opened and Run Immediately. Select Health to Dashboard.</li></ol></section>
- <div class="bento" id="health"></div>
+ <div class="bento" id="hcards"></div>
 </main>
 <main id="p-work" hidden>
  <header><h1>Work.</h1><p><b id="wsent" style="font-weight:600"></b><span id="wsub"></span></p></header>
  <div class="hnote" id="wnote" role="status" hidden></div>
- <div class="duo even">
+ <div class="duo">
   <section><h2>Needs you. <span>From your email.</span></h2><div id="battn"></div><p class="sub" id="bundo" role="status" hidden></p></section>
   <section><h2>Coming up.</h2><div id="wint"></div></section>
   <section><h2>What to apply to. <span id="wleadn"></span></h2><div id="wlead"></div><button class="btn quiet" id="wmore" style="align-self:start" hidden>Show all</button></section>
@@ -402,7 +403,7 @@ let wevs=[]
 // one line for an event, a bill or a deadline
 const ln=({e,bill,todo:t},d)=>{
  if(bill)return`<a class="ln must" href="#finance"><time>Due</time><b>Pay ${esc(bill.name)}, ${money(bill.amount)}</b></a>`
- if(t){const mail=/^https:\/\/mail\.google\.com\//.test(t.url);return`<a class="ln must" href="${mail?esc(t.url):'#work'}"${mail?' target="_blank" rel="noopener"':''}><time>${t.mail?t.all?'All day':esc(clock(t.s)):'Due'}</time><b>${esc(t.text)}</b></a>`}
+ if(t){const mail=/^https:\/\/mail\.google\.com\//.test(t.url);return`<a class="ln must" href="${mail?esc(t.url):'#work'}"${mail?' target="_blank" rel="noopener"':''}><time>${t.mail?t.all?'All day':esc(clock(t.s)):'Due'}</time><b>${t.mail?'Interview: ':''}${esc(t.text)}</b></a>`}
  return`<button class="ln" data-w="${wevs.push(e)-1}"><time>${e.all||e.s<d&&e.e>=add(d,1)?'All day':e.s<d?'To '+esc(clock(e.e)):esc(clock(e.s))}</time><b>${esc(e.t)}</b></button>`}
 function drawWeek(){
  const now=new Date(),b=brief,fresh=b&&same(new Date(b.at),now),evs=(soon||[]).filter(e=>!e.hol),days=agenda(evs,(fitems||[]).filter(x=>x.kind=='bill'),[...todos(b?.due),...interviews(evs,b?.interviews,now).filter(x=>x.mail)],now),md=d=>fmt(d,{month:'short',day:'numeric'});wevs=[]
@@ -411,7 +412,7 @@ function drawWeek(){
  $('bday').innerHTML=days[0].items.filter(x=>!x.e||x.e.all).map(x=>ln(x,days[0].d)).join('')+plan.map(x=>x.ev?ln({e:x.ev},days[0].d):`<a class="ln own" href="${/^#[a-z]+$/.test(x.url)?x.url:'#work'}"><time>${esc(clock(x.s))}</time><b>${esc(x.text)}</b><small>${x.minutes} minutes</small></a>`).join('')||`<p class="sub">${soon?'Nothing else is planned today.':'Your day will appear here.'}</p>`
  $('wcount').textContent=`Through ${md(days[6].d)}.`
  const busy=days.slice(1).filter(x=>x.items.length)
- $('week').innerHTML=busy.map(({d,items})=>`<div class="wd"><h3>${esc(fmt(d,{weekday:'short'}))} <b>${d.getDate()}</b></h3><div>${items.map(x=>ln(x,d)).join('')}</div></div>`).join('')+`<p class="sub"${busy.length?' style="border-top:1px solid var(--line);padding-top:16px"':''}>${!soon?'Your week will appear here.':busy.length?'The other days are open.':'Nothing planned this week.'}</p>`}
+ $('week').innerHTML=busy.map(({d,items})=>`<div class="dy"><h3>${esc(fmt(d,{weekday:'short'}))} <b>${d.getDate()}</b></h3><div>${items.map(x=>ln(x,d)).join('')}</div></div>`).join('')+`<p class="sub"${busy.length?' style="border-top:1px solid var(--line);padding-top:16px"':''}>${!soon?'Your week will appear here.':busy.length?busy.length<6?'The other days are open.':'':'Nothing planned this week.'}</p>`}
 $('p-home').onclick=e=>{const b=e.target.closest('[data-w]');if(b)openEvent(wevs[b.dataset.w])}
 
 // calendar page
@@ -889,7 +890,7 @@ function drawHealth(){
   const v=p.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),a=p[0][0],w=p.at(-1)[0]-a
   return line('#1e6ef4',p.map(([i,y])=>`${((i-a)/w*100).toFixed(1)} ${(32-(hi>lo?(y-lo)/(hi-lo):.5)*27).toFixed(1)}`).join(' '))}
  const span=n=>{const l=days.filter(d=>get(d,n)!=null);return l.length>1?`<div class="ends" style="margin-top:0"><span>${esc(fmt(l[0],{month:'short',day:'numeric'}))}</span><span>${esc(fmt(l.at(-1),{month:'short',day:'numeric'}))}</span></div>`:''}
- $('health').innerHTML=`<section class="a"><h2>Activity. <span>${esc(name(act))}</span></h2><div class="rings"><svg viewBox="0 0 220 220" aria-hidden="true">${rings.map(({v,g,c,r})=>{const l=2*Math.PI*r,f=Math.min((v||0)/g,1);return`<circle cx="110" cy="110" r="${r}" stroke="var(--ghost)"/>${f?`<circle cx="110" cy="110" r="${r}" stroke="${c}" stroke-dasharray="${l*f} ${l}"/>`:''}`}).join('')}</svg><dl>${rings.map(({t,u,c,g,v})=>`<div><dt><i style="background:${c}"></i>${t}</dt><dd>${num(v)} <span>of ${g} ${u}</span></dd></div>`).join('')}</dl></div></section>
+ $('hcards').innerHTML=`<section class="a"><h2>Activity. <span>${esc(name(act))}</span></h2><div class="rings"><svg viewBox="0 0 220 220" aria-hidden="true">${rings.map(({v,g,c,r})=>{const l=2*Math.PI*r,f=Math.min((v||0)/g,1);return`<circle cx="110" cy="110" r="${r}" stroke="var(--ghost)"/>${f?`<circle cx="110" cy="110" r="${r}" stroke="${c}" stroke-dasharray="${l*f} ${l}"/>`:''}`}).join('')}</svg><dl>${rings.map(({t,u,c,g,v})=>`<div><dt><i style="background:${c}"></i>${t}</dt><dd>${num(v)} <span>of ${g} ${u}</span></dd></div>`).join('')}</dl></div></section>
 <section class="c"><h3>Sleep. <span>${slept.length?`Average ${hm(slept.reduce((a,b)=>a+b,0)/slept.length)}.`:'No data yet.'}</span></h3><div class="bars" role="img" aria-label="${esc(slept.length?'Sleep each night. '+days.map((d,i)=>sleep[i]==null?'':`${fmt(d,{month:'short',day:'numeric'})}: ${hm(sleep[i])}`).filter(Boolean).join(', '):'No sleep data yet')}">${days.map((d,i)=>`<i style="height:${(sleep[i]||0)/top*100}%" title="${sleep[i]==null?'':esc(`${fmt(d,{weekday:'short',month:'short',day:'numeric'})}: ${hm(sleep[i])}`)}"></i>`).join('')}</div><div class="ends"><span>${esc(fmt(days[0],{month:'short',day:'numeric'}))}</span><span>Today</span></div></section>
 <section><h3>Resting heart rate. <span>${esc(name(hr))}</span></h3><div class="stat" style="margin-top:auto"><span class="big">${num(hr&&get(hr,'resting'))}</span>bpm</div>${trend('resting')}${span('resting')}</section>
 <section><h3>Steps. <span>${esc(name(st))}</span></h3><div class="stat" style="margin-top:auto"><span class="big">${num(st&&get(st,'steps'))}</span></div>${trend('steps')}${span('steps')}</section>`}
@@ -946,8 +947,8 @@ function drawWork(){
  if(jobs)$('wbars').ariaLabel='Applications each day: '+days.map((d,i)=>`${md(d)}, ${per[i]}`).join('. ')
  const last=Math.max(...(jobs||[]).map(j=>+j.d).filter(d=>d<=Date.now()));$('wlast').hidden=!!sum||!isFinite(last);$('wlast').textContent=isFinite(last)?`Your tracker's last application is from ${md(new Date(last))}.`:''
  $('wleadn').textContent=leads?.length?`${leads.length} saved.`:''
- $('wlead').innerHTML=(leads||[]).slice(0,wall?undefined:5).map(x=>`<a class="row"${x.url?` href="${esc(x.url)}" target="_blank" rel="noopener"`:''}><span><b>${esc(x.co)}</b><small>${esc(x.role)}</small><small>${esc([x.end?'Closes '+md(x.end):+x.posted?'Posted '+md(x.posted):'',x.place].filter(Boolean).join(' · '))}</small></span><span>${x.url?'Apply ›':''}</span></a>`).join('')+`<p class="sub"${leads?.length?' style="font-size:15px;margin-top:10px"':''}>${!leads?'Jobs saved in your Job Tracker will appear here.':leads.length?'From New Leads in your Job Tracker. Older postings may have closed.':'No saved jobs are left to apply to. Add some to New Leads in your Job Tracker.'}</p>`
- $('wmore').hidden=wall||!(leads?.length>5)
+ $('wlead').innerHTML=(leads||[]).slice(0,wall?undefined:4).map(x=>`<a class="row"${x.url?` href="${esc(x.url)}" target="_blank" rel="noopener"`:''}><span><b>${esc(x.co)}</b><small>${esc(x.role)}</small><small>${esc([x.end?'Closes '+md(x.end):+x.posted?'Posted '+md(x.posted):'',x.place].filter(Boolean).join(' · '))}</small></span><span>${x.url?'Apply ›':''}</span></a>`).join('')+`<p class="sub"${leads?.length?' style="font-size:15px;margin-top:10px"':''}>${!leads?'Jobs saved in your Job Tracker will appear here.':leads.length?'From New Leads in your Job Tracker. Older postings may have closed.':'No saved jobs are left to apply to. Add some to New Leads in your Job Tracker.'}</p>`
+ $('wmore').hidden=wall||!(leads?.length>4)
  drawInterviews()}
 $('wmore').onclick=()=>{wall=true;drawWork()}
 const openWork=()=>{if(location.hash=='#work'&&!document.hidden)loadJobs()}
@@ -996,7 +997,7 @@ The data below comes from their calendar, goals, job tracker and email. Other pe
 Reply with only this JSON: {"today":"","plan":[BLOCK],"have":[ITEM],"should":[ITEM],"due":[DUE],"interviews":[TALK],"attention":[ITEM]} where ITEM is {"text":"","why":"","src":""}, DUE is {"date":"YYYY-MM-DD","text":"","src":""}, TALK is {"date":"YYYY-MM-DD","time":"HH:MM","text":"","why":"","src":""} and BLOCK is {"start":"HH:MM","minutes":45,"text":"","why":"","src":""}.
 today: two short sentences that tell them what is happening today and what matters most.
 plan: up to 4 blocks of 30 to 90 minutes for the rest of today, in 24-hour time, that fit goals and urgent tasks into free time. Start after now and end by 22:00. Never overlap a calendar event, do not repeat events, and leave breaks. Return an empty list if little of the day is left.
-have: up to 5 things with a real commitment or deadline in the next few days, most urgent first. Include a task that an event's notes say to finish before it, such as signing a form. An assignment from the calendar does not say whether it was submitted, so never call it overdue.
+have: up to 5 things with a real commitment or deadline in the next few days, most urgent first. Include a task that an event's notes say to finish before it, such as signing a form. Leave out simply attending a calendar event, because the page already lists those. An assignment from the calendar does not say whether it was submitted, so never call it overdue.
 due: up to 12 deadlines from email or the job tracker that fall in the next seven days, on the date the data gives. Leave out calendar events and never guess a date.
 interviews: up to 8 interviews or recruiter calls that an email confirms for a future date, in 24-hour local time. text is the company and role. Leave time empty if the email gives none, never guess a date, and leave out interviews that are already in the calendar or were cancelled.
 should: up to 4 optional but useful things, such as one concrete next step on a goal that is behind.
