@@ -1240,16 +1240,18 @@ function drawNews(){
  drawHome()}
 async function getNews(){
  if(nbusy)return
- nbusy=true;ntried=Date.now();nsay('Searching the web…');let end=''
+ nbusy=true;ntried=Date.now();nsay('Searching the web…');let end='',log={}
  try{
   const sample=await Promise.resolve(window.claude?.use?.('sample')).catch(()=>null)
   if(!sample||!gdb)end='Open this page in Claude, signed in, to get the news'
   else if(!(await sample.limits()).webSearch)end='Claude cannot search the web from this page right now'
   else{
    const now=new Date(),a=await sample(newsAsk(now),{webSearch:true,cache:false}),items=a.truncated?null:readNews(a.text,a.sources,now)
+   log={cut:!!a.truncated,text:String(a.text).slice(0,4000),urls:(a.sources||[]).slice(0,40).map(x=>String(x?.url)),kept:items?items.length:-1}
    if(!items||!items.length&&news)end='No new stories with a clear source and date were found'
    if(items&&(items.length||!news)){news={at:+now,items};drawNews();await gdb.doc('brief/news').set(news).catch(()=>end='This news could not be saved, so it will be searched again next time')}}
- }catch(e){end={not_granted:'Allow this page to use Claude to get the news',rate_limited:'You have reached a Claude limit. Try again later.'}[e?.code]||'The news could not be updated'}
+ }catch(e){log={code:String(e?.code),message:String(e?.message).slice(0,500),part:String(e?.partial?.text??'').slice(0,1000)};end={not_granted:'Allow this page to use Claude to get the news',rate_limited:'You have reached a Claude limit. Try again later.'}[e?.code]||'The news could not be updated'}
+ gdb?.doc('brief/newslog').set({at:ntried,took:Date.now()-ntried,end,...log}).catch(()=>{}) // temporary: shows why a search kept nothing
  nbusy=false;nsay(end)}
 $('ngo').onclick=getNews
 // once a day by itself; after a failure it waits six hours or for the button
