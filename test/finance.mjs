@@ -11,7 +11,7 @@ b=budget(plan,[...items,{kind:'save',amount:60000,date:'2026-02-11'}],now)
 assert.equal(b.left,69950) // saving more than planned lowers what is left
 b=budget(plan,[...items,{kind:'spend',amount:200000,date:'2026-02-28'}],new Date(2026,1,28))
 assert.equal(b.left,-100050);assert.equal(b.daily,0);assert.equal(b.days,1)
-const page=readFileSync(new URL('../index.html',import.meta.url),'utf8'),{recurring,bankItems,readBank}=new Function(page.match(/function readBank[\s\S]*?\n(?=const asDay)/)[0]+'return{recurring,bankItems,readBank}')()
+const page=readFileSync(new URL('../index.html',import.meta.url),'utf8'),{recurring,bankItems,readBank,payee,asBills}=new Function(page.match(/function readBank[\s\S]*?\n(?=const asDay)/)[0]+'return{recurring,bankItems,readBank,payee,asBills}')()
 const out=(name,cat,amount,...dates)=>dates.map(date=>({name,cat,amount,date,kind:'out'}))
 const moves=[...out('Music','Subscriptions',1000,'2025-12-05','2026-01-05','2026-02-05'),...out('Rent','Rent',90000,'2025-11-28','2025-12-28','2026-01-28'),...out('Cafe','Food',500,'2026-02-01','2026-02-03','2026-02-10'),{name:'To savings',cat:'Transfer',kind:'move',amount:20000,date:'2026-02-02'},{name:'Pay',cat:'Income',kind:'in',amount:150000,date:'2026-02-01'}]
 assert.deepEqual(recurring(moves,now).map(x=>[x.name,x.next,x.bill]),[['Music','2026-03-05',false],['Rent','2026-02-28',true]])
@@ -24,4 +24,17 @@ const read=readBank([{name:'C',type:'depository',subtype:'checking',balances:{cu
  [T(12.34,'FOOD_AND_DRINK'),T(-5,'Food and drink'),T(-900,'INCOME','INCOME_WAGES'),T(50,'TRANSFER_OUT'),T(70,'LOAN_PAYMENTS','LOAN_PAYMENTS_CREDIT_CARD_PAYMENT'),T(80,'LOAN_PAYMENTS','LOAN_PAYMENTS_CAR_PAYMENT'),T(-9,null),T(NaN,'OTHER'),T(3,'OTHER','',{date:null})])
 assert.deepEqual(read.accounts.map(x=>[x.type,x.amount]),[['cash',1010],['savings',500],['card',-2000],['loan',null]]);assert.equal(read.skipped,true)
 assert.deepEqual(read.moves.map(x=>[x.kind,x.amount]),[['out',1234],['out',-500],['in',90000],['move',5000],['move',7000],['out',8000],['in',900]]);assert.equal(read.moves[0].cat,'Food and drink')
+// typed subscriptions: counted once when the bank shows them, and matched by whole words and price
+const sub=(name,amount)=>({kind:'sub',name,amount})
+assert.ok(payee(sub('Amazon',900),{name:'PRIME VIDEO SUBSCRIPTION',amount:900}));assert.ok(!payee(sub('Apple',700),{name:"Applebee's",amount:700}));assert.ok(!payee(sub('Apple',700),{name:'Apple Store',amount:90000}))
+b=budget(plan,asBills([sub('Tool',700),{kind:'have',name:'Jar',amount:40000},{kind:'owe',name:'A friend',amount:60000}]),now);assert.equal(b.bills,700);assert.equal(b.left,249300) // outside money and debts leave the plan alone
+b=budget(plan,bankItems({moves},[sub('Music',1000),sub('Tool',700)],now).items,now);assert.equal(b.bills,90700)
+const shop=[...out('Store','Shopping',300,'2025-12-09','2026-01-09','2026-02-09'),...out('Store','Shopping',1100,'2026-01-15','2026-02-15')]
+assert.deepEqual(recurring(shop,now).map(x=>[x.amount,x.maybe]),[[300,false],[1100,true]])
+// cards: the statement is what is due, not the balance, and paying one is not spending or income
+const card=(o,pay=[])=>readBank([{account_id:'v',name:'V',type:'credit',balances:{current:900}}],pay,[{account_id:'v',last_statement_balance:400,last_statement_issue_date:'2026-02-05',minimum_payment_amount:35,next_payment_due_date:'2026-03-02',is_overdue:false,...o}])
+assert.deepEqual(card({}).cards[0],{name:'V',owes:true,due:'2026-03-02',amount:40000,min:3500,part:false,late:false})
+assert.equal(card({last_payment_date:'2026-02-10',last_payment_amount:150}).cards[0].amount,25000);assert.equal(card({last_payment_date:'2026-02-01',last_payment_amount:150}).cards[0].amount,40000)
+assert.equal(card({next_payment_due_date:null}).cards[0].due,null);assert.equal(readBank([{name:'V',type:'credit',balances:{current:900}}],[]).cards[0].amount,null)
+assert.deepEqual(card({},[T(-150,'LOAN_PAYMENTS','',{account_type:'credit'}),T(-20,'GENERAL_MERCHANDISE','',{account_type:'credit'})]).moves.map(x=>x.kind),['move','out'])
 console.log('ok')
