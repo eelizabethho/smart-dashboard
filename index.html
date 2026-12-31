@@ -138,7 +138,7 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-o
 #ghid p{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;border-top:1px solid var(--line);overflow-wrap:anywhere}#ghid summary{min-height:44px;align-content:center;cursor:pointer;color:var(--soft);font-weight:500}
 @media(prefers-reduced-motion:reduce){.pop .ic{animation:none}}
 @media(max-width:900px){.tiles:not(.three){grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:619px){.day0{grid-template-columns:minmax(0,1fr);padding:24px 20px}.day0>div:last-child{text-align:center}.gt{padding:18px;min-height:190px}.tiles.three{grid-template-columns:minmax(0,1fr)}.tiles.three .gt{min-height:0}}
+@media(max-width:619px){.day0{padding:20px;gap:8px 20px}.day0>div:last-child{display:contents}#gweek{grid-column:1/-1;margin-top:8px}.now0 .ring{width:112px;margin:-8px}.now0 .big{font-size:30px}.now0 .big span{font-size:17px}.gt .big{font-size:34px}.gt{padding:18px;min-height:190px}.tiles.three{grid-template-columns:minmax(0,1fr)}.tiles.three .gt{min-height:0}}
 .sheet{border:0;border-radius:28px;padding:28px;width:min(420px,calc(100vw - 32px));color:var(--ink);box-shadow:0 30px 80px #0000004d}.sheet::backdrop{background:#0000004d}
 .sheet form{display:grid;gap:14px}.sheet label{display:grid;gap:6px;font-size:14px;font-weight:600}
 .sheet :is(input,select){font:inherit;font-size:16px;font-weight:400;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;width:100%;background:var(--card);color:var(--ink)}
@@ -253,7 +253,7 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
   <div class="now0" id="gring"></div>
   <div><div class="gbar"><div><h2 id="gday">Today</h2><p id="gleft" aria-live="polite"></p></div><button class="btn quiet" id="gnow" hidden>Back to today</button></div><div id="gweek" role="group" aria-label="Choose a day"></div></div>
  </section>
- <div class="head" style="margin:40px 0 16px"><h2>Every day</h2><button class="btn quiet" id="gnew" disabled>Add goal</button></div>
+ <div class="head" style="margin:40px 0 16px"><div><h2>Every day</h2><p style="color:var(--soft);margin-top:4px">Tap a card each time you do it</p></div><button class="btn quiet" id="gnew" disabled>Add goal</button></div>
  <div class="tiles" id="glist"></div>
  <div id="glongbox" hidden><h2 style="margin:40px 0 16px">Working towards</h2><div class="tiles three" id="glong"></div></div>
  <section style="margin-top:40px">
@@ -574,7 +574,7 @@ const gicons={speech:'M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0
 function tile(g){
  const c=steps(gsel,g.id),id=esc(g.id),name=esc(g.name),day=num(g.daily),done=day&&c>=day
  const sum=n=>Object.entries(log).reduce((t,[k,r])=>t+(k>n?num(r[g.id]):0),0),week=sum(gkey(add(new Date(),-7)))
- const say=g.once?c?'Done':'Not yet':day?`${c} <span>${c<day||day>1?`of ${day}`:c==1?'time':'times'}</span>`:`${num(g.start)+sum('')} <span>${c?`+${c} ${same(gsel,new Date())?'today':'that day'}`:week?`${week} this week`:'times so far'}</span>`
+ const say=g.once?c?'Done':'Not yet':day?`${c} <span>${c>day?'times':`of ${day}`}</span>`:`${num(g.start)+sum('')} <span>${c?`+${c} ${same(gsel,new Date())?'today':'that day'}`:week?`${week} this week`:'times so far'}</span>`
  return`<section class="gt${done?' done':''}${gpop==g.id?' pop':''}"><button class="hit" id="a-${id}" data-g="${id}" data-n="${g.once&&c?-c:1}" ${g.once?`aria-pressed="${!!c}" aria-label="${name}"`:`aria-label="Add one to ${name}, ${c} so far"`}></button>
   <div class="ic">${day?ring(c/day):''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${done&&day?'M6 12.500l4 4 8-8.500':gicons[g.icon]||'M12 4a8 8 0 100 16 8 8 0 000-16zM12 9a3 3 0 100 6 3 3 0 000-6z'}"/></svg></div>
   <button class="edit" id="e-${id}" data-e="${id}" aria-label="Edit ${name}"><svg viewBox="0 0 24 24" width="20" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
