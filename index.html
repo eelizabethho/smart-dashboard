@@ -702,7 +702,7 @@ function drawCards(now,md,row,still){
   const t=typed.find(y=>payee(y,x));if(t)used.add(t.id)
   if(x.due&&x.amount!==null){if(x.amount||x.late)l.push([asDay(x.due),still('Pay '+x.name,`${x.late?'Overdue, was due':'Due'} ${md(asDay(x.due))}${x.min?`, minimum ${money(x.min)}`:''}${x.part?', less your last payment':''}`,money(x.amount))])}
   else if(t)used.delete(t.id)
-  else if(x.owes)l.push([new Date(9e14),`<button class="row fr" data-card="${esc(x.name)}"><i aria-hidden="true">?</i><span><b>Pay ${esc(x.name)}</b><small>${bank.cardsAsk?'Due date not read yet':'Your bank does not share the due date'}, select to type it</small></span><span>Add</span></button>`])}
+  else if(x.owes)l.push([new Date(9e14),`<button class="row fr" data-card="${esc(x.name)}"><i aria-hidden="true">?</i><span><b>Pay ${esc(x.name)}</b><small>${bank.cardsAsk?'Due date not read yet':'No due date came from your bank'}, select to type it</small></span><span>Add</span></button>`])}
  for(const x of typed)if(!used.has(x.id)){
   // the amount belongs to one bill, so once that due date has passed it needs typing again
   const d=due(x.day,now),old=x.at<+new Date(d.getFullYear(),d.getMonth()-1,Math.min(x.day,new Date(d.getFullYear(),d.getMonth(),0).getDate()))
