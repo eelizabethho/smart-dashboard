@@ -413,7 +413,7 @@ const span=e=>e.all?'All day':+e.s==+e.e?clock(e.s):`${clock(e.s)} – ${same(e.
 let sugs=[]
 function drawHome(){
  const now=new Date(),b=brief,evs=(soon||[]).filter(e=>!e.hol),md=d=>fmt(d,{weekday:'short',month:'short',day:'numeric'})
- sugs=b&&soon&&same(new Date(b.at),now)?suggest({...b,should:todos(b.should),plan:todos(b.plan)},evs,now):[]
+ sugs=b&&soon&&same(new Date(b.at),now)?suggest({...b,should:todos(b.should),plan:todos(b.plan)},evs,now,hlog[key(now)]?.done?'':hlog.plan?.days?.[now.getDay()]):[]
  $('bsug').innerHTML=sugs.map((x,i)=>`<div class="sg">${x.s?`<time>${esc((same(x.s,now)?'':md(x.s)+(x.all?'':', '))+(x.all?'':clock(x.s))+(x.minutes?`, ${x.minutes} minutes`:''))}</time>`:''}<b>${esc(x.text)}</b>${x.why?`<small>${esc(x.why)}</small>`:''}<div><button class="btn" data-add="${i}" aria-label="Add to calendar: ${esc(x.text)}">Add</button><button class="btn quiet" data-skip="${i}" aria-label="Dismiss: ${esc(x.text)}">Dismiss</button></div></div>`).join('')||`<p class="sub">${b&&soon?'No suggestions right now':'Ideas for your day will appear here'}</p>`
  const have=todos(b?.have).slice(0,4),dues=todos(b?.due).filter(x=>!have.some(h=>h.url==x.url)).map(x=>({...x,s:asDay(x.date)}))
  const list=[...have,...dues.filter(x=>x.s>=day0(now)&&x.s<add(now,7)).sort((x,y)=>x.s-y.s).slice(0,3)]
@@ -984,7 +984,7 @@ async function hwrite(k,make){
  const v=make(s.exists?s.data():{});await(s.exists?ref.update(v):ref.set(v))}
 function hput(k,make){
  hlog={...hlog,[k]:{...hlog[k],...make(hlog[k]||{})}};hbusy++;drawLog()
- hq=hq.then(()=>hwrite(k,make)).then(()=>hsay(''),()=>hsay('That did not save. Please try again.')).then(()=>{if(!--hbusy&&hsaw){hlog=hsaw;drawLog()}})}
+ hq=hq.then(()=>hwrite(k,make)).then(()=>hsay(''),()=>hsay('That did not save. Please try again.')).then(()=>{if(!--hbusy&&hsaw){hlog=hsaw;drawLog();drawHome()}})}
 // one small form for every entry; fields are [name, label, value, input attributes]
 function hask(title,fields,save,del){
  $('hf-t').textContent=title;$('hf-in').innerHTML=fields.map(([n,l,v,a])=>`<label>${l}<input name="${n}" value="${esc(v)}" autocomplete="off" ${a}></label>`).join('')
@@ -1012,7 +1012,7 @@ async function loadLog(){
  const slow=setTimeout(()=>hsay('Your plan and logs are taking a while to load'),10000)
  hdb.collection('health').onSnapshot(s=>{hsaw=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]))
   if(!s.metadata.fromCache){clearTimeout(slow);if(!hready)hsay('');hready=true}
-  if(!hbusy){hlog=hsaw;drawLog()}},()=>{clearTimeout(slow);hsay('Your plan and logs could not be loaded. Reopen the page to try again.')})}
+  if(!hbusy){hlog=hsaw;drawLog();drawHome()}},()=>{clearTimeout(slow);hsay('Your plan and logs could not be loaded. Reopen the page to try again.')})}
 drawLog();loadLog()
 
 // work: application counts from the Google Sheet named Job Tracker
@@ -1088,10 +1088,10 @@ function dayPlan(blocks,evs,now){
  for(const b of blocks){const [h,m]=b.start.split(':'),s=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m),e=new Date(+s+b.minutes*6e4)
   if(e>now&&!out.some(x=>x.s<e&&(x.e>s||+x.s==+s)))out.push({...b,s,e})}
  return out.sort((x,y)=>x.s-y.s)}
-// At most three ideas: interviews that only an email mentions, then blocks that fit today's free time, then ideas with no set time.
-function suggest(b,evs,now){
+// At most three ideas: interviews that only an email mentions, then today's workout, then blocks that fit today's free time, then ideas with no set time.
+function suggest(b,evs,now,workout){
  const seen=new Set((b.skip||[]).map(t=>t.toLowerCase()))
- return[...interviews(evs,b.interviews,now).filter(x=>x.mail).map(x=>({...x,text:'Interview: '+x.text})),...dayPlan(b.plan||[],evs,now).filter(x=>!x.ev&&x.s>now),...(b.should||[])]
+ return[...interviews(evs,b.interviews,now).filter(x=>x.mail).map(x=>({...x,text:'Interview: '+x.text})),...(workout?[{text:workout,why:'Your planned workout for today'}]:[]),...dayPlan(b.plan||[],evs,now).filter(x=>!x.ev&&x.s>now),...(b.should||[])]
   .filter(x=>{const k=x.text.toLowerCase();return!seen.has(k)&&seen.add(k)}).slice(0,3)}
 // The next free hour between 9 AM and 9 PM, on the half hour.
 function freeSlot(evs,now){

@@ -29,6 +29,7 @@ assert.deepEqual(interviews([talk('Interview with Acme',at(14),at(15)),talk('Int
 const ideas=suggest({skip:['Long'],plan:[...plan,{start:'19:30',minutes:30,text:'Read'}],interviews:found,should:[{text:'READ'},{text:'Extra'}]},[ev(at(15),at(16))],now).map(x=>x.text)
 assert.deepEqual(ideas,['Interview: Same as calendar','Interview: Second one','Interview: No time'],'interviews missing from the calendar come first, three at most')
 assert.deepEqual(suggest({skip:['Long'],plan:[...plan,{start:'19:30',minutes:30,text:'Read'}],should:[{text:'READ'},{text:'Extra'}]},[ev(at(15),at(16))],now).map(x=>x.text),['Fits','Read','Extra'],'dismissed ideas stay away, repeats are dropped')
+assert.deepEqual(suggest({plan:plan.slice(0,1)},[],now,'Brisk walk').map(x=>x.text),['Brisk walk','Fits'],'the planned workout is offered')
 assert.equal(+freeSlot([ev(at(12),at(13,30))],now),+at(13,30),'next free hour')
 assert.equal(+freeSlot([],at(20,45)),+new Date(2027,0,5,9),'late evening moves to the next morning')
 console.log('ok')
