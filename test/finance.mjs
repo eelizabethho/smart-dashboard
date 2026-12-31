@@ -31,4 +31,10 @@ b=budget(plan,asBills([sub('Tool',700),{kind:'have',name:'Jar',amount:40000},{ki
 b=budget(plan,bankItems({moves},[sub('Music',1000),sub('Tool',700)],now).items,now);assert.equal(b.bills,90700)
 const shop=[...out('Store','Shopping',300,'2025-12-09','2026-01-09','2026-02-09'),...out('Store','Shopping',1100,'2026-01-15','2026-02-15')]
 assert.deepEqual(recurring(shop,now).map(x=>[x.amount,x.maybe]),[[300,false],[1100,true]])
+// cards: the statement is what is due, not the balance, and paying one is not spending or income
+const card=(o,pay=[])=>readBank([{account_id:'v',name:'V',type:'credit',balances:{current:900}}],pay,[{account_id:'v',last_statement_balance:400,last_statement_issue_date:'2026-02-05',minimum_payment_amount:35,next_payment_due_date:'2026-03-02',is_overdue:false,...o}])
+assert.deepEqual(card({}).cards[0],{name:'V',owes:true,due:'2026-03-02',amount:40000,min:3500,part:false,late:false})
+assert.equal(card({last_payment_date:'2026-02-10',last_payment_amount:150}).cards[0].amount,25000);assert.equal(card({last_payment_date:'2026-02-01',last_payment_amount:150}).cards[0].amount,40000)
+assert.equal(card({next_payment_due_date:null}).cards[0].due,null);assert.equal(readBank([{name:'V',type:'credit',balances:{current:900}}],[]).cards[0].amount,null)
+assert.deepEqual(card({},[T(-150,'LOAN_PAYMENTS','',{account_type:'credit'}),T(-20,'GENERAL_MERCHANDISE','',{account_type:'credit'})]).moves.map(x=>x.kind),['move','out'])
 console.log('ok')
