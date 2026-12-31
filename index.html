@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Glass dashboard</title>
-<meta name="claude:search" content="A personal dashboard in a clean Apple style. Home and Calendar show the viewer's own Google Calendar, with day, week and month views where events can be added, changed and deleted. Goals is a year grid of daily progress, like a contribution graph. Health shows Apple Watch rings, sleep, heart rate and steps. Finance shows what is left to spend, savings and bills. School and Work hold placeholders. White page, gray and black rounded cards, floating glass sidebar. Also known as a life dashboard or planner.">
+<meta name="claude:search" content="A personal dashboard in a clean Apple style. Home and Calendar show the viewer's own Google Calendar, with day, week and month views where events can be added, changed and deleted. Goals is a year grid of daily progress, like a contribution graph. Health shows Apple Watch rings, sleep, heart rate and steps. Finance shows what is left to spend, savings and bills. School shows Canvas assignments week by week, with a progress ring and a to-do list. Work holds placeholders. White page, gray and black rounded cards, floating glass sidebar. Also known as a life dashboard or planner.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--ink:#1d1d1f;--soft:#6e6e73;--card:#f5f5f7;--blue:#1e6ef4;--ghost:#1d1d1f1c;--s:0px;--end:150px}
@@ -166,6 +166,25 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
 .row:hover b{color:var(--blue)}.row b{font-weight:600;overflow-wrap:anywhere}.row small{display:block;font-size:14px;color:var(--soft)}.row>span:last-child{flex:none;font-variant-numeric:tabular-nums}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 
+/* school */
+.sch{display:grid;gap:12px;align-items:start}
+.pie{display:grid;justify-items:center;gap:20px}.pie svg{width:min(250px,100%)}.pie circle{fill:none;stroke-width:22}
+.pie text{text-anchor:middle;fill:var(--ink);font:600 44px -apple-system,"SF Pro Display",Inter,system-ui,sans-serif;letter-spacing:-.03em}.pie text+text{font-size:16px;font-weight:400;letter-spacing:0;fill:var(--soft)}
+.pie ul{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:8px;font-size:15px}.pie li{display:flex;align-items:center;gap:10px}.pie li i{width:10px;height:10px;border-radius:50%;flex:none}.pie li b{font-weight:600;overflow-wrap:anywhere}.pie li span{margin-left:auto;flex:none;color:var(--soft);font-variant-numeric:tabular-nums}
+#stabs button{display:flex;align-items:center;gap:6px}#stabs small{min-width:20px;padding:3px 6px;border-radius:99px;background:#1d1d1f14;font-size:12px;text-align:center}#stabs [aria-pressed=true] small{background:var(--blue);color:#fff}
+#slist h3{font-size:14px;color:var(--soft);letter-spacing:0;margin:18px 0 8px}#slist h3:first-child{margin-top:0}
+.todo{display:flex;align-items:center;background:#fff;border-radius:18px;margin-bottom:8px;padding-right:16px}
+.todo button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+.todo .tk{width:52px;height:60px;flex:none;display:grid;place-items:center;border-radius:18px}.todo .tk::before{content:"";width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px #8e8e93}
+.todo .tk:hover::before{box-shadow:inset 0 0 0 2px var(--blue)}.todo .tk[aria-pressed=true]::before{box-shadow:none;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.3l2.8 2.8L14 7.6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.todo .tk.dot{pointer-events:none}.todo .tk.dot::before{width:8px;height:8px;box-shadow:none;background:var(--c)}
+.todo .nm{flex:1;min-height:60px;padding:10px 0;border-radius:12px}.todo .nm b{display:block;font-weight:600;overflow-wrap:anywhere}.todo .nm:hover b{color:var(--blue)}.todo small{font-size:14px;color:var(--soft)}.todo em{font-style:normal;color:#c9000f}
+.todo .co{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--soft);flex:none;max-width:40%;overflow-wrap:anywhere;margin-left:12px}.todo .co::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.free{display:grid;justify-items:center;align-content:center;text-align:center;gap:8px;min-height:250px;color:var(--soft)}#slist .free h3{font-size:24px;color:var(--ink);letter-spacing:-.022em;margin:0}
+#ssetup{margin-top:12px}#ssetup ol{margin:0;padding-left:22px;display:grid;gap:10px}#ssetup a{color:var(--blue);font-weight:600}#ssetup p{color:var(--soft)}#ssay:empty{display:none}#ssay{color:#b3000f}
+@media(max-width:619px){#p-school section{padding:16px}#stabs{width:100%;overflow-x:auto}#stabs button{flex:auto;justify-content:center;padding:0 4px;font-size:13px;gap:4px}#stabs small{padding:2px 4px;min-width:17px;font-size:11px}#sadd{width:100%}}
+@media(min-width:1000px){.sch{grid-template-columns:340px minmax(0,1fr)}}
+
 @media(min-width:620px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.a,.c{grid-column:1/3}.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:760px){
  :root{--s:96px;--end:60px}
@@ -209,8 +228,8 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
  <div class="note" role="status"></div>
  <div class="cal"><section><div id="grid"></div></section>
   <aside><section><h2 id="miniT"></h2><div class="mini" id="mini"></div></section><section><h2>My calendars</h2><div id="cals"></div></section></aside></div>
- <dialog id="ev" aria-label="Event"></dialog>
 </main>
+<dialog id="ev" aria-label="Event"></dialog>
 <main id="p-goals" hidden>
  <header><h1>Goals.</h1><p><b id="gstreak" style="font-weight:600"></b><span id="gtoday"></span></p></header>
  <div class="note" id="gnote" role="status" hidden></div>
@@ -270,6 +289,26 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
   <li>In Shortcuts, open Automation and add a new one. Choose App, pick an app that you open once or twice a day, then choose Is Opened and Run Immediately. Select Health to Dashboard.</li></ol></section>
  <div class="bento" id="health"></div>
 </main>
+<main id="p-school" hidden>
+ <header><h1>School.</h1><p><b id="sleft" style="font-weight:600"></b><span id="sleft2"></span></p></header>
+ <div class="note" role="status"></div>
+ <div class="sch">
+  <section><div class="bar"><h2 id="srange" aria-live="polite" style="font-size:24px"></h2><div class="arrows"><button id="sprev" aria-label="Previous week"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="snext" aria-label="Next week"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+   <div class="pie" id="spie"></div><button class="btn quiet" id="snow">Back to this week</button></section>
+  <section><div class="bar"><div class="seg" id="stabs" role="group" aria-label="Show"></div><button class="btn" id="sadd" disabled>Add task</button></div><p id="ssay" role="alert"></p><div id="slist"></div></section>
+ </div>
+ <section id="ssetup" hidden><h2>Connect Canvas. <span>About two minutes, once.</span></h2><ol>
+  <li>Open <a href="https://canvas.instructure.com/calendar" target="_blank" rel="noopener">your Canvas calendar</a>. Select Calendar Feed on the right side, then copy the link. Keep it private, because anyone who has it can see your calendar.</li>
+  <li>Open <a href="https://calendar.google.com/calendar/r/settings/addbyurl" target="_blank" rel="noopener">Add by URL in Google Calendar</a>, on a computer. Use the Google account that you connected to Claude. Paste the link and select Add calendar.</li>
+  <li>Keep the word Canvas in the calendar's name, because this page looks for it. Then come back and select Refresh.</li></ol>
+  <p>Google checks Canvas on its own schedule, so a new assignment can take up to a day to appear.</p></section>
+ <dialog class="sheet" id="sform" aria-labelledby="sf-t"><form><h2 id="sf-t"></h2>
+  <label>Task<input id="sf-name" required maxlength="120" autocomplete="off"></label>
+  <label>Course, if any<input id="sf-course" maxlength="40" list="sf-list" autocomplete="off"></label><datalist id="sf-list"></datalist>
+  <label>Due<input id="sf-date" type="date" required></label>
+  <p role="alert"></p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn">Save</button><button type="button" class="btn quiet" id="sf-no">Cancel</button><button type="button" class="btn quiet" id="sf-del" style="margin-left:auto;color:#d70015">Delete</button></div>
+ </form></dialog>
+</main>
 <div id="rest"></div>
 <fieldset id="dock" aria-label="Pages"></fieldset>
 <script>
@@ -298,7 +337,6 @@ const shape={
  track:()=>'<div class="track" aria-hidden="true"><i></i></div>',
  num:()=>`<div class="big" style="margin-top:auto">00</div>${line('#34c759',up)}`}
 const pages={
- school:[['Semester.','How far through you are.','gauge'],['Study time.','Hours each day.','bars'],['Due soon.','Assignments and exams.','list'],['Exam prep.','How ready you are.','track']],
  work:[['Applications.','Sent each week.','bars'],['Pipeline.','Applied, interview, offer.','track'],['Interviews.','How many so far.','num'],['Follow up.','Who to contact.','list']]}
 $('rest').innerHTML=nav.filter(([k])=>pages[k]).map(([k,t])=>`<main id="p-${k}" hidden><header><h1>${t}.</h1><p>Placeholders<span>Not connected yet</span></p></header><div class="bento">${pages[k].map(([a,b,s],i)=>`<section class="${['a','c'][i]||''}"><h${i?3:2}>${a} <span>${b}</span></h${i?3:2}>${shape[s]()}</section>`).join('')}</div></main>`).join('')
 $('nums').innerHTML=[['school','#1e6ef4',flat],['work','#5ea0ff',up],['health','#ff3b30',flat],['finance','#34c759',up]].map(([k,c,d])=>`<a href="#${k}"><section class="${k=='work'?'k':''}"><div class="big">00</div><p>${k[0].toUpperCase()+k.slice(1)}</p>${line(c,d)}</section></a>`).join('')
@@ -325,13 +363,13 @@ const norm=(e,c)=>{
   edit:/owner|writer/.test(c.role)&&!!e.organizer?.self&&(e.eventType||'DEFAULT')=='DEFAULT'&&!e.attendees?.some(a=>!a.self)}}
 const zone=Intl.DateTimeFormat().resolvedOptions().timeZone
 const call=(tool,input,refresh)=>mcp.callTool(S,tool,input,{cache:{staleTime:Math.min(300000,Date.now()-wrote),refresh}})
-async function fetchRange(a,b,refresh){
- const got=await Promise.allSettled(cals.map(async c=>{const out=[];let t
+async function fetchRange(a,b,refresh,from=cals){
+ const got=await Promise.allSettled(from.map(async c=>{const out=[];let t
   do{const x=await call('list_events',{calendarId:c.id,startTime:local(a),endTime:local(b),timeZone:zone,orderBy:'startTime',pageSize:250,...(t?{pageToken:t}:{})},refresh)
    out.push(...(x.payload?.events||[]));c.role=x.payload?.accessRole;t=x.payload?.nextPageToken;at=Math.min(at,x.cache?.storedAt??Date.now())}while(t)
   return out.map(e=>norm(e,c)).filter(Boolean)}))
  const bad=got.filter(g=>g.status=='rejected');if(bad.length&&bad.length==got.length)throw bad[0].reason
- got.forEach((g,i)=>{if(g.status=='rejected'&&!missed.includes(cals[i].name))missed.push(cals[i].name)})
+ got.forEach((g,i)=>{if(g.status=='rejected'&&!missed.includes(from[i].name))missed.push(from[i].name)})
  return got.flatMap(g=>g.value||[]).sort((x,y)=>x.s-y.s||y.all-x.all)}
 const on=(evs,d)=>evs.filter(e=>e.s<add(d,1)&&(e.e>d||+e.s==+d))
 const span=e=>e.all?'All day':`${clock(e.s)} – ${same(e.s,e.e)?'':fmt(e.e,{month:'short',day:'numeric'})+', '}${clock(e.e)}`
@@ -401,9 +439,9 @@ async function load(refresh){
  note('Loading your calendar…');at=Date.now();missed=[]
  try{
   cals=((await call('list_calendars',{},refresh)).payload?.calendars||[]).map((c,i)=>({id:c.id,name:(c.summary||'Calendar').trim(),hol:/#holiday@/.test(c.id),c:/#holiday@/.test(c.id)?'#d92d20':tint[i%tint.length]}))
-  const t=day0(new Date());soon=await fetchRange(t,add(t,31),refresh);drawHome();await loadMonth(refresh)
+  const t=day0(new Date());soon=await fetchRange(t,add(t,31),refresh);drawHome();await loadMonth(refresh);await loadSchool(refresh)
   note(`Calendar updated at ${clock(new Date(at))}.${missed.length?` Could not load ${missed.join(', ')}.`:''}`,'Refresh')
- }catch(e){if(denied.includes(e?.code)){soon=month=null;drawHome();drawMonth()}
+ }catch(e){if(denied.includes(e?.code)){soon=month=sfeed=null;drawHome();drawMonth();drawSchool()}
   note(why(e)+(soon?' Showing the last events loaded.':''),'Try again')}}
 const go=d=>{const old=+grid0();cur=day0(d);if(+grid0()==old&&month)return drawMonth()
  month=null;if(!mcp||!cals.length)return drawMonth();loadMonth().catch(e=>note(why(e),'Try again'))}
@@ -592,6 +630,92 @@ async function loadFinance(){
   drawFinance()},()=>{clearTimeout(slow);fsay('Your finances could not be loaded. Reopen the page to try again.')})}
 drawFinance();loadFinance()
 
+// school: assignments come from the Canvas feed that Google Calendar subscribes to. The feed does not say what is
+// handed in, so school/<id> holds one task added here, or one tick on a Canvas item.
+// school:start
+// Google keeps the feed's own id, such as event-assignment-12, in base32hex after an underscore.
+const uid=id=>id[0]!='_'?'':((id.slice(1).match(/[0-9a-v]/g)||[]).map(c=>parseInt(c,32).toString(2).padStart(5,'0')).join('').match(/.{8}/g)||[]).map(b=>String.fromCharCode(parseInt(b,2))).join('')
+const tickId=id=>'tick-'+id.replace(/[^\w-]/g,'-')
+// Canvas writes "Essay 2 [HIST_1010_00001_202701]"; an assignment has no length, and one due at 11:59 PM is all day
+function fromCanvas(e,docs){const m=e.t.match(/^(.*)\[([^[\]]+)\]\s*$/s),u=uid(e.id)
+ return{id:tickId(e.id),t:m?.[1].trim()||e.t,c:(m?.[2]||'').replace(/^([A-Z]{2,5})[_ -](\d{4}).*$/,'$1 $2'),d:e.s,all:e.all,ev:e,event:/assignment/.test(u)?false:/calendar-event/.test(u)||!e.all&&e.e>e.s,done:!!docs[tickId(e.id)]}}
+function schoolWeek(feed,docs,wk,now){
+ const items=[...feed.map(e=>fromCanvas(e,docs)),...Object.entries(docs).filter(([,x])=>x.kind=='task').map(([id,x])=>({id,t:x.name,c:x.course||'',d:asDay(x.date),all:true,mine:true,done:!!x.done}))].sort((a,b)=>a.d-b.d||b.all-a.all)
+ const end=add(wk,7),current=now>=wk&&now<end
+ for(const x of items)x.late=!x.done&&!x.event&&(x.all?add(x.d,1):x.d)<=now
+ // an unfinished task added here moves on to the current week; an old Canvas item may be handed in, so it stays in its own week
+ const here=items.filter(x=>x.d>=wk&&x.d<end||current&&x.mine&&x.late&&x.d<wk),work=here.filter(x=>!x.event),names=[...new Set(items.filter(x=>!x.event).map(x=>x.c))].sort((a,b)=>!a-!b||a.localeCompare(b))
+ return{names,work,events:here.filter(x=>x.event),done:work.filter(x=>x.done).length,next:items.find(x=>!x.event&&!x.done&&x.d>=end),
+  courses:names.map((c,i)=>{const l=work.filter(x=>x.c==c);return{c,i,n:l.length,done:l.filter(x=>x.done).length}}).filter(x=>x.n)}}
+// school:end
+const shade=['#1e6ef4','#0b3d91','#78aaff','#2f9fc9','#56657f','#a9b8d0'],sBack=4,sOn=26
+let sdb=null,sdocs=null,sfeed=null,scan=false,swk=0,stab='work',sedit='',sbusy=new Set()
+const ssay=t=>$('ssay').textContent=t
+function drawSchool(){
+ const now=new Date(),wk0=add(now,-now.getDay()),wk=add(wk0,7*swk),w=schoolWeek(sfeed||[],sdocs||{},wk,now),f=document.activeElement?.id
+ const md=d=>fmt(d,{month:'short',day:'numeric'}),n=w.work.length,left=n-w.done,color=c=>!c?'#8e8e93':shade[Math.max(0,w.names.indexOf(c))%shade.length],known=!!sfeed&&scan
+ const lists={work:w.work.filter(x=>!x.mine&&!x.done),mine:w.work.filter(x=>x.mine&&!x.done),events:w.events,done:w.work.filter(x=>x.done)}
+ const which=swk?swk==1?'next week':swk==-1?'last week':'that week':'this week'
+ $('srange').textContent=`${md(wk)} – ${md(add(wk,6))}`;$('sprev').disabled=swk<=-sBack;$('snext').disabled=swk>=sOn;$('snow').hidden=!swk
+ $('sleft').textContent=n?left?`${left} left`:'All done':known?'Nothing due':'';$('sleft2').textContent=n||known?which:''
+ // each course takes its share of the ring, and the solid part is what is done
+ const r=88,len=2*Math.PI*r,gap=w.courses.length>1?5:0;let at=0
+ const arc=(c,from,size,o)=>size>0?`<circle cx="110" cy="110" r="${r}" stroke="${c}" stroke-opacity="${o}" stroke-dasharray="${size} ${len}" stroke-dashoffset="${-from}" transform="rotate(-90 110 110)"/>`:''
+ const arcs=w.courses.map(x=>{const size=len*x.n/n-gap,a=at;at+=size+gap;return arc(color(x.c),a,size,.2)+arc(color(x.c),a,size*x.done/x.n,1)}).join('')
+ $('spie').innerHTML=`<svg viewBox="0 0 220 220" role="img" aria-label="${n?`${w.done} of ${n} done`:'Nothing to do'}">${n?arcs:`<circle cx="110" cy="110" r="${r}" stroke="var(--ghost)"/>`}${!n&&known?'<path d="M84 112l18 18 35-38" fill="none" stroke="var(--blue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>':`<text x="110" y="${n?118:120}">${n?Math.round(100*w.done/n)+'%':sfeed||sdocs?0:'–'}</text><text x="110" y="143">${n?`${w.done} of ${n}`:'tasks'}</text>`}</svg>${n?`<ul>${w.courses.map(x=>`<li><i style="background:${color(x.c)}"></i><b>${esc(x.c||'Other')}</b><span>${x.done} of ${x.n}</span></li>`).join('')}</ul>`:''}`
+ $('stabs').innerHTML=[['work','Assignments'],['mine','Tasks'],['events','Events'],['done','Done']].map(([k,t])=>`<button id="st-${k}" data-t="${k}" aria-pressed="${k==stab}">${t}${lists[k].length?`<small>${lists[k].length}</small>`:''}</button>`).join('')
+ let was=''
+ const dayName=d=>same(d,now)?'Today':same(d,add(now,1))?'Tomorrow':fmt(d,{weekday:'long',month:'short',day:'numeric'})
+ const row=x=>{const h=dayName(x.d),top=h==was?'':`<h3>${esc(h)}</h3>`;was=h
+  return top+`<div class="todo" style="--c:${color(x.c)}">${x.event?'<span class="tk dot"></span>':`<button class="tk" id="sk-${esc(x.id)}" data-k="${esc(x.id)}" aria-pressed="${x.done}" aria-label="${esc(x.t)}, done"></button>`}<button class="nm" id="so-${esc(x.id)}" data-o="${esc(x.id)}"><b>${esc(x.t)}</b><small>${[x.late&&'<em>Past due</em>',esc(x.event?span(x.ev):!x.all?clock(x.d):x.late||x.mine?'':'End of day')].filter(Boolean).join(', ')}</small></button>${x.c?`<span class="co">${esc(x.c)}</span>`:''}</div>`}
+ const next=w.next?`Next up: ${w.next.t}, ${md(w.next.d)}.`:''
+ const empty={work:!sfeed?['Your assignments will appear here.','']:!scan?['Canvas is not connected yet.','Follow the steps below. You can add your own tasks now.']:lists.done.length?['Nothing left.',next]:[`No assignments ${which}.`,next||'Enjoy the time off.'],mine:[`No tasks ${which}.`,'Select Add task for anything Canvas does not list.'],events:[`No events ${which}.`,scan?'Dates your instructors add to the Canvas calendar show here.':''],done:['Nothing ticked off yet.','Select the circle beside an item when you finish it.']}[stab]
+ $('slist').innerHTML=lists[stab].map(row).join('')||`<div class="free"><h3>${esc(empty[0])}</h3><p>${esc(empty[1])}</p></div>`
+ $('ssetup').hidden=!sfeed||scan;$('sadd').disabled=!sdocs
+ $('sf-list').innerHTML=w.names.filter(Boolean).map(c=>`<option value="${esc(c)}">`).join('')
+ if(scan&&sfeed||sdocs&&n){const c=schoolWeek(sfeed||[],sdocs||{},wk0,now);document.querySelector('#nums [href="#school"] section').innerHTML=`<div class="big">${c.work.length-c.done}</div><p>Due this week</p>`}
+ if(f&&f!=document.activeElement?.id&&/^s[kot]-/.test(f))($(f)||$('st-'+stab)).focus({preventScroll:true})
+ return w}
+async function loadSchool(refresh){
+ const c=cals.filter(c=>/canvas/i.test(c.name)),t=day0(new Date()),wk=add(t,-t.getDay())
+ const got=c.length?await fetchRange(add(wk,-7*sBack),add(wk,7*(sOn+1)),refresh,c):[]
+ scan=!!c.length;sfeed=got;drawSchool()}
+const sfind=id=>{const t=day0(new Date()),w=schoolWeek(sfeed||[],sdocs||{},add(t,-t.getDay()+7*swk),new Date());return[...w.work,...w.events].find(x=>x.id==id)}
+async function stick(id){
+ if(!sdocs)return ssay('Open this page in Claude, signed in, to tick items off.')
+ const x=sfind(id),was=sdocs[id];if(!x||sbusy.has(id))return
+ sbusy.add(id);ssay('');sdocs={...sdocs};if(x.mine)sdocs[id]={...was,done:!x.done};else if(x.done)delete sdocs[id];else sdocs[id]={kind:'tick',at:Date.now()}
+ const now=sdocs[id],ref=sdb.doc('school/'+id);drawSchool()
+ try{await(x.mine?ref.update({done:!x.done}):x.done?ref.delete():ref.set(now))}
+ catch{sdocs={...sdocs};if(was)sdocs[id]=was;else delete sdocs[id];drawSchool();ssay('That did not save. Please try again.')}
+ finally{sbusy.delete(id)}}
+function sopen(x){
+ sedit=x?.id||'';const now=new Date(),wk0=add(now,-now.getDay())
+ $('sf-t').textContent=x?'Edit task.':'New task.';$('sf-name').value=x?.t||'';$('sf-course').value=x?.c||''
+ $('sf-date').max=local(add(wk0,7*sOn+6)).slice(0,10);$('sf-date').value=local(x?.d||(swk?add(wk0,7*swk+1):now)).slice(0,10)
+ $('sf-del').hidden=!x;$('sf-del').textContent='Delete';$('sform').querySelector('[role=alert]').textContent='';$('sform').showModal()}
+$('sprev').onclick=()=>{swk--;drawSchool()};$('snext').onclick=()=>{swk++;drawSchool()};$('snow').onclick=()=>{swk=0;drawSchool();$('snext').focus()}
+$('stabs').onclick=e=>{const b=e.target.closest('button');if(b){stab=b.dataset.t;drawSchool()}}
+$('slist').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)return stick(b.dataset.k)
+ const x=sfind(b.dataset.o);if(x)x.mine?sopen(x):openEvent(x.ev)}
+$('sadd').onclick=()=>sopen();$('sf-no').onclick=()=>$('sform').close()
+$('sform').onsubmit=e=>{e.preventDefault();const name=$('sf-name').value.trim();if(!name)return
+ const v={name,course:$('sf-course').value.trim(),date:$('sf-date').value}
+ fsave($('sform'),async()=>{await(sedit?sdb.doc('school/'+sedit).update(v):sdb.collection('school').add({...v,kind:'task',done:false,at:Date.now()}));stab='mine';drawSchool()})}
+$('sf-del').onclick=()=>{const id=sedit;if($('sf-del').textContent=='Delete')return $('sf-del').textContent='Delete for good'
+ fsave($('sform'),()=>sdb.doc('school/'+id).delete())}
+async function openSchool(){
+ sdb=await Promise.resolve(window.claude?.use?.('db')).catch(()=>null)||null
+ if(!sdb)return ssay('Open this page in Claude, signed in, to add tasks and tick items off.')
+ const slow=setTimeout(()=>ssay('Your tasks are taking a while to load.'),10000)
+ // shortcut: reads every task and tick ever saved, clear old ones each year if this passes a few thousand
+ sdb.collection('school').onSnapshot(s=>{
+  if(s.metadata.fromCache&&!sdocs&&!s.docs.length)return
+  if(!s.metadata.fromCache){clearTimeout(slow);if(/while to load/.test($('ssay').textContent))ssay('')}
+  if(sbusy.size)return
+  sdocs=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));drawSchool()},()=>{clearTimeout(slow);ssay('Your tasks could not be loaded. Reopen the page to try again.')})}
+drawSchool();openSchool()
+
 // health: an iPhone shortcut posts to the viewer's own Google script (below), which keeps the last 15 days in one Google Sheet
 const goal={energy:500,exercise:30,stand:12} // match these to the Fitness app
 const receiver=`const NAMES = ['steps', 'energy', 'exercise', 'resting', 'sleep', 'stand'];
@@ -678,7 +802,7 @@ let today=day0(new Date())
 const tick=()=>{const n=new Date(),h=n.getHours()
  $('hi').textContent='Good '+(h<12?'morning':h<18?'afternoon':'evening')+'.'
  $('day').textContent=fmt(n,{weekday:'long',month:'long',day:'numeric'});$('now').textContent=clock(n);nowLine()
- if(!same(n,today)){if(same(gsel,today))gsel=day0(n);today=day0(n);drawGoals();drawFinance();if(mcp)load()}}
+ if(!same(n,today)){if(same(gsel,today))gsel=day0(n);today=day0(n);drawGoals();drawFinance();drawSchool();if(mcp)load()}}
 tick();setInterval(tick,1000);drawHome();drawMonth();note('Connecting to your calendar…')
 setInterval(()=>{if(mcp&&!document.hidden)load()},600000)
 addEventListener('visibilitychange',()=>{if(mcp&&!document.hidden&&Date.now()-at>300000)load()})
