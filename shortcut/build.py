@@ -54,10 +54,11 @@ for name, label, unit, by_day in TYPES:
         extra |= {"WFHKSampleFilteringGroupBy": "Day", "WFHKSampleFilteringFillMissing": False}
     found = add("filter.health.quantity", CustomOutputName=label, WFContentItemFilter={
         "WFSerializationType": "WFContentPredicateTableTemplate",
-        "Value": {"WFActionParameterFilterPrefix": 1, "WFContentPredicateBoundedDate": False, "WFActionParameterFilterTemplates": [
-            {"Property": "Type", "Operator": 4, "Removable": False,
+        "Value": {"WFActionParameterFilterPrefix": 1, "WFContentPredicateBoundedDate": True, "WFActionParameterFilterTemplates": [
+            {"Property": "Type", "Operator": 4, "Removable": False, "Bounded": True,
              "Values": {"Enumeration": {"Value": label, "WFSerializationType": "WFStringSubstitutableState"}}},
-            {"Property": "Start Date", "Operator": 1001, "Removable": True, "Values": {"Unit": 16, "Number": DAYS}}]}}, **extra)
+            {"Property": "Start Date", "Operator": 1001, "Removable": True, "Bounded": True,
+             "Values": {"Unit": 16, "Number": str(DAYS)}}]}}, **extra)
     group = str(uuid.uuid4()).upper()
     add("repeat.each", WFInput=attach(out(found, label)), GroupingIdentifier=group, WFControlFlowMode=0)
     if name == "sleep":
