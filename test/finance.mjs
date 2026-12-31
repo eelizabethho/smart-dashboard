@@ -37,4 +37,7 @@ assert.deepEqual(card({}).cards[0],{name:'V',owes:true,due:'2026-03-02',amount:4
 assert.equal(card({last_payment_date:'2026-02-10',last_payment_amount:150}).cards[0].amount,25000);assert.equal(card({last_payment_date:'2026-02-01',last_payment_amount:150}).cards[0].amount,40000)
 assert.equal(card({next_payment_due_date:null}).cards[0].due,null);assert.equal(readBank([{name:'V',type:'credit',balances:{current:900}}],[]).cards[0].amount,null)
 assert.deepEqual(card({},[T(-150,'LOAN_PAYMENTS','',{account_type:'credit'}),T(-20,'GENERAL_MERCHANDISE','',{account_type:'credit'})]).moves.map(x=>x.kind),['move','out'])
+// what the charge view shows comes straight from the bank, and a prediction keeps the charges behind it
+let one=readBank([],[T(12,'OTHER','',{description:'SHOP 0042',account_name:'Card',account_mask:'0000',pending:true})]).moves[0];assert.deepEqual([one.text,one.acct,one.pending],['SHOP 0042','Card, ending 0000',true])
+assert.deepEqual(recurring(shop,now).map(x=>x.seen.length),[3,2])
 console.log('ok')
