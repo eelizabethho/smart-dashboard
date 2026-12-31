@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Glass dashboard</title>
-<meta name="claude:search" content="A personal dashboard in a clean Apple style, with light and dark modes. Home shows a Claude-written plan for today beside the week. Calendar is the viewer's own Google Calendar, with events to add, change and delete. Goals has daily habits and longer goals to count with one tap, a week of progress rings and a year grid. School shows Canvas assignments. Work lists emails to check off, interviews, saved jobs to apply to and daily application counts. Health holds a weekly exercise plan, daily logs for water, sleep, weight and food, and Apple Watch activity. Finance reads linked bank accounts. Rounded cards, floating sidebar. Also known as a life dashboard or planner.">
+<meta name="claude:search" content="A personal dashboard in a clean Apple style, with light and dark modes. Home shows a Claude-written plan for today beside the week. Calendar is the viewer's own Google Calendar, with events to add, change and delete. Goals has daily habits and longer goals to count with one tap, a week of progress rings and a year grid. School shows Canvas assignments. Work lists emails to check off, interviews, saved jobs to apply to and daily application counts. Health holds a weekly exercise plan, charts of weight, sleep and water, a weekly meal plan compared with what was eaten, and Apple Watch activity. Finance reads linked bank accounts. Rounded cards, floating sidebar. Also known as a life dashboard or planner.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>{let l;try{l=localStorage.look}catch{}document.documentElement.dataset.look=l||document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}</script>
 <style>
@@ -35,7 +35,6 @@ section{background:var(--card);border-radius:32px;padding:28px;display:flex;flex
 .bars i{flex:1;border-radius:4px 4px 0 0;background:var(--ghost);transition:background .2s}
 .bars i{background:var(--blue)}.bars i:hover{background:var(--link)}
 .stat{display:flex;align-items:baseline;gap:8px;color:var(--soft);margin-top:-10px}.stat .big{font-size:40px;color:var(--ink)}
-.spark{width:100%;height:44px;margin-top:10px;overflow:visible}
 .track{height:14px;border-radius:99px;background:var(--ghost);margin-top:auto}
 .track i{display:block;height:100%;width:68%;border-radius:99px;background:var(--blue)}
 .big{font-size:clamp(44px,5vw,60px);line-height:1}
@@ -151,8 +150,22 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-o
 .hm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:380px;width:100%;margin:0 auto;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}.hm span{color:var(--soft);font-size:13px}.hm i{font-style:normal;aspect-ratio:1;display:grid;place-items:center;border-radius:50%}.hm .plan{box-shadow:inset 0 0 0 1.5px var(--pale)}.hm .did{background:var(--blue);color:#fff}.hm .now{font-weight:700}.hm i:not(.did).now{color:var(--link)}
 #hstart p{margin-bottom:14px}.arrows button:disabled{opacity:.4;cursor:default}
 .hkey{display:flex;gap:18px;color:var(--soft);font-size:14px}.hkey span{display:flex;align-items:center;gap:7px}.hkey i{width:12px;height:12px;border-radius:50%;background:var(--blue)}.hkey i.plan{background:none;box-shadow:inset 0 0 0 1.5px var(--pale)}
-#hlog{display:grid;gap:12px}#hlog section{padding:24px;gap:14px}#hlog .big{font-size:44px}#hlog .big span{font-size:18px;color:var(--soft);letter-spacing:-.01em}#hlog .bar{margin-top:auto}#hlog .track{height:10px;margin:0}#hlog .spark{margin:0}#hlog .plus{background:var(--blue);color:#fff}
-@media(min-width:620px){#hlog{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1000px){#hlog{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#hlog{display:grid;gap:12px;margin-bottom:12px}#hlog section{padding:24px;gap:14px}#hlog .big,#hcards .big{font-size:44px;font-variant-numeric:tabular-nums}#hlog .big span{font-size:18px;color:var(--soft);letter-spacing:-.01em}#hlog .bar{flex-wrap:nowrap;align-items:start}#hlog .plus{background:var(--blue);color:#fff}
+@media(min-width:620px){#hlog{grid-template-columns:repeat(2,minmax(0,1fr))}#hlog section:first-child{grid-column:1/-1}}@media(min-width:1000px){#hlog{grid-template-columns:2fr 1fr 1fr}#hlog section:first-child{grid-column:auto}}
+/* health charts: bars, and weight as a line; the plan is pale and what happened is blue */
+.vb{padding-top:22px;margin-top:auto}.vp{position:relative;height:150px;display:flex;gap:6px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(var(--hover) 0 1px,#0000 1px 25%)}
+.vp span{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:3px}.vp i{position:relative;width:100%;max-width:30px;border-radius:5px 5px 0 0;background:var(--blue)}.vp .pl,.pv .pl,.hkey .pl{background:light-dark(#b0caf8,#365a94)}
+.vp b{position:absolute;bottom:100%;left:50%;translate:-50%;margin-bottom:2px;background:var(--card);font:600 13px/16px -apple-system,Inter,system-ui,sans-serif}.gl{position:absolute;left:0;right:0;border-top:2px dashed var(--soft);opacity:.7;pointer-events:none}
+.vl{display:flex;gap:6px;margin-top:8px;font-size:13px;color:var(--soft);text-align:center}.vl span{flex:1}.vl .now{color:var(--link);font-weight:600}
+.wt{position:relative;flex:1;min-height:190px;margin:12px 6px 26px 38px}.wt>span{position:absolute;right:100%;margin-right:10px;translate:0 50%;font-size:13px;color:var(--soft)}.wt hr{position:absolute;left:0;right:0;margin:0;border:0;border-top:1px solid var(--line)}
+.wt svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.wt>i{position:absolute;width:9px;height:9px;margin:0 0 -4.5px -4.5px;border-radius:50%;background:var(--blue)}.wt>i:last-of-type{width:15px;height:15px;margin:0 0 -7.5px -7.5px;box-shadow:0 0 0 4px var(--card)}
+.wt .gl b{position:absolute;right:0;bottom:4px;font-size:13px;font-weight:600;color:var(--soft)}.wt .ends{position:absolute;top:100%;left:0;right:0;margin-top:8px}
+#hfood{gap:22px}.fch{display:grid;gap:28px}.pv{display:grid;gap:14px;align-content:center}.pv p{display:flex;justify-content:space-between;gap:12px;font-weight:600}.pv p span{color:var(--soft);font-weight:400;font-size:15px;font-variant-numeric:tabular-nums}.pv div{display:grid;gap:3px;margin-top:6px;min-height:9px;border-radius:99px}.pv div:empty{background:var(--ghost)}.pv i{height:9px;min-width:2px;border-radius:99px;background:var(--blue)}
+.meals{display:grid;gap:12px}.meals>div{background:var(--top);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}.meals h3{font-size:18px}.meals .row{padding:8px 0}.meals .exp{color:var(--soft);font-size:15px;overflow-wrap:anywhere}.meals .exp b{display:block;font-weight:500;color:var(--ink)}.meals .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.meals .btn{padding:0 16px}
+.wk{display:grid;gap:8px}.wk>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wk h3{grid-column:1/-1;font-size:16px;margin-top:8px}.wk h3.now{color:var(--link)}.wk .hd{display:none}.wk button{display:flex;flex-direction:column;border:0;border-radius:14px;background:var(--top);color:inherit;font:inherit;font-size:15px;text-align:left;padding:10px 14px;min-height:60px;cursor:pointer;overflow-wrap:anywhere}.wk button:hover{background:var(--fill)}.wk small{display:block;font-size:13px;color:var(--soft)}.wk b{font-weight:500}.wk .off{color:var(--soft)}
+@media(min-width:620px){.meals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.fch{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}.meals{grid-template-columns:repeat(4,minmax(0,1fr))}.wk>div,.wk .hd{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr))}.wk h3{grid-column:auto;margin:0;align-self:center}.wk .hd{color:var(--soft);font-size:14px;font-weight:600;padding-top:4px}.wk .hd span{padding-left:14px}.wk button .ml{display:none}}
+#hf-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#hf-in label:not(.half){grid-column:1/-1}#hf-in .ck{display:flex;align-items:center;gap:10px;min-height:44px}#hf-in .ck input{width:20px;height:20px;accent-color:var(--blue)}
 #hsetup{margin-bottom:12px}#hsetup textarea{width:100%;border:0;border-radius:14px;padding:14px;background:var(--top);color:var(--ink);font:13px/1.45 ui-monospace,Menlo,monospace;resize:vertical}#hsetup ol{margin:0;padding-left:22px;display:grid;gap:10px}#hsetup a{color:var(--link);font-weight:600}
 
 #dock{position:fixed;z-index:1;left:50%;bottom:max(14px,env(safe-area-inset-bottom));translate:-50%;margin:0;width:min(420px,100vw - 20px);display:flex;gap:4px;padding:7px;border:0;border-radius:28px;
@@ -303,12 +316,14 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
 <main id="p-health" hidden>
  <header><h1>Health</h1><p><b id="hcount" style="font-weight:600"></b><span id="hcount2"></span></p></header>
  <div class="hnote" id="hsay" role="status" hidden></div>
+ <div class="head" style="margin:0 0 16px;flex-wrap:wrap"><h2 id="hlday" aria-live="polite"></h2><div class="tools"><button class="btn quiet" id="hgoals" disabled>Set goals</button><div class="arrows"><button id="hprev" aria-label="Previous day"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hnext" aria-label="Next day"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
+ <div id="hlog"></div>
+ <section id="hfood"><div class="bar"><h2>Food <span id="hfd"></span></h2><div class="seg" id="hfv" role="group" aria-label="Food view"><button data-v="log">Log</button><button data-v="plan">Meal plan</button></div></div><div id="hfin" style="display:grid;gap:22px"></div></section>
+ <div class="head" style="margin:36px 0 16px"><h2>Exercise</h2></div>
  <div class="duo">
   <section><div class="bar"><h2>This week <span id="hplan-t"></span></h2></div><div id="hweek"></div><div id="hstart" hidden><p class="sub">General advice for adults is 150 minutes of moderate activity and two strength days a week. You can change any day.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="huse">Use this plan</button><button class="btn quiet" id="hown">Write my own</button></div></div></section>
   <section><h2 id="hmonth-t"></h2><div class="hm" id="hmonth" role="img"></div><div class="hkey" aria-hidden="true"><span><i></i>Done</span><span><i class="plan"></i>Planned</span></div></section>
  </div>
- <div class="head" style="margin:36px 0 16px;flex-wrap:wrap"><h2 id="hlday" aria-live="polite"></h2><div class="tools"><button class="btn quiet" id="hgoals" disabled>Set goals</button><div class="arrows"><button id="hprev" aria-label="Previous day"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hnext" aria-label="Next day"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
- <div id="hlog"></div>
  <div class="head" style="margin:36px 0 16px"><h2>Apple Watch</h2></div>
  <section id="hsetup" hidden><h2>Connect your watch <span>Free, about ten minutes, once</span></h2>
   <h3>1. On your Mac, make a private inbox in Google</h3><ol>
@@ -324,7 +339,7 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
   <li>In Shortcuts, open Automation and add a new one. Choose App, pick an app that you open once or twice a day, then choose Is Opened and Run Immediately. Select Health to Dashboard.</li></ol></section>
  <div class="duo" id="hcards"></div>
  <div class="hnote" id="hnote" role="status" style="margin:16px 0 0"></div>
- <dialog class="sheet" id="hform" aria-labelledby="hf-t"><form><h2 id="hf-t"></h2><div id="hf-in" style="display:grid;gap:14px"></div>
+ <dialog class="sheet" id="hform" aria-labelledby="hf-t"><form><h2 id="hf-t"></h2><div id="hf-in"></div>
   <p role="alert"></p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn">Save</button><button type="button" class="btn quiet" id="hf-no">Cancel</button><button type="button" class="btn quiet" id="hf-del" style="margin-left:auto;color:var(--red)">Delete</button></div>
  </form></dialog>
 </main>
@@ -377,7 +392,6 @@ const nav=[['home','Home','<path d="M10.700 3.500a2 2 0 012.600 0l7 6a2 2 0 01.7
 ['health','Health','<path d="M12 21S3 15.500 3 9.300A5 5 0 0112 6.300a5 5 0 019 3C21 15.500 12 21 12 21z"/>'],
 ['finance','Finance','<path fill-rule="evenodd" d="M6 4h11a2 2 0 012 2v1a2 2 0 012 2v9a2 2 0 01-2 2H6a3 3 0 01-3-3V7a3 3 0 013-3zm0 2a1 1 0 000 2h11V6zm11 6a1.500 1.500 0 100 3 1.500 1.500 0 000-3z"/>']]
 $('dock').innerHTML='<div id="me"><img src="me.svg" alt=""><b>Sample User</b></div>'+nav.map(([k,t,d],i)=>`<label class="${i==2||i==4?'gap':''}"><input type="radio" name="t" id="t-${k}" value="${k}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span>${t}</span></label>`).join('')
-const line=(c,d)=>`<svg class="spark" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><polygon points="${d} 100 36 0 36" fill="${c}" opacity=".16"/><polyline points="${d}" fill="none" stroke="${c}" stroke-width="2.500" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`
 const show=()=>{const h=location.hash.slice(1),k=nav.some(n=>n[0]==h)?h:'home'
  for(const [n] of nav)$('p-'+n).hidden=n!=k
  $('t-'+k).checked=true;scrollTo({top:0,behavior:'instant'})}
@@ -928,9 +942,9 @@ function doPost(e) {
 }
 `
 let hdays={},hturn=0
-// a line through [time, value] pairs with its first and last date; a change smaller than least does not fill the height
-const trend=(p,least=1)=>{if(p.length<2)return'';const v=p.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),h=Math.max(least,hi-lo),mid=(lo+hi)/2,a=p[0][0],w=p.at(-1)[0]-a,md=t=>esc(fmt(new Date(t),{month:'short',day:'numeric'}))
- return line('#1e6ef4',p.map(([t,y])=>`${((t-a)/w*100).toFixed(1)} ${(18.5-(y-mid)/h*27).toFixed(1)}`).join(' '))+`<div class="ends" style="margin-top:8px"><span>${md(a)}</span><span>${md(p.at(-1)[0])}</span></div>`}
+// bars for a few days: cols are {l:label, v:[values], t:what it says, now}; with two values the first is the plan
+const hbars=(cols,goal,nums)=>{const top=Math.max(goal||0,...cols.flatMap(c=>c.v.map(x=>x||0)))||1
+ return`<div class="vb" role="img" aria-label="${esc(cols.filter(c=>c.v.some(x=>x)).map(c=>c.t).join('; ')||'No entries yet')}"><div class="vp">${goal?`<div class="gl" style="bottom:${goal/top*100}%"></div>`:''}${cols.map(c=>`<span title="${esc(c.t)}">${c.v.map((x,i)=>x?`<i class="${c.v[1]!==undefined&&!i?'pl':''}" style="height:${x/top*100}%">${nums?`<b>${esc(x)}</b>`:''}</i>`:'').join('')}</span>`).join('')}</div><div class="vl" aria-hidden="true">${cols.map(c=>`<span class="${c.now?'now':''}">${esc(c.l)}</span>`).join('')}</div></div>`}
 const key=d=>local(d).slice(0,10),drive=async(tool,input,refresh)=>mcp.callTool('Google Drive',tool,input,{cache:{staleTime:300000,refresh}})
 function readHealth(csv){ // rows of name,time sent,"date=value;date=value"
  const out={},at=[],put=(k,n,v)=>{if(/^\d{4}-\d\d-\d\d$/.test(k)&&Number.isFinite(v))(out[k]??={})[n]=v}
@@ -951,10 +965,10 @@ function drawHealth(){
  const now=new Date(),days=Array.from({length:14},(_,i)=>add(now,i-13)),get=(d,n)=>hdays[key(d)]?.[n],goal={energy:hlog.goals?.move,exercise:30,stand:12}
  const last=n=>days.findLast(d=>get(d,n)!=null),num=v=>v==null?'–':Math.round(v).toLocaleString()
  const name=d=>!d?'No data yet':same(d,now)?'Today':same(d,add(now,-1))?'Yesterday':fmt(d,{month:'short',day:'numeric'})
- const act=days.findLast(d=>Object.keys(goal).some(n=>get(d,n)!=null)),st=last('steps'),walked=days.filter(d=>get(d,'steps')!=null)
+ const act=days.findLast(d=>Object.keys(goal).some(n=>get(d,n)!=null)),st=last('steps')
  const rings=[['energy','Move','kcal','var(--blue)',100],['exercise','Exercise','min','var(--deep)',82],['stand','Stand','hr','var(--pale)',64]].map(([n,t,u,c,r])=>({t,u,c,r,g:goal[n],v:act&&get(act,n)}))
  $('hcards').innerHTML=`<section><h2>Activity <span>${esc(name(act))}</span></h2><div class="rings"><svg viewBox="0 0 220 220" aria-hidden="true">${rings.map(({v,g,c,r})=>{const l=2*Math.PI*r,f=g?Math.min((v||0)/g,1):0;return`<circle cx="110" cy="110" r="${r}" stroke="var(--ghost)"/>${f?`<circle cx="110" cy="110" r="${r}" stroke="${c}" stroke-dasharray="${l*f} ${l}"/>`:''}`}).join('')}</svg><dl>${rings.map(({t,u,c,g,v})=>`<div><dt><i style="background:${c}"></i>${t}</dt><dd>${num(v)} <span>${g?`of ${esc(g)} `:''}${u}</span></dd></div>`).join('')}</dl></div></section>
-<section><h2>Steps <span>${esc(name(st))}</span></h2><div class="big">${num(st&&get(st,'steps'))}</div><div style="margin-top:auto">${trend(walked.map(d=>[+day0(d),get(d,'steps')]))}</div></section>`}
+<section><h2>Steps <span>${esc(name(st))}</span></h2><div class="big">${num(st&&get(st,'steps'))}</div>${hbars(days.map(d=>{const n=get(d,'steps');return{l:fmt(d,{day:'numeric'}),v:[n],now:same(d,now),t:`${fmt(d,{month:'short',day:'numeric'})}: ${num(n)} steps`}}))}</section>`}
 const hnote=(t,btn)=>{$('hnote').innerHTML=`<span>${esc(t)}</span>${btn?`<button class="btn quiet">${btn}</button>`:''}`;const b=$('hnote').querySelector('button');if(b)b.onclick=()=>loadHealth(true)}
 async function loadHealth(refresh){
  if(!mcp)return hnote('Open this page in Claude to see your health data.')
@@ -973,14 +987,21 @@ $('hscript').value=receiver
 $('hcopy').onclick=async()=>{$('hscript').select();let ok=false;try{await navigator.clipboard.writeText(receiver);ok=true}catch{ok=document.execCommand('copy')};$('hcopy').textContent=ok?'Copied':'Press Command C to copy'}
 const openHealth=()=>{if(location.hash=='#health'&&!document.hidden)loadHealth()}
 addEventListener('hashchange',openHealth);addEventListener('visibilitychange',openHealth);setInterval(openHealth,3600000)
-// health log: health/plan is the week that repeats, health/goals the targets, and health/2026-12-31 what was logged that day
-let hdb=null,hlog={},hsaw=null,hready=false,hsel=day0(new Date()),hbusy=0,hq=Promise.resolve(),hdo=null
+// health log: health/plan is the exercise week that repeats, health/goals the targets, and health/2026-12-31 one day:
+// water, sleep, weight, done, food:[what was eaten] and plan:{breakfast:what was planned}
+let hdb=null,hlog={},hsaw=null,hready=false,hsel=day0(new Date()),hbusy=0,hq=Promise.resolve(),hdo=null,hview='log',hwk=0
 const starter=['','Brisk walk, 45 minutes','Strength, 20 minutes','','Brisk walk, 45 minutes','Strength, 20 minutes','Walk or sport, 60 minutes']
 // plan:start
 // The days of this week and month. A finished day keeps the workout it was done with, even if the plan changes later.
 function hdaysOf(log,plan,now){
  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),one=d=>{const done=log[key(d)]?.done||'',text=done||plan[d.getDay()]||'';return{d,done,text,now:+d==+today,next:d>today,planned:!done&&!!text&&d>=today}}
  return{week:Array.from({length:7},(_,i)=>one(add(today,i-today.getDay()))),month:Array.from({length:new Date(today.getFullYear(),today.getMonth()+1,0).getDate()},(_,i)=>one(new Date(today.getFullYear(),today.getMonth(),i+1)))}}
+const meals=['Breakfast','Lunch','Dinner','Snacks'],macros=['kcal','protein','carbs','fat']
+// What a day adds up to, planned and eaten; null when nothing has a number yet. Food from before meals existed counts as a snack.
+const mealOf=x=>meals.includes(x.meal)?x.meal:'Snacks'
+function foodSum(day){
+ const sum=l=>Object.fromEntries(macros.map(n=>{const v=l.map(x=>x?.[n]).filter(x=>x!=null);return[n,v.length?Math.round(v.reduce((a,b)=>a+b,0)*10)/10:null]}))
+ return{plan:sum(meals.map(m=>day?.plan?.[m])),ate:sum(day?.food||[])}}
 // plan:end
 const hsay=t=>{$('hsay').hidden=!t;$('hsay').textContent=t}
 function drawLog(){
@@ -993,13 +1014,26 @@ function drawLog(){
  $('hmonth-t').innerHTML=`${esc(fmt(now,{month:'long'}))} <span>${hready?plural(n,'workout'):''}</span>`
  $('hmonth').ariaLabel=`${plural(n,'workout')} done and ${left} planned this month`
  $('hmonth').innerHTML=week.map(x=>`<span>${esc(fmt(x.d,{weekday:'narrow'}))}</span>`).join('')+month.map((x,i)=>`<i class="${x.done?'did':own&&x.planned?'plan':''} ${x.now?'now':''}"${i?'':` style="grid-column:${x.d.getDay()+1}"`} title="${esc(fmt(x.d,{month:'short',day:'numeric'})+(x.done||own&&x.planned?': '+x.text:''))}">${i+1}</i>`).join('')
- const k=key(hsel),day=hlog[k]||{},g=hlog.goals||{},upto=Object.keys(hlog).filter(x=>/^\d{4}-/.test(x)&&x<=k).sort(),had=n=>upto.filter(x=>hlog[x][n]!=null).map(x=>[+new Date(x+'T00:00'),hlog[x][n]]),lbs=had('weight').slice(-30),lb=lbs.at(-1),nights=had('sleep').filter(x=>x[0]>+add(hsel,-7)),off=hready?'':'disabled'
+ const k=key(hsel),day=hlog[k]||{},g=hlog.goals||{},off=hready?'':'disabled',seven=Array.from({length:7},(_,i)=>add(hsel,i-6)),short=d=>fmt(d,{month:'short',day:'numeric'})
+ const lbs=Object.keys(hlog).filter(x=>/^\d{4}-/.test(x)&&x<=k&&hlog[x].weight!=null).sort().slice(-60).map(x=>[+new Date(x+'T00:00'),hlog[x].weight]),lb=lbs.at(-1),slept=seven.map(d=>hlog[key(d)]?.sleep).filter(x=>x!=null)
  $('hlday').textContent=same(hsel,now)?'Today':fmt(hsel,{weekday:'long',month:'long',day:'numeric'});$('hnext').disabled=+hsel>=+now;$('hgoals').disabled=!hready
- const of=(v,goal,unit)=>`<div class="big">${v==null?'–':esc(v)} <span>${goal?`of ${esc(goal)} `:''}${unit}</span></div>`,bar=(v,goal)=>goal?`<div class="track" aria-hidden="true"><i style="width:${Math.min(100,100*(v||0)/goal)}%"></i></div>`:''
- $('hlog').innerHTML=`<section><h3>Water</h3>${of(day.water||0,g.water,(g.water||day.water||0)==1?'cup':'cups')}${bar(day.water,g.water)}<div class="bar"><div class="arrows"><button id="hw-m" data-water="-1" aria-label="Remove one cup" ${day.water?off:'disabled'}><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="plus" id="hw-p" data-water="1" aria-label="Add one cup" ${off}><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div></div></section>
-<section><h3>Sleep</h3>${of(day.sleep,g.sleep,'hours')}${bar(day.sleep,g.sleep)}<p class="sub">${nights.length>1?`Average ${+(nights.reduce((n,x)=>n+x[1],0)/nights.length).toFixed(1)} over ${nights.length} nights`:''}</p><div class="bar"><button class="btn quiet" id="hl-sleep" data-log="sleep" ${off}>${day.sleep==null?'Add hours':'Change'}</button></div></section>
-<section><h3>Weight</h3>${of(lb?.[1],0,'lb')}<p class="sub">${[lb&&lb[0]!=+hsel?'From '+esc(fmt(new Date(lb[0]),{month:'short',day:'numeric'})):'',g.weight?`Goal ${esc(g.weight)} lb`:''].filter(Boolean).join(' · ')}</p><div>${trend(lbs,10)}</div><div class="bar"><button class="btn quiet" id="hl-weight" data-log="weight" ${off}>${day.weight==null?'Add weight':'Change'}</button></div></section>
-<section><h3>Food</h3><div>${(day.food||[]).map(x=>`<button class="row" id="he-${esc(x.id)}" data-food="${esc(x.id)}"><b>${esc(x.text)}</b></button>`).join('')||'<p class="sub">Nothing added yet</p>'}</div><div class="bar"><button class="btn quiet" id="hl-food" data-food="" ${off}>Add food</button></div></section>`
+ const of=(v,goal,unit)=>`<div class="big">${v==null?'–':esc(v)} <span>${goal?`of ${esc(goal)} `:''}${unit}</span></div>`,week7=(n,unit)=>hbars(seven.map(d=>{const v=hlog[key(d)]?.[n];return{l:fmt(d,{weekday:'narrow'}),v:[v],now:same(d,hsel),t:`${fmt(d,{weekday:'long'})}: ${v||0} ${unit}`}}),g[n],true)
+ $('hlog').innerHTML=`<section><div class="bar"><div><h3 style="margin-bottom:10px">Weight</h3>${of(lb?.[1],0,'lb')}</div><button class="btn quiet" id="hl-weight" data-log="weight" ${off}>${day.weight==null?'Add weight':'Change'}</button></div>${weightChart(lbs,g.weight)}</section>
+<section><h3>Sleep</h3>${of(day.sleep,g.sleep,'hours')}<p class="sub">${slept.length>1?`Average ${+(slept.reduce((a,b)=>a+b,0)/slept.length).toFixed(1)} hours`:''}</p>${week7('sleep','hours')}<button class="btn quiet" id="hl-sleep" data-log="sleep" style="align-self:start" ${off}>${day.sleep==null?'Add hours':'Change'}</button></section>
+<section><h3>Water</h3>${of(day.water||0,g.water,(g.water||day.water||0)==1?'cup':'cups')}${week7('water','cups')}<div class="arrows"><button id="hw-m" data-water="-1" aria-label="Remove one cup" ${day.water?off:'disabled'}><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="plus" id="hw-p" data-water="1" aria-label="Add one cup" ${off}><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div></section>`
+ for(const b of $('hfv').children)b.ariaPressed=b.dataset.v==hview
+ const facts=x=>[x.kcal!=null&&`${x.kcal} kcal`,x.protein!=null&&`${x.protein} g protein`].filter(Boolean).join(', ')
+ if(hview=='log'){
+  const {plan,ate}=foodSum(day),mon=add(hsel,-hsel.getDay()),w=Array.from({length:7},(_,i)=>add(mon,i)),n=(v,u)=>v==null?'–':v.toLocaleString()+u
+  $('hfd').textContent=same(hsel,now)?'Today':short(hsel)
+  $('hfin').innerHTML=`<div class="fch"><div class="pv">${[['kcal','Calories',''],['protein','Protein',' g'],['carbs','Carbs',' g'],['fat','Fat',' g']].map(([m,t,u])=>{const top=Math.max(plan[m]||0,ate[m]||0)||1;return`<section style="display:block;background:none;padding:0"><p>${t} <span>${n(ate[m],u)} eaten, ${n(plan[m],u)} planned</span></p><div aria-hidden="true">${plan[m]?`<i class="pl" style="width:${plan[m]/top*100}%"></i>`:''}${ate[m]?`<i style="width:${ate[m]/top*100}%"></i>`:''}</div></section>`}).join('')}</div>
+<div style="display:grid;gap:10px"><div class="bar"><h3>Calories this week</h3><div class="hkey" aria-hidden="true"><span><i class="pl"></i>Planned</span><span><i></i>Eaten</span></div></div>${hbars(w.map(d=>{const x=foodSum(hlog[key(d)]);return{l:fmt(d,{weekday:'narrow'}),v:[x.plan.kcal,x.ate.kcal],now:same(d,hsel),t:`${fmt(d,{weekday:'long'})}: ${x.plan.kcal??'no'} kcal planned, ${x.ate.kcal??'no'} kcal eaten`}}))}</div></div>
+<div class="meals">${meals.map(m=>{const p=day.plan?.[m],l=(day.food||[]).filter(x=>mealOf(x)==m);return`<div><h3>${m}</h3>${p?`<p class="exp">Planned<b>${esc(p.text)}</b>${esc(facts(p))}</p>`:''}<div>${l.map(x=>`<button class="row" id="he-${esc(x.id)}" data-food="${esc(x.id)}" data-meal="${m}"><span><b>${esc(x.text)}</b><small>${esc(facts(x))}</small></span></button>`).join('')||(p?'':'<p class="sub">Nothing added yet</p>')}</div><div class="btns">${p&&!l.some(x=>x.planned)?`<button class="btn" id="hate-${m}" data-ate="${m}" ${off}>Ate this</button>`:''}<button class="btn quiet" id="hadd-${m}" data-food="" data-meal="${m}" aria-label="Add food to ${m.toLowerCase()}" ${off}>Add</button></div></div>`}).join('')}</div>`
+ }else{
+  const sun=add(now,hwk*7-now.getDay()),w=Array.from({length:7},(_,i)=>add(sun,i))
+  $('hfd').textContent=hwk==0?'This week':hwk==1?'Next week':`${short(sun)} to ${short(w[6])}`
+  $('hfin').innerHTML=`<div class="bar"><button class="btn quiet" id="hcopyw" data-copy="1" ${hready&&copyWeek(sun).length?'':'disabled'}>Copy the week before</button><div class="arrows"><button id="hwp" data-week="-1" aria-label="Previous week"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hwn" data-week="1" aria-label="Next week"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div class="wk"><div class="hd" aria-hidden="true"><span></span>${meals.map(m=>`<span>${m}</span>`).join('')}</div>${w.map((d,i)=>`<div><h3 class="${same(d,now)?'now':''}">${same(d,now)?'Today':esc(fmt(d,{weekday:'short'}))}</h3>${meals.map(m=>{const x=hlog[key(d)]?.plan?.[m];return`<button id="hm-${i}-${m}" data-slot="${m}" data-day="${i}" aria-label="${esc(`${fmt(d,{weekday:'long'})} ${m.toLowerCase()}: ${x?.text||'nothing planned'}`)}" ${off}><small class="ml">${m}</small><b class="${x?'':'off'}">${x?esc(x.text):'+'}</b>${x?`<small>${esc(facts(x))}</small>`:''}</button>`}).join('')}</div>`).join('')}</div>`}
  drawHealth()
  if(f&&$(f)!=document.activeElement)$(f)?.focus({preventScroll:true})}
 // make turns the stored day into the fields to change, so two devices never overwrite each other's day
@@ -1009,9 +1043,9 @@ async function hwrite(k,make){
 function hput(k,make){
  hlog={...hlog,[k]:{...hlog[k],...make(hlog[k]||{})}};hbusy++;drawLog()
  hq=hq.then(()=>hwrite(k,make)).then(()=>hsay(''),()=>hsay('That did not save. Please try again.')).then(()=>{if(!--hbusy&&hsaw){hlog=hsaw;drawLog();drawHome()}})}
-// one small form for every entry; fields are [name, label, value, input attributes]
+// one small form for every entry; fields are [name, label, value, input attributes, class]
 function hask(title,fields,save,del){
- $('hf-t').textContent=title;$('hf-in').innerHTML=fields.map(([n,l,v,a])=>`<label>${l}<input name="${n}" value="${esc(v)}" autocomplete="off" ${a}></label>`).join('')
+ $('hf-t').textContent=title;$('hf-in').innerHTML=fields.map(([n,l,v,a,c=''])=>{const t=`<input name="${n}" value="${esc(v)}" autocomplete="off" ${a}>`;return`<label class="${c}">${c=='ck'?t+l:l+t}</label>`}).join('')
  $('hf-del').hidden=!del;$('hform').querySelector('[role=alert]').textContent='';hdo={save,del};$('hform').showModal()}
 $('hform').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),to=hdo.save;fsave($('hform'),()=>to(v))}
 $('hf-no').onclick=()=>$('hform').close();$('hf-del').onclick=()=>fsave($('hform'),hdo.del)
@@ -1024,12 +1058,30 @@ $('hweek').onclick=e=>{const b=e.target.closest('button');if(!b)return
 $('hprev').onclick=()=>{hsel=add(hsel,-1);drawLog()};$('hnext').onclick=()=>{hsel=add(hsel,1);drawLog()}
 $('hgoals').onclick=()=>{const g=hlog.goals||{};hask('Your goals',[['water','Water, cups a day',g.water,number(40,1)],['sleep','Sleep, hours a night',g.sleep,number(24,.5)],['weight','Weight, pounds, or empty for no goal',g.weight,number(1500,.1)],['move','Move, kcal a day, as in the Fitness app',g.move,number(5000,1)]],v=>hwrite('goals',()=>Object.fromEntries(Object.entries(v).map(([n,x])=>[n,amount(x)]))))}
 $('hlog').onclick=e=>{const b=e.target.closest('button');if(!b)return
- const k=key(hsel),{water,log:n,food}=b.dataset,day=hlog[k]||{}
+ const k=key(hsel),{water,log:n}=b.dataset,day=hlog[k]||{}
  if(water)return hput(k,o=>({water:Math.min(40,Math.max(0,(o.water||0)+ +water))}))
- if(n)return hask(n=='sleep'?'Hours of sleep':'Weight',[[n,n=='sleep'?'Hours you slept last night':'Pounds',day[n],number(n=='sleep'?24:1500,n=='sleep'?.25:.1)+' required']],v=>hwrite(k,()=>({[n]:amount(v[n])})),day[n]!=null&&(()=>hwrite(k,()=>({[n]:null}))))
+ hask(n=='sleep'?'Hours of sleep':'Weight',[[n,n=='sleep'?'Hours you slept last night':'Pounds',day[n],number(n=='sleep'?24:1500,n=='sleep'?.25:.1)+' required']],v=>hwrite(k,()=>({[n]:amount(v[n])})),day[n]!=null&&(()=>hwrite(k,()=>({[n]:null}))))}
+// weight over time: the axis covers at least 15 lb, so a small daily change looks small
+function weightChart(p,goal){
+ if(!p.length)return'<p class="sub">Your weight line will appear here</p>'
+ const all=[...p.map(x=>x[1]),...(goal?[goal]:[])],lo=Math.floor((Math.min(...all)-3)/5)*5,hi=Math.max(lo+15,Math.ceil((Math.max(...all)+3)/5)*5),a=p[0][0],w=p.at(-1)[0]-a,x=t=>w?(t-a)/w*100:50,y=v=>(v-lo)/(hi-lo)*100,md=t=>esc(fmt(new Date(t),{month:'short',day:'numeric'})),pts=p.map(([t,v])=>`${x(t).toFixed(2)} ${(100-y(v)).toFixed(2)}`).join(' ')
+ return`<div class="wt" role="img" aria-label="${esc(`Weight from ${p[0][1]} lb on ${md(a)} to ${p.at(-1)[1]} lb on ${md(p.at(-1)[0])}`)}">${[lo,(lo+hi)/2,hi].map(v=>`<span style="bottom:${y(v)}%">${+v.toFixed(1)}</span><hr style="bottom:${y(v)}%">`).join('')}${goal?`<div class="gl" style="bottom:${y(goal)}%"><b>Goal ${esc(goal)}</b></div>`:''}
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${w?`<polygon points="0 100 ${pts} 100 100" fill="#1e6ef4" opacity=".14"/><polyline points="${pts}" fill="none" stroke="#1e6ef4" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`:''}</svg>${p.map(([t,v])=>`<i style="left:${x(t)}%;bottom:${y(v)}%" title="${md(t)}: ${esc(v)} lb"></i>`).join('')}<div class="ends" ${w?'':'style="justify-content:center"'}><span>${md(a)}</span>${w?`<span>${md(p.at(-1)[0])}</span>`:''}</div></div>`}
+// the meals to copy into a week: only slots that are still empty
+const copyWeek=sun=>Array.from({length:7},(_,i)=>add(sun,i)).flatMap(d=>{const from=hlog[key(add(d,-7))]?.plan||{},to=hlog[key(d)]?.plan||{},add0=Object.fromEntries(meals.filter(m=>from[m]&&!to[m]).map(m=>[m,from[m]]));return Object.keys(add0).length?[[key(d),add0]]:[]})
+const dish=(x,what)=>[['text',what,x?.text,'maxlength="120" required'],['kcal','Calories',x?.kcal,number(9999,1),'half'],['protein','Protein, g',x?.protein,number(999,.1),'half'],['carbs','Carbs, g',x?.carbs,number(999,.1),'half'],['fat','Fat, g',x?.fat,number(999,.1),'half']]
+const dishOf=v=>{const text=v.text.trim();if(!text)throw Error('empty');return{text,...Object.fromEntries(macros.map(n=>[n,amount(v[n])]))}}
+$('hfv').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v){hview=v;drawLog()}}
+$('hfin').onclick=e=>{const b=e.target.closest('button');if(!b)return
+ const {food,meal,ate,slot,week,copy}=b.dataset,k=key(hsel),day=hlog[k]||{},sun=add(day0(new Date()),hwk*7-new Date().getDay())
+ if(week){hwk+= +week;return drawLog()}
+ if(copy)return copyWeek(sun).forEach(([d,l])=>hput(d,o=>({plan:{...l,...Object.fromEntries(Object.entries(o.plan||{}).filter(x=>x[1]))}})))
+ if(ate){const x={...day.plan[ate],id:Date.now().toString(36),meal:ate,planned:true};return hput(k,o=>({food:[...(o.food||[]),x]}))}
+ if(slot){const i=+b.dataset.day,d=add(sun,i),was=hlog[key(d)]?.plan?.[slot],put=x=>o=>({plan:{...o.plan,[slot]:x}})
+  return hask(`${fmt(d,{weekday:'long'})} ${slot.toLowerCase()}`,[...dish(was,'What you plan to eat'),...(i<6?[['rest','Use for the rest of this week too','1','type="checkbox"','ck']]:[])],async v=>{const x=dishOf(v);for(let n=i;n<=(v.rest?6:i);n++)await hwrite(key(add(sun,n)),put(x))},was&&(()=>hwrite(key(d),put(null))))}
  const was=day.food?.find(x=>x.id==food),id=was?.id||Date.now().toString(36)
- hask(was?'Edit food':'Add food',[['text','What you ate',was?.text,'maxlength="120" required']],v=>{const text=v.text.trim();if(!text)throw Error('empty')
-  return hwrite(k,o=>({food:was?(o.food||[]).map(x=>x.id==id?{id,text}:x):[...(o.food||[]),{id,text}]}))},was&&(()=>hwrite(k,o=>({food:(o.food||[]).filter(x=>x.id!=id)}))))}
+ hask(was?'Edit food':`Add to ${meal.toLowerCase()}`,dish(was,'What you ate'),v=>{const x={...was,...dishOf(v),id,meal}
+  return hwrite(k,o=>({food:was?(o.food||[]).map(y=>y.id==id?x:y):[...(o.food||[]),x]}))},was&&(()=>hwrite(k,o=>({food:(o.food||[]).filter(x=>x.id!=id)}))))}
 async function loadLog(){
  hdb=await Promise.resolve(window.claude?.use?.('db')).catch(()=>null)||null
  if(!hdb)return hsay('Open this page in Claude, signed in, to keep your plan and logs')
