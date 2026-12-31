@@ -145,6 +145,7 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-o
 #gweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:20px -6px 0}
 #gweek button{border:0;background:none;color:var(--soft);font:inherit;font-size:13px;padding:8px 0;border-radius:16px;cursor:pointer;display:grid;justify-items:center;gap:6px}#gweek button:hover{background:var(--hover)}
 #gweek [aria-pressed=true]{background:var(--fill)!important;color:var(--ink);font-weight:600}#gweek .ring{width:34px;--w:7}
+.day0 .year{grid-column:1/-1;display:grid;gap:14px;border-top:1px solid var(--line);padding-top:20px}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gt{position:relative;gap:0;padding:22px;min-height:216px;border-radius:28px;transition:scale .15s}.gt:has(.hit:hover){background:var(--fill)}.gt:has(.hit:active){scale:.97}
 .gt .ic{position:relative;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--hover);color:var(--link)}.gt .ic .ring{position:absolute;inset:-4px;--w:3.5}.gt .ic svg:last-child{width:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -156,7 +157,7 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-o
 #ghid p{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;border-top:1px solid var(--line);overflow-wrap:anywhere}#ghid summary{min-height:44px;align-content:center;cursor:pointer;color:var(--soft);font-weight:500}
 @media(prefers-reduced-motion:reduce){.pop .ic{animation:none}}
 @media(max-width:900px){.tiles:not(.three){grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:619px){.day0{padding:20px;gap:8px 20px}.day0>div:last-child{display:contents}#gweek{grid-column:1/-1;margin-top:8px}.now0 .ring{width:112px;margin:-8px}.now0 .big{font-size:30px}.now0 .big span{font-size:17px}.gt .big{font-size:34px}.gt{padding:18px;min-height:190px}.tiles.three{grid-template-columns:minmax(0,1fr)}.tiles.three .gt{min-height:0}}
+@media(max-width:619px){.day0{padding:20px;gap:8px 20px}.day0>div:nth-child(2){display:contents}#gweek{grid-column:1/-1;margin-top:8px}.now0 .ring{width:112px;margin:-8px}.now0 .big{font-size:30px}.now0 .big span{font-size:17px}.gt .big{font-size:34px}.gt{padding:18px;min-height:190px}.tiles.three{grid-template-columns:minmax(0,1fr)}.tiles.three .gt{min-height:0}}
 .sheet{border:0;border-radius:28px;padding:28px;width:min(420px,calc(100vw - 32px));color:var(--ink);box-shadow:0 30px 80px #0000004d}.sheet::backdrop{background:#0000004d}
 .sheet form{display:grid;gap:14px}.sheet label{display:grid;gap:6px;font-size:14px;font-weight:600}
 .sheet :is(input,select){font:inherit;font-size:16px;font-weight:400;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;width:100%;background:var(--card);color:var(--ink)}
@@ -272,14 +273,12 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
  <section class="k day0">
   <div class="now0" id="gring"></div>
   <div><div class="gbar"><div><h2 id="gday">Today</h2><p id="gleft" aria-live="polite"></p></div><button class="btn quiet" id="gnow" hidden>Back to today</button></div><div id="gweek" role="group" aria-label="Choose a day"></div></div>
+  <div class="year"><div class="gbar"><h3 id="gsum">Your year</h3><div class="key" aria-hidden="true">Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div></div>
+   <div class="yr" id="gyr"><div class="sq" id="gsq" role="group" aria-label="Goals done each day over the last year. Use the arrow keys to change the day."></div></div></div>
  </section>
- <div class="head" style="margin:40px 0 16px"><div><h2>Every day</h2><p style="color:var(--soft);margin-top:4px">Tap a card each time you do it</p></div><button class="btn quiet" id="gnew" disabled>Add goal</button></div>
+ <div class="head" style="margin:40px 0 16px"><div><h2>Every day</h2><p id="ghow" style="margin-top:4px"></p></div><button class="btn quiet" id="gnew" style="flex:none" disabled>Add goal</button></div>
  <div class="tiles" id="glist"></div>
  <div id="glongbox" hidden><h2 style="margin:40px 0 16px">Working towards</h2><div class="tiles three" id="glong"></div></div>
- <section style="margin-top:40px">
-  <div class="gbar"><h2 id="gsum">Your year</h2><div class="key" aria-hidden="true">Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div></div>
-  <div class="yr" id="gyr"><div class="sq" id="gsq" role="group" aria-label="Goals done each day over the last year. Use the arrow keys to change the day."></div></div>
- </section>
  <details id="ghid" style="margin-top:20px" hidden><summary></summary><div></div></details>
  <dialog class="sheet" id="gform" aria-labelledby="gft"><form><h2 id="gft"></h2>
   <label>Goal<input id="gf-name" required maxlength="60" autocomplete="off"></label>
@@ -663,6 +662,7 @@ function drawGoals(){
  const daily=(goals||[]).filter(g=>num(g.daily)),long=(goals||[]).filter(g=>!num(g.daily)),all=gall||[],n=streak(),did=met(gsel,daily),name=d=>fmt(d,{weekday:'long',month:'long',day:'numeric'})
  $('gstreak').textContent=!ready?'':n?`${n}-day streak`:'Start a streak today'
  $('gday').textContent=today?'Today':name(gsel);$('gnow').hidden=today
+ $('ghow').textContent=today?'Tap a card each time you do it':`You are changing ${name(gsel)}, not today`;$('ghow').style.cssText='margin-top:4px;'+(today?'color:var(--soft)':'color:var(--link);font-weight:600')
  $('gleft').textContent=!ready||!daily.length?'':did==daily.length?'All done':today?`${daily.length-did} to go`:`${did} of ${daily.length} done`
  $('gring').innerHTML=ring(daily.length?did/daily.length:0)+`<div class="big">${ready?`${did}<span>/${daily.length}</span>`:''}</div>`
  const end=gsel>=add(now,-6)?now:gsel
@@ -715,9 +715,10 @@ async function loadGoals(){
  const take=(k,read)=>[s=>{gsaw[k]=read(s);if(!s.metadata.fromCache)seen[k]=1;if(seen.goals&&seen.log){clearTimeout(slow);if(!gbusy)gsay('');gapply()}},()=>{clearTimeout(slow);gsay('Your goals could not be loaded. Reopen the page to try again.')}]
  gdb.collection('goals').onSnapshot(...take('goals',s=>s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>num(a.order)-num(b.order))))
  gdb.collection('goaldays').onSnapshot(...take('log',s=>Object.fromEntries(s.docs.map(d=>[d.id,d.data()]))))}
-const gend=()=>$('gyr').scrollLeft=1e4
+// opening the page always starts on today, so taps never land on a day picked earlier
+const gend=()=>{gsel=day0(new Date());drawGoals();$('gyr').scrollLeft=1e4}
 addEventListener('hashchange',gend)
-drawGoals();gend();loadGoals()
+gend();loadGoals()
 
 // finance: amounts are whole cents; finance/plan holds the plan, every other document is one bill, purchase or deposit
 function budget(plan,items,now){
