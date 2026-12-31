@@ -375,7 +375,7 @@ const norm=(e,c)=>{
  if(e.status=='cancelled'||e.attendees?.some(a=>a.self&&a.responseStatus=='declined'))return
  const all=!!e.start?.date,p=x=>{if(!all)return new Date(x.dateTime);const [y,m,d]=x.date.split('-');return new Date(y,m-1,d)}
  if(!e.start||!e.end)return
- return{all,s:p(e.start),e:p(e.end),t:e.summary||'Untitled event',where:/^https?:/.test(e.location||'')?'Online':e.location||'',url:/^https:\/\//.test(e.htmlLink||'')?e.htmlLink:'',cal:c.name,c:c.c,hol:c.hol,id:e.id,cid:c.id,desc:e.description||'',place:e.location||'',rec:!!e.recurringEventId,
+ return{all,s:p(e.start),e:p(e.end),t:(e.summary||'Untitled event').replace(/\[([A-Z]{2,5})_(\d{4})_[^\]]*\]\s*$/,'[$1 $2]'),where:/^https?:/.test(e.location||'')?'Online':e.location||'',url:/^https:\/\//.test(e.htmlLink||'')?e.htmlLink:'',cal:c.name,c:c.c,hol:c.hol,id:e.id,cid:c.id,desc:e.description||'',place:e.location||'',rec:!!e.recurringEventId,
   // events with guests stay read-only here, because changing them emails the guests
   edit:/owner|writer/.test(c.role)&&!!e.organizer?.self&&(e.eventType||'DEFAULT')=='DEFAULT'&&!e.attendees?.some(a=>!a.self)}}
 const zone=Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -389,7 +389,7 @@ async function fetchRange(a,b,refresh,from=cals){
  got.forEach((g,i)=>{if(g.status=='rejected'&&!missed.includes(from[i].name))missed.push(from[i].name)})
  return got.flatMap(g=>g.value||[]).sort((x,y)=>x.s-y.s||y.all-x.all)}
 const on=(evs,d)=>evs.filter(e=>e.s<add(d,1)&&(e.e>d||+e.s==+d))
-const span=e=>e.all?'All day':`${clock(e.s)} – ${same(e.s,e.e)?'':fmt(e.e,{month:'short',day:'numeric'})+', '}${clock(e.e)}`
+const span=e=>e.all?'All day':+e.s==+e.e?clock(e.s):`${clock(e.s)} – ${same(e.s,e.e)?'':fmt(e.e,{month:'short',day:'numeric'})+', '}${clock(e.e)}`
 const until=e=>{const n=new Date(),m=Math.round((e.s-n)/6e4),d=Math.round((day0(e.s)-day0(n))/864e5)
  return m<=0?'Happening now.':d==1?'Tomorrow.':d>1?`In ${d} days.`:m<60?`In ${m} min.`:`In ${Math.round(m/60)} hr.`}
 function drawHome(){
@@ -673,9 +673,9 @@ drawFinance();loadFinance()
 // Google keeps the feed's own id, such as event-assignment-12, in base32hex after an underscore.
 const uid=id=>id[0]!='_'?'':((id.slice(1).match(/[0-9a-v]/g)||[]).map(c=>parseInt(c,32).toString(2).padStart(5,'0')).join('').match(/.{8}/g)||[]).map(b=>String.fromCharCode(parseInt(b,2))).join('')
 const tickId=id=>'tick-'+id.replace(/[^\w-]/g,'-')
-// Canvas writes "Essay 2 [HIST_1010_00001_202701]"; an assignment has no length, and one due at 11:59 PM is all day
+// Canvas ends a title with its course, which norm shortens from [HIST_1010_00001_202701] to [HIST 1010]; an assignment has no length, and one due at 11:59 PM is all day
 function fromCanvas(e,docs){const m=e.t.match(/^(.*)\[([^[\]]+)\]\s*$/s),u=uid(e.id)
- return{id:tickId(e.id),t:m?.[1].trim()||e.t,c:(m?.[2]||'').replace(/^([A-Z]{2,5})[_ -](\d{4}).*$/,'$1 $2'),d:e.s,all:e.all,ev:e,event:/assignment/.test(u)?false:/calendar-event/.test(u)||!e.all&&e.e>e.s,done:!!docs[tickId(e.id)]}}
+ return{id:tickId(e.id),t:m?.[1].trim()||e.t,c:m?.[2]||'',d:e.s,all:e.all,ev:e,event:/assignment/.test(u)?false:/calendar-event/.test(u)||!e.all&&e.e>e.s,done:!!docs[tickId(e.id)]}}
 function schoolWeek(feed,docs,wk,now){
  const items=[...feed.map(e=>fromCanvas(e,docs)),...Object.entries(docs).filter(([,x])=>x.kind=='task').map(([id,x])=>({id,t:x.name,c:x.course||'',d:asDay(x.date),all:true,mine:true,done:!!x.done}))].sort((a,b)=>a.d-b.d||b.all-a.all)
  const end=add(wk,7),current=now>=wk&&now<end

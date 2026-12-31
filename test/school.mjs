@@ -6,8 +6,8 @@ const {uid,tickId,schoolWeek}=new Function(`const add=(d,n)=>new Date(d.getFullY
 const enc=s=>'_'+([...s].map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join('').match(/.{1,5}/g)).map(b=>parseInt(b.padEnd(5,'0'),2).toString(32)).join('')
 const at=(d,h=0)=>new Date(2027,0,d,h),ev=(id,t,s,all=false,e=s)=>({id:enc(id),t,s,e,all}),now=at(20,12),wk=at(17)
 assert.equal(uid(enc('event-assignment-101')),'event-assignment-101');assert.equal(uid('abc'),'')
-const feed=[ev('event-assignment-1','Essay 2 [HIST_1010_00001_202701]',at(19),true,at(20)),ev('event-assignment-2','Lab [part 1] [CHEM_2040_00002_202701]',at(20,17)),
- ev('event-calendar-event-3','Midterm review [CHEM_2040_00002_202701]',at(21),true,at(22)),ev('event-assignment-4','Project [CHEM_2040_00002_202701]',at(28),true,at(29)),ev('event-assignment-5','Old [CHEM_2040_00002_202701]',at(12),true,at(13)),ev('event-assignment-6','Last night [CHEM_2040_00002_202701]',at(23),true,at(24))]
+const feed=[ev('event-assignment-1','Essay 2 [HIST 1010]',at(19),true,at(20)),ev('event-assignment-2','Lab [part 1] [CHEM 2040]',at(20,17)),
+ ev('event-calendar-event-3','Midterm review [CHEM 2040]',at(21),true,at(22)),ev('event-assignment-4','Project [CHEM 2040]',at(28),true,at(29)),ev('event-assignment-5','Old [CHEM 2040]',at(12),true,at(13)),ev('event-assignment-6','Last night [CHEM 2040]',at(23),true,at(24))]
 const docs={[tickId(feed[1].id)]:{kind:'tick'},a:{kind:'task',name:'Email advisor',date:'2027-01-13',course:''},b:{kind:'task',name:'Finished',date:'2027-01-13',done:true}}
 const w=schoolWeek(feed,docs,wk,now)
 assert.deepEqual(w.work.map(x=>[x.t,x.c,x.done,x.late]),[['Email advisor','',false,true],['Essay 2','HIST 1010',false,true],['Lab [part 1]','CHEM 2040',true,false],['Last night','CHEM 2040',false,false]],'an unfinished task moves on, an old Canvas item does not')
