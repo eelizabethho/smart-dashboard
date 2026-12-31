@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Glass dashboard</title>
-<meta name="claude:search" content="A personal dashboard in a clean Apple style with seven pages: Home, Calendar, Goals, School, Work, Health and Finance. Home and Calendar show the viewer's own Google Calendar: the next event, a seven-day view, a scrolling row of events and a month grid. Goals shows a year of daily progress as a grid of small squares, like a contribution graph, with a counter for each goal. Finance shows what is left to spend this month, savings toward a goal, bills and daily spending, from amounts typed in by hand. The other pages hold placeholder shapes. White page, soft gray and black rounded cards, blue accent, floating glass sidebar. Also known as a life dashboard, planner or home screen.">
+<meta name="claude:search" content="A personal dashboard in a clean Apple style. Home and Calendar show the viewer's own Google Calendar, with day, week and month views where events can be added, changed and deleted. Goals is a year grid of daily progress, like a contribution graph. Health shows Apple Watch rings, sleep, heart rate and steps. Finance shows what is left to spend, savings and bills. School and Work hold placeholders. White page, gray and black rounded cards, floating glass sidebar. Also known as a life dashboard or planner.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--ink:#1d1d1f;--soft:#6e6e73;--card:#f5f5f7;--blue:#1e6ef4;--ghost:#1d1d1f1c;--s:0px;--end:150px}
@@ -72,26 +72,57 @@ a{color:inherit;text-decoration:none}
 .strip h2{font-size:22px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .strip .day{font:600 92px/.9 -apple-system,"SF Pro Display",Inter,system-ui,sans-serif;letter-spacing:-.05em;margin:0 0 auto -.03em}
 .strip p{font-size:15px}
+/* calendar page */
+#mname{font-size:clamp(30px,3.6vw,46px)}
+#p-calendar header{align-items:center;margin-bottom:28px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.seg{display:flex;padding:3px;border-radius:99px;background:#e8e8ed}
+.seg button{border:0;border-radius:99px;background:none;font:600 15px/1 inherit;font-family:inherit;color:var(--ink);min-height:38px;padding:0 16px;cursor:pointer}
+.seg [aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 1px 3px #0000002e}
 .cal{display:grid;gap:12px;align-items:start}
-.month{padding:18px;gap:6px}
-.wk,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.wk{font-size:13px;font-weight:600;color:var(--soft);text-align:center}
-.days button{border:0;background:#fff;border-radius:14px;min-height:54px;padding:6px;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:left;overflow:hidden}
-.days button:hover{background:#fafafc;box-shadow:inset 0 0 0 1px #0000001a}
-.days .out{background:none;color:#8a8a8f}
-.days b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px;flex:none}
-.days .today b{background:var(--blue);color:#fff}
-.days [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--blue)}
-.days span{display:none}.days u{display:flex;gap:3px}.days u i{width:6px;height:6px;border-radius:50%;background:var(--c)}
-.ev{display:flex;gap:12px;padding:12px 0;border-top:1px solid #1d1d1f1a}
-.ev::before{content:"";width:4px;border-radius:4px;background:var(--c);flex:none}
-.ev h3{font-size:17px;line-height:1.25;overflow-wrap:anywhere}.ev p{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
-a.ev:hover h3{color:var(--blue)}
+.cal>section{padding:18px}.cal aside{display:grid;gap:12px}.cal aside section{padding:20px;gap:10px}.cal aside h2{font-size:17px}
+#grid{background:#fff;border-radius:18px;overflow:hidden;--line:#1d1d1f1f}
+#grid button,.mini button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.dn{width:36px;height:36px;border-radius:50%!important;display:inline-grid;place-items:center;font-weight:600!important}
+.dn:hover{background:#1d1d1f12!important}.now>.dn,.now.dn{background:var(--blue)!important;color:#fff!important}
+.chip{display:block;width:calc(100% - 4px);margin:0 2px;height:22px;padding:0 6px!important;border-radius:6px!important;font-size:13px!important;line-height:22px!important;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip:hover{background:#1d1d1f12!important}.chip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px}
+.chip.full{background:var(--c)!important;color:#fff!important;font-weight:500!important}.chip.full::before{display:none}.chip.full:hover,.block:hover{filter:brightness(.92)}
+.wrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:34px repeat(4,24px);border-top:1px solid var(--line);min-height:134px;position:relative}
+.wrow:first-child{border-top:0}
+.cell{grid-row:1/-1;border-left:1px solid var(--line);text-align:center;padding-top:3px;cursor:pointer}.cell:hover{background:#fafafc}
+.cell:nth-child(1){border-left:0}.cell .dn{width:28px;height:28px;font-size:14px!important}.cell.out{color:#6e6e73;background:#fafafa}
+.wdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:13px;font-weight:600;color:var(--soft);padding:8px 0 2px}
+.top{display:grid;grid-template-columns:52px minmax(0,1fr);border-bottom:1px solid var(--line);scrollbar-gutter:stable;overflow:hidden auto;max-height:190px}
+.dhead,.allday,.cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.dhead{grid-column:2;text-align:center;font-size:13px;font-weight:600;color:var(--soft);padding:8px 0}.dhead .dn{font-size:20px!important;color:var(--ink);margin:2px auto 0}.dhead .now{color:var(--blue)}
+.dhead>div{display:grid}
+.allday{grid-column:2;grid-auto-rows:24px;padding-bottom:4px}
+.gut{font-size:12px;color:var(--soft);text-align:right;padding-right:8px}
+.scroll{height:clamp(380px,calc(100vh - 330px),760px);overflow:hidden auto;scrollbar-gutter:stable;position:relative}
+.body{display:grid;grid-template-columns:52px minmax(0,1fr);height:1152px}
+.body .gut span{display:block;height:48px;translate:0 -9px}.body .gut span:first-child{visibility:hidden}
+.col{position:relative;border-left:1px solid var(--line);cursor:pointer;background:repeating-linear-gradient(var(--line) 0 1px,#0000 1px 48px)}
+.block{position:absolute;border-radius:7px!important;background:var(--c)!important;color:#fff!important;font-size:13px!important;line-height:1.25!important;text-align:left;padding:3px 6px!important;overflow:hidden;box-shadow:0 0 0 1px #fff;display:flex!important;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.block b{font-weight:600;overflow-wrap:anywhere;hyphens:auto}.block.short{padding-block:0!important}.block.short b{white-space:nowrap}.block span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.block.short span{display:none}
+#nowl{position:absolute;left:0;right:0;height:2px;background:#d70015;z-index:1;pointer-events:none}#nowl::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#d70015}
+.mini{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;font-size:13px;color:var(--soft)}
+.mini button{width:30px;height:30px;border-radius:50%;color:var(--ink);font-size:13px}.mini button:hover{background:#1d1d1f12}.mini .out{color:#6e6e73}.mini [aria-current=date]{box-shadow:inset 0 0 0 2px var(--blue)}.mini .now{background:var(--blue);color:#fff}
+#cals label{display:flex;align-items:center;gap:10px;min-height:36px;font-size:15px;overflow-wrap:anywhere;cursor:pointer}#cals input{width:18px;height:18px;flex:none;accent-color:var(--c)}
+#ev{border:0;border-radius:28px;padding:26px;width:min(460px,calc(100vw - 32px));color:var(--ink);box-shadow:0 24px 70px #0000004d}#ev::backdrop{background:#0000004d}
+#ev h2{font-size:24px;overflow-wrap:anywhere}#ev form,#ev .info{display:grid;gap:14px}#ev .info p{overflow-wrap:anywhere;color:var(--soft)}#ev .desc{white-space:pre-wrap;max-height:200px;overflow:auto;font-size:15px}
+#ev label{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--soft)}#ev label.ck{display:flex;align-items:center;gap:8px;min-height:32px}#ev label.ck input{width:18px;min-height:18px;accent-color:var(--blue)}
+#ev input,#ev select{font:400 16px inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid #1d1d1f26;border-radius:12px;min-height:44px;padding:0 12px;width:100%}
+#ev .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#ev .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}#ev .act a{display:inline-grid;place-items:center}
+#ev .err{color:#b3000f!important}#ev .red{background:#c9000f}.btn:disabled{opacity:.6}
+input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:619px){#grid .chip{padding:0 3px!important;font-size:12px!important;text-overflow:clip}#grid .wrow .chip::before{display:none}.top,.body{grid-template-columns:40px minmax(0,1fr)}.gut{font-size:11px;padding-right:4px}.cal>section{padding:8px;border-radius:24px}.block{padding-inline:3px!important;font-size:12px!important}}
+@media(min-width:1000px){.cal{grid-template-columns:240px minmax(0,1fr)}.cal aside{order:-1}}
 
 /* goals */
 .yr{overflow-x:auto;padding:4px 4px 8px;margin:0 -4px;scrollbar-width:thin}
 .sq{--n:53;display:grid;grid-template-columns:32px repeat(var(--n),minmax(11px,1fr));grid-template-rows:20px repeat(7,auto);gap:3px;min-width:calc(var(--n)*14px + 32px);font-size:13px;line-height:1;color:var(--soft)}
-.sq.mini{grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(7,auto);min-width:0;margin-top:auto}
+.sq.small{grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(7,auto);min-width:0;margin-top:auto}
 .sq span{white-space:nowrap}.sq .wd{grid-column:1;align-self:center}
 .sq button,.sq i,.key i{aspect-ratio:1;border:0;padding:0;border-radius:3px;background:#e2e2e7}
 .sq button{cursor:pointer}.sq button:hover{box-shadow:0 0 0 1.5px var(--soft)}
@@ -104,9 +135,9 @@ a.ev:hover h3{color:var(--blue)}
 .g .arrows{align-items:center;gap:6px}.g .arrows b{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
 .g .arrows .plus{background:var(--blue);color:#fff}.g .arrows :disabled{opacity:.4;cursor:default}
 @media(max-width:560px){.g{grid-template-columns:minmax(0,1fr)}.g .track{grid-column:1}.g .arrows .quiet{margin-right:auto}}
-dialog{border:0;border-radius:28px;padding:28px;width:min(420px,calc(100vw - 32px));color:var(--ink);box-shadow:0 30px 80px #0000004d}dialog::backdrop{background:#0000004d}
-dialog form{display:grid;gap:14px}dialog label{display:grid;gap:6px;font-size:14px;font-weight:600}
-dialog input{font:inherit;font-size:16px;font-weight:400;height:44px;border:1px solid #1d1d1f33;border-radius:12px;padding:0 12px;width:100%}
+.sheet{border:0;border-radius:28px;padding:28px;width:min(420px,calc(100vw - 32px));color:var(--ink);box-shadow:0 30px 80px #0000004d}.sheet::backdrop{background:#0000004d}
+.sheet form{display:grid;gap:14px}.sheet label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.sheet input{font:inherit;font-size:16px;font-weight:400;height:44px;border:1px solid #1d1d1f33;border-radius:12px;padding:0 12px;width:100%}
 .rings{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 32px}
 .rings svg{width:min(240px,100%)}.rings circle{fill:none;stroke-width:13;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
 .rings dl{margin:0;display:grid;gap:14px}.rings dt{color:var(--soft);font-size:15px;display:flex;align-items:center;gap:8px}.rings dt i{width:10px;height:10px;border-radius:50%}
@@ -133,7 +164,7 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
 .k .sum b{color:#fff}#p-finance .track{margin:0}#p-finance .bars{gap:2px}#p-finance .bars i{border-radius:2px 2px 0 0}#p-finance .bars i.no{background:var(--ghost)}
 .row{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:10px 0;border:0;border-top:1px solid #1d1d1f1a;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .row:hover b{color:var(--blue)}.row b{font-weight:600;overflow-wrap:anywhere}.row small{display:block;font-size:14px;color:var(--soft)}.row>span:last-child{flex:none;font-variant-numeric:tabular-nums}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 
 @media(min-width:620px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.a,.c{grid-column:1/3}.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:760px){
@@ -143,8 +174,7 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
  #dock label:hover{transform:none;background:#fff}#dock label:has(:checked):hover{background:var(--blue)}
  #dock span{bottom:auto;left:calc(100% + 16px)}
 }
-@media(min-width:900px){.days button{min-height:92px;align-items:stretch}.days u{display:none}.days span{display:block;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:5px;padding:1px 5px;background:color-mix(in srgb,var(--c) 16%,#fff)}}
-@media(min-width:1000px){.cal{grid-template-columns:minmax(0,1fr) 290px}.bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto minmax(200px,1fr)}.a{grid-area:1/1/3/3}.c{grid-area:1/3/2/5}}
+@media(min-width:1000px){.bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto minmax(200px,1fr)}.a{grid-area:1/1/3/3}.c{grid-area:1/3/2/5}}
 @media(min-width:1180px){
  :root{--s:234px}
  #dock{width:220px;padding:14px;gap:4px}
@@ -163,7 +193,7 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
   <section class="a"><h2>Next up. <span id="when"></span></h2><div class="next" id="next"></div></section>
   <section class="c"><h3>Next seven days. <span id="wcount"></span></h3><div class="week" id="week"></div></section>
   <section><h3>Today. <span id="tsub"></span></h3><div class="big" id="tnum" style="margin-top:auto">–</div></section>
-  <a href="#goals" style="display:grid"><section><h3>Goals. <span id="ghome"></span></h3><div class="sq mini" id="gmini" style="--n:14" aria-hidden="true"></div></section></a>
+  <a href="#goals" style="display:grid"><section><h3>Goals. <span id="ghome"></span></h3><div class="sq small" id="gmini" style="--n:14" aria-hidden="true"></div></section></a>
  </div>
  <div class="head"><h2>Coming up. <span>From your calendar.</span></h2><div class="arrows"><button id="prev" aria-label="Previous events"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next2" aria-label="More events"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
  <div class="strip" id="strip" tabindex="0" role="group" aria-label="Upcoming events"></div>
@@ -171,9 +201,15 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
  <div class="nums" id="nums"></div>
 </main>
 <main id="p-calendar" hidden>
- <header><h1 id="mname">Calendar.</h1><div class="arrows"><button class="btn quiet" id="mtoday" style="width:auto;border-radius:99px">Today</button><button id="mprev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="mnext" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></header>
+ <header><h1 id="mname" aria-live="polite">Calendar.</h1><div class="tools">
+  <button class="btn" id="mnew">Create</button>
+  <div class="seg" id="modes" role="group" aria-label="View"><button data-m="day">Day</button><button data-m="week">Week</button><button data-m="month">Month</button></div>
+  <button class="btn quiet" id="mtoday">Today</button>
+  <div class="arrows"><button id="mprev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="mnext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></header>
  <div class="note" role="status"></div>
- <div class="cal"><section class="month"><div class="wk" id="wk" aria-hidden="true"></div><div class="days" id="days"></div></section><section style="gap:4px"><h2 id="dname" style="font-size:22px;margin-bottom:10px"></h2><div id="agenda"></div></section></div>
+ <div class="cal"><section><div id="grid"></div></section>
+  <aside><section><h2 id="miniT"></h2><div class="mini" id="mini"></div></section><section><h2>My calendars</h2><div id="cals"></div></section></aside></div>
+ <dialog id="ev" aria-label="Event"></dialog>
 </main>
 <main id="p-goals" hidden>
  <header><h1>Goals.</h1><p><b id="gstreak" style="font-weight:600"></b><span id="gtoday"></span></p></header>
@@ -184,7 +220,7 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
   <div class="pick" id="gpick" role="group" aria-label="Show one goal or all"></div>
  </section>
  <section style="margin-top:12px;gap:4px"><div class="head" style="margin:0 0 14px"><h2 id="gday"></h2><button class="btn" id="gnew" disabled>Add goal</button></div><div id="glist"></div></section>
- <dialog id="gform" aria-labelledby="gft"><form><h2 id="gft"></h2>
+ <dialog class="sheet" id="gform" aria-labelledby="gft"><form><h2 id="gft"></h2>
   <label>Goal<input id="gf-name" required maxlength="60" autocomplete="off"></label>
   <label>What you count<input id="gf-unit" required maxlength="60" placeholder="problems solved" autocomplete="off"></label>
   <label>Target<input id="gf-total" type="number" min="1" max="100000" required></label>
@@ -196,26 +232,27 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
  <header><h1>Finance.</h1><p><b id="fdaily" style="font-weight:600"></b><span id="fdays"></span></p></header>
  <div class="note" id="fnote" role="status" hidden></div>
  <div class="bento">
-  <section class="a"><div class="top"><h2 id="fleft-t">You can spend.</h2><button class="btn quiet" id="fedit" disabled>Edit plan</button></div><div class="big" id="fleft">–</div><div class="track" aria-hidden="true"><i id="fused" style="width:0"></i></div><div class="sum" id="fsum"></div></section>
+  <section class="a"><div class="bar"><h2 id="fleft-t">You can spend.</h2><button class="btn quiet" id="fedit" disabled>Edit plan</button></div><div class="big" id="fleft">–</div><div class="track" aria-hidden="true"><i id="fused" style="width:0"></i></div><div class="sum" id="fsum"></div></section>
   <section class="c k"><h3>Savings. <span id="fgoal"></span></h3><div class="big" id="fsaved">–</div><div class="track" aria-hidden="true"><i id="fpart" style="width:0"></i></div><div class="sum" id="fput"></div></section>
   <section><h3>Spending. <span>Each day.</span></h3><div class="bars" id="fbars" role="img"></div></section>
-  <section style="gap:10px"><div class="top"><h3>Bills. <span>Monthly.</span></h3><button class="btn quiet" data-new="bill" disabled>Add</button></div><div id="fbills"></div></section>
+  <section style="gap:10px"><div class="bar"><h3>Bills. <span>Monthly.</span></h3><button class="btn quiet" data-new="bill" disabled>Add</button></div><div id="fbills"></div></section>
  </div>
- <section style="margin-top:12px;gap:10px"><div class="top"><h2>This month.</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn quiet" data-new="save" disabled>Add savings</button><button class="btn" data-new="spend" disabled>Add spending</button></div></div><div id="flist"></div></section>
- <dialog id="fplan" aria-labelledby="fp-t"><form><h2 id="fp-t">Monthly plan.</h2>
+ <section style="margin-top:12px;gap:10px"><div class="bar"><h2>This month.</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn quiet" data-new="save" disabled>Add savings</button><button class="btn" data-new="spend" disabled>Add spending</button></div></div><div id="flist"></div></section>
+ <dialog class="sheet" id="fplan" aria-labelledby="fp-t"><form><h2 id="fp-t">Monthly plan.</h2>
   <label>Money coming in each month, after tax<input id="fp-income" type="number" inputmode="decimal" min="0" max="10000000" step=".01" required></label>
   <label>Save each month<input id="fp-save" type="number" inputmode="decimal" min="0" max="10000000" step=".01" required></label>
   <label>Already saved<input id="fp-start" type="number" inputmode="decimal" min="0" max="10000000" step=".01" required></label>
   <label>Savings goal<input id="fp-goal" type="number" inputmode="decimal" min="0" max="10000000" step=".01" required></label>
   <p role="alert"></p><div style="display:flex;gap:8px"><button class="btn">Save</button><button type="button" class="btn quiet" data-no>Cancel</button></div>
  </form></dialog>
- <dialog id="fitem" aria-labelledby="fi-t"><form><h2 id="fi-t"></h2>
+ <dialog class="sheet" id="fitem" aria-labelledby="fi-t"><form><h2 id="fi-t"></h2>
   <label><span id="fi-what"></span><input id="fi-name" required maxlength="60" autocomplete="off"></label>
   <label>Amount<input id="fi-amount" type="number" inputmode="decimal" min=".01" max="10000000" step=".01" required></label>
   <label id="fi-dl">Date<input id="fi-date" type="date"></label>
   <label id="fi-ml">Day of the month it is due<input id="fi-day" type="number" min="1" max="31"></label>
   <p role="alert"></p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn">Save</button><button type="button" class="btn quiet" data-no>Cancel</button><button type="button" class="btn quiet" id="fi-del" style="margin-left:auto;color:#d70015">Delete</button></div>
  </form></dialog>
+</main>
 <main id="p-health" hidden>
  <header><h1>Health.</h1><p>Apple Watch<span id="hday">Not connected yet</span></p></header>
  <div class="hnote" id="hnote" role="status"></div>
@@ -269,21 +306,24 @@ $('strip').style.scrollBehavior='smooth'
 $('prev').onclick=()=>$('strip').scrollBy({left:-316});$('next2').onclick=()=>$('strip').scrollBy({left:316})
 
 // calendar
-const S='Google Calendar',tint=['#1e6ef4','#34a853','#ff9500','#af52de','#00a5b8','#ff2d55']
+const S='Google Calendar',tint=['#1e6ef4','#188038','#b85000','#8e24aa','#007a8a','#d01884']
 const denied=['needs_reauth','server_not_connected','selection_required','not_in_manifest','blocked_by_policy','approval_required','consent_required','not_granted','capability_disabled','capability_removed','held_export','user_changed']
-let mcp=null,cals=[],soon=null,month=null,sel=day0(new Date()),view=new Date(sel.getFullYear(),sel.getMonth(),1),turn=0,at=0,missed=[]
+let mcp=null,cals=[],soon=null,month=null,cur=day0(new Date()),turn=0,wrote=0,at=0,missed=[]
 const why=e=>({needs_reauth:'Reconnect Google Calendar in Claude under Settings, Connectors.',server_not_connected:'Google Calendar is not connected. Add it in Claude under Settings, Connectors.',selection_required:'Choose which Google Calendar connection to use when Claude asks.',not_in_manifest:'Google Calendar is not allowed for this page.',consent_required:'Allow Google Calendar to show your events.',approval_required:'Allow Google Calendar to show your events.',blocked_by_policy:'Google Calendar is unavailable for this page.',rate_limited:'Google Calendar is busy. Wait a moment, then try again.',held_export:e?.message}[e?.code]||'Google Calendar did not respond.')
 const note=(t,btn)=>document.querySelectorAll('.note:not([id])').forEach(n=>{n.innerHTML=`<span>${esc(t)}</span>${btn?`<button class="btn quiet">${btn}</button>`:''}`;const b=n.querySelector('button');if(b)b.onclick=()=>load(true)})
 const norm=(e,c)=>{
  if(e.status=='cancelled'||e.attendees?.some(a=>a.self&&a.responseStatus=='declined'))return
  const all=!!e.start?.date,p=x=>{if(!all)return new Date(x.dateTime);const [y,m,d]=x.date.split('-');return new Date(y,m-1,d)}
  if(!e.start||!e.end)return
- return{all,s:p(e.start),e:p(e.end),t:e.summary||'Untitled event',where:/^https?:/.test(e.location||'')?'Online':e.location||'',url:/^https:\/\//.test(e.htmlLink||'')?e.htmlLink:'',cal:c.name,c:c.c,hol:c.hol}}
-const call=(tool,input,refresh)=>mcp.callTool(S,tool,input,{cache:{staleTime:300000,refresh}})
+ return{all,s:p(e.start),e:p(e.end),t:e.summary||'Untitled event',where:/^https?:/.test(e.location||'')?'Online':e.location||'',url:/^https:\/\//.test(e.htmlLink||'')?e.htmlLink:'',cal:c.name,c:c.c,hol:c.hol,id:e.id,cid:c.id,desc:e.description||'',place:e.location||'',rec:!!e.recurringEventId,
+  // events with guests stay read-only here, because changing them emails the guests
+  edit:/owner|writer/.test(c.role)&&!!e.organizer?.self&&(e.eventType||'DEFAULT')=='DEFAULT'&&!e.attendees?.some(a=>!a.self)}}
+const zone=Intl.DateTimeFormat().resolvedOptions().timeZone
+const call=(tool,input,refresh)=>mcp.callTool(S,tool,input,{cache:{staleTime:Math.min(300000,Date.now()-wrote),refresh}})
 async function fetchRange(a,b,refresh){
  const got=await Promise.allSettled(cals.map(async c=>{const out=[];let t
-  do{const x=await call('list_events',{calendarId:c.id,startTime:local(a),endTime:local(b),orderBy:'startTime',pageSize:250,...(t?{pageToken:t}:{})},refresh)
-   out.push(...(x.payload?.events||[]));t=x.payload?.nextPageToken;at=Math.min(at,x.cache?.storedAt??Date.now())}while(t)
+  do{const x=await call('list_events',{calendarId:c.id,startTime:local(a),endTime:local(b),timeZone:zone,orderBy:'startTime',pageSize:250,...(t?{pageToken:t}:{})},refresh)
+   out.push(...(x.payload?.events||[]));c.role=x.payload?.accessRole;t=x.payload?.nextPageToken;at=Math.min(at,x.cache?.storedAt??Date.now())}while(t)
   return out.map(e=>norm(e,c)).filter(Boolean)}))
  const bad=got.filter(g=>g.status=='rejected');if(bad.length&&bad.length==got.length)throw bad[0].reason
  got.forEach((g,i)=>{if(g.status=='rejected'&&!missed.includes(cals[i].name))missed.push(cals[i].name)})
@@ -302,30 +342,133 @@ function drawHome(){
  $('tnum').textContent=soon?per[0]:'–';$('tsub').textContent=soon?(per[0]==1?'Event.':'Events.'):''
  const rest=left.filter(e=>e!=top).slice(0,12)
  $('strip').innerHTML=rest.map((e,i)=>`<section class="${i%2?'':'k'}"><em>${esc(fmt(e.s,{weekday:'short'})+', '+fmt(e.s,{month:'short'}))}</em><div class="day">${e.s.getDate()}</div><h2>${esc(e.t)}</h2><p>${esc(span(e))}</p></section>`).join('')||`<section><h2>${soon?'Nothing else soon.':'Events appear here.'}</h2></section>`}
+
+// calendar page
+const keep={get:k=>{try{return JSON.parse(localStorage['cal-'+k])}catch{}},set:(k,v)=>{try{localStorage['cal-'+k]=JSON.stringify(v)}catch{}}}
+let mode=keep.get('mode')||(innerWidth<760?'day':'week'),off=new Set(keep.get('off')||[]),shown=[],drawn=''
+// layout:start
+const DAY=864e5,gap=(a,b)=>Math.round((day0(b)-day0(a))/DAY),long=e=>e.all||e.e-e.s>=DAY
+// Rows of the month and all-day grids: each event gets the first free row across its days.
+// An event under 24 hours sits on its first day only, even past midnight.
+function lanes(evs,first,n){const busy=[]
+ return evs.map(e=>{const a=long(e)?Math.max(0,gap(first,e.s)):gap(first,e.s),z=!long(e)?a:Math.min(n-1,gap(first,new Date(Math.max(+e.s,e.e-1))));return{e,a,n:z-a+1}})
+  .filter(x=>x.n>0&&x.a>=0&&x.a<n).sort((x,y)=>x.a-y.a||y.n-x.n||long(y.e)-long(x.e)||x.e.s-y.e.s)
+  .map(x=>{let l=0;while((busy[l]??=[]).slice(x.a,x.a+x.n).some(Boolean))l++;for(let i=0;i<x.n;i++)busy[l][x.a+i]=1;return{...x,l}})}
+// Timed events of one day, in minutes; events that overlap share the width.
+function pack(evs,d){const end=add(d,1),min=t=>t<=d?0:t>=end?1440:t.getHours()*60+t.getMinutes(),out=[];let group=[],until=0
+ const close=()=>{const w=Math.max(0,...group.map(x=>x.c+1));group.forEach(x=>x.w=w);group=[]}
+ for(const x of evs.filter(e=>!long(e)&&e.s<end&&(e.e>d||+e.s==+d)).map(e=>{const a=Math.min(min(e.s),1416);return{e,a,z:Math.max(min(e.e),a+24)}}).sort((x,y)=>x.a-y.a||y.z-x.z)){
+  if(x.a>=until)close()
+  let c=0;while(group.some(g=>g.c==c&&g.z>x.a))c++
+  x.c=c;group.push(x);out.push(x);until=Math.max(group.length>1?until:0,x.z)}
+ close();return out}
+// layout:end
+const chip=(x,row)=>`<button class="chip ${long(x.e)?'full':''}" data-i="${shown.indexOf(x.e)}" style="--c:${x.e.c};grid-area:${row}/${x.a+1}/auto/span ${x.n}" title="${esc(x.e.t)}">${esc((long(x.e)||innerWidth<620?'':clock(x.e.s)+' ')+x.e.t)}</button>`
+const dayBtn=(d,label)=>`<button class="dn" data-day="${+d}" aria-label="${esc(fmt(d,{weekday:'long',month:'long',day:'numeric'}))}">${label??d.getDate()}</button>`
+const grid0=()=>{const f=new Date(cur.getFullYear(),cur.getMonth(),1);return add(f,-f.getDay())}
 function drawMonth(){
- const now=new Date(),first=add(view,-view.getDay()),evs=month||[]
- $('mname').textContent=fmt(view,{month:'long',...(view.getFullYear()==now.getFullYear()?{}:{year:'numeric'})})
- $('wk').innerHTML=Array.from({length:7},(_,i)=>`<div>${esc(fmt(add(first,i),{weekday:'short'}))}</div>`).join('')
- $('days').innerHTML=Array.from({length:42},(_,i)=>{const d=add(first,i),l=on(evs,d)
-  return`<button data-d="${+d}" class="${d.getMonth()==view.getMonth()?'':'out'} ${same(d,now)?'today':''}" aria-pressed="${same(d,sel)}" aria-label="${esc(fmt(d,{weekday:'long',month:'long',day:'numeric'}))}, ${l.length} events"><b>${d.getDate()}</b>${l.slice(0,2).map(e=>`<span style="--c:${e.c}">${esc(e.t)}</span>`).join('')}${l.length>2?`<span style="--c:#8a8a8f">${l.length-2} more</span>`:''}<u>${l.slice(0,3).map(e=>`<i style="--c:${e.c}"></i>`).join('')}</u></button>`}).join('')
- $('dname').textContent=fmt(sel,{weekday:'long',month:'long',day:'numeric'})
- const l=on(evs,sel);$('agenda').innerHTML=l.map(e=>{const tag=e.url?'a':'div';return`<${tag} class="ev" style="--c:${e.c}"${e.url?` href="${esc(e.url)}" target="_blank" rel="noopener"`:''}><div><h3>${esc(e.t)}</h3><p>${esc([span(e),e.where,e.cal].filter(Boolean).join(', '))}</p></div></${tag}>`}).join('')||`<p style="color:var(--soft)">${month?'No events.':'Events appear here.'}</p>`}
+ const now=new Date(),first=grid0(),wk0=add(cur,-cur.getDay()),range=(n,f)=>Array.from({length:n},(_,i)=>add(f,i))
+ shown=(month||[]).filter(e=>!off.has(e.cid))
+ const from=mode=='week'?wk0:cur,to=mode=='week'?add(wk0,6):cur,my={month:'long',year:'numeric'}
+ $('mname').textContent=mode=='day'?fmt(cur,{weekday:'short',month:'long',day:'numeric',year:'numeric'}):from.getMonth()==to.getMonth()?fmt(cur,my):`${fmt(from,{month:'short',...(from.getFullYear()==to.getFullYear()?{}:{year:'numeric'})})} – ${fmt(to,{month:'short',year:'numeric'})}`
+ for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m==mode)
+ $('mprev').ariaLabel='Previous '+mode;$('mnext').ariaLabel='Next '+mode
+ $('miniT').textContent=fmt(cur,my)
+ $('mini').innerHTML=range(7,first).map(d=>`<span>${esc(fmt(d,{weekday:'narrow'}))}</span>`).join('')+range(42,first).map(d=>`<button data-go="${+d}" class="${d.getMonth()==cur.getMonth()?'':'out'} ${same(d,now)?'now':''}"${same(d,cur)?' aria-current="date"':''} aria-label="${esc(fmt(d,{weekday:'long',month:'long',day:'numeric'}))}">${d.getDate()}</button>`).join('')
+ $('cals').innerHTML=cals.map((c,i)=>`<label style="--c:${c.c}"><input type="checkbox" data-c="${i}" ${off.has(c.id)?'':'checked'}>${esc(c.name)}</label>`).join('')||'<p style="color:var(--soft);font-size:15px">Your calendars appear here.</p>'
+ if(mode=='month'){drawn=mode
+  const weeks=range(6,first).map((_,i)=>add(first,i*7))
+  $('grid').innerHTML=`<div class="wdays">${range(7,first).map(d=>`<span>${esc(fmt(d,{weekday:'short'}))}</span>`).join('')}</div>`+weeks.map(w=>{const l=lanes(shown,w,7),days=range(7,w)
+   // four rows fit; a day with more shows three and a count
+   const more=days.map((_,i)=>l.some(x=>x.l>3&&x.a<=i&&x.a+x.n>i)),hide=x=>x.l>3||x.l==3&&more.slice(x.a,x.a+x.n).some(Boolean)
+   return`<div class="wrow">${days.map((d,i)=>`<div class="cell ${d.getMonth()==cur.getMonth()?'':'out'} ${same(d,now)?'now':''}" data-new="${+d}" style="grid-column:${i+1}">${dayBtn(d)}</div>`).join('')}${l.filter(x=>!hide(x)).map(x=>chip(x,x.l+2)).join('')}${days.map((d,i)=>{const k=l.filter(x=>hide(x)&&x.a<=i&&x.a+x.n>i).length;return k?`<button class="chip more" data-day="${+d}" style="--c:#0000;grid-area:5/${i+1}">${k} more</button>`:''}).join('')}</div>`}).join('')
+  return}
+ const days=mode=='week'?range(7,wk0):[cur],was=$('grid').querySelector('.scroll')?.scrollTop
+ $('grid').innerHTML=`<div class="top" style="--n:${days.length}"><div class="dhead">${days.map(d=>`<div class="${same(d,now)?'now':''}">${esc(fmt(d,{weekday:'short'}))}${dayBtn(d)}</div>`).join('')}</div><div class="allday">${lanes(shown.filter(long),days[0],days.length).map(x=>chip(x,x.l+1)).join('')}</div></div>
+ <div class="scroll" tabindex="0" role="group" aria-label="Hours of the day"><div class="body" style="--n:${days.length}"><div class="gut" aria-hidden="true">${range(24,first).map((_,h)=>`<span>${esc(fmt(new Date(2026,0,1,h),{hour:'numeric'}))}</span>`).join('')}</div><div class="cols">${days.map(d=>`<div class="col" data-col="${+d}">${pack(shown,d).map(x=>`<button class="block ${x.z-x.a<40?'short':''}" data-i="${shown.indexOf(x.e)}" style="--c:${x.e.c};top:${x.a*.8}px;height:${(x.z-x.a)*.8-1}px;left:${x.c/x.w*100}%;width:calc(${100/x.w}% - 3px)" title="${esc(x.e.t)}"><b>${esc(x.e.t)}</b><span>${esc(span(x.e))}</span></button>`).join('')}${same(d,now)?'<div id="nowl"></div>':''}</div>`).join('')}</div></div></div>`
+ nowLine();$('grid').querySelector('.scroll').scrollTop=drawn==mode&&was!=null?was:7*48-12;drawn=mode}
+const nowLine=()=>{const n=new Date(),l=$('nowl');if(l)l.style.top=(n.getHours()*60+n.getMinutes())*.8+'px'}
 async function loadMonth(refresh){
- const me=++turn,first=add(view,-view.getDay());drawMonth()
+ const me=++turn,first=grid0();drawMonth()
  const got=await fetchRange(first,add(first,42),refresh);if(me==turn){month=got;drawMonth()}}
 async function load(refresh){
  if(!mcp)return note('Open this page in Claude to see your calendar.')
  note('Loading your calendar…');at=Date.now();missed=[]
  try{
-  cals=((await call('list_calendars',{},refresh)).payload?.calendars||[]).map((c,i)=>({id:c.id,name:(c.summary||'Calendar').trim(),hol:/#holiday@/.test(c.id),c:/#holiday@/.test(c.id)?'#ff3b30':tint[i%tint.length]}))
+  cals=((await call('list_calendars',{},refresh)).payload?.calendars||[]).map((c,i)=>({id:c.id,name:(c.summary||'Calendar').trim(),hol:/#holiday@/.test(c.id),c:/#holiday@/.test(c.id)?'#d92d20':tint[i%tint.length]}))
   const t=day0(new Date());soon=await fetchRange(t,add(t,31),refresh);drawHome();await loadMonth(refresh)
   note(`Calendar updated at ${clock(new Date(at))}.${missed.length?` Could not load ${missed.join(', ')}.`:''}`,'Refresh')
  }catch(e){if(denied.includes(e?.code)){soon=month=null;drawHome();drawMonth()}
   note(why(e)+(soon?' Showing the last events loaded.':''),'Try again')}}
-const go=n=>{view=new Date(view.getFullYear(),view.getMonth()+n,1);month=null;if(!mcp||!cals.length)return drawMonth();loadMonth().catch(e=>note(why(e),'Try again'))}
-$('mprev').onclick=()=>go(-1);$('mnext').onclick=()=>go(1)
-$('mtoday').onclick=()=>{sel=day0(new Date());view=new Date(sel.getFullYear(),sel.getMonth(),1);go(0)}
-$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=new Date(+b.dataset.d);drawMonth();$('days').querySelector(`[data-d="${+sel}"]`)?.focus()}
+const go=d=>{const old=+grid0();cur=day0(d);if(+grid0()==old&&month)return drawMonth()
+ month=null;if(!mcp||!cals.length)return drawMonth();loadMonth().catch(e=>note(why(e),'Try again'))}
+const setMode=m=>{mode=m;keep.set('mode',m);drawMonth()}
+const step=n=>go(mode=='month'?new Date(cur.getFullYear(),cur.getMonth()+n,1):add(cur,mode=='week'?7*n:n))
+$('mprev').onclick=()=>step(-1);$('mnext').onclick=()=>step(1);$('mtoday').onclick=()=>go(new Date())
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(m)setMode(m)}
+$('mini').onclick=e=>{const d=e.target.dataset.go;if(d){go(new Date(+d));$('mini').querySelector(`[data-go="${d}"]`)?.focus()}}
+$('cals').onchange=e=>{const i=e.target.dataset.c,id=cals[i].id;off[off.has(id)?'delete':'add'](id);keep.set('off',[...off]);drawMonth();$('cals').querySelector(`[data-c="${i}"]`).focus()}
+$('grid').onclick=e=>{const t=e.target.closest('[data-i],[data-day],[data-new],[data-col]');if(!t)return
+ const {i,day,new:cell,col}=t.dataset
+ if(i)return openEvent(shown[i])
+ if(day){mode='day';keep.set('mode',mode);return go(new Date(+day))}
+ if(cell)return editEvent({all:true,s:new Date(+cell),e:add(new Date(+cell),1)})
+ const d=new Date(+col),half=Math.floor((e.clientY-t.getBoundingClientRect().top)/24),at=h=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,h*30)
+ editEvent({s:at(half),e:at(half+2)})}
+const fresh=()=>{const n=new Date(),d=same(cur,n)?n:cur,h=same(cur,n)?n.getHours()+1:9,at=x=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),x);editEvent({s:at(h),e:at(h+1)})}
+$('mnew').onclick=fresh
+addEventListener('keydown',e=>{if($('p-calendar').hidden||$('ev').open||e.metaKey||e.ctrlKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
+ const f={d:()=>setMode('day'),w:()=>setMode('week'),m:()=>setMode('month'),t:()=>go(new Date()),j:()=>step(1),k:()=>step(-1),c:fresh}[e.key];if(f){e.preventDefault();f()}})
+
+// event window: details, then the form
+const box=$('ev'),ymd=d=>local(d).slice(0,10),hm=d=>two(d.getHours())+':'+two(d.getMinutes())
+const plain=h=>new DOMParser().parseFromString(h.replace(/<br\s*\/?>|<\/(p|li|div)>/gi,'\n'),'text/html').body.textContent.trim()
+const open=html=>{box.innerHTML=html;box.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>box.close());if(!box.open)box.showModal()}
+box.onclick=e=>{if(e.target==box&&!box.querySelector('form')){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}}
+// Runs one change. It is never repeated by itself, since a failed reply can still mean a saved event.
+async function write(btn,tool,input,goto){
+ const err=box.querySelector('.err');err.textContent=''
+ if(!mcp)return err.textContent='Open this page in Claude to change your calendar.'
+ const all=box.querySelectorAll('button'),was=btn.textContent;all.forEach(b=>b.disabled=true);btn.textContent='Saving…'
+ try{await mcp.callTool(S,tool,input);wrote=Date.now();box.close();if(goto){cur=day0(goto);month=null}load(true)}
+ catch(e){err.textContent=why(e)+(denied.includes(e?.code)?'':' Check your calendar before you try again, in case the change was saved.')
+  all.forEach(b=>b.disabled=false);btn.textContent=was}}
+function openEvent(e){
+ const last=e.all?add(e.e,-1):e.e,day=d=>fmt(d,{weekday:'long',month:'long',day:'numeric'})
+ const when=e.all?day(e.s)+(same(e.s,last)?'':' – '+day(last)):`${day(e.s)}, ${span(e)}`,join=/^https:\/\//.test(e.place)
+ open(`<div class="info"><h2>${esc(e.t)}</h2><p>${esc(when)}</p>${e.place&&!join?`<p>${esc(e.place)}</p>`:''}<p>${esc(e.cal)}${e.rec?', repeating event':''}</p>${e.desc?`<p class="desc" tabindex="0">${esc(plain(e.desc))}</p>`:''}
+ <p class="err" role="alert"></p><div class="act">${e.edit?'<button class="btn" id="evEdit">Edit</button><button class="btn quiet" id="evDel">Delete</button>':''}${join?`<a class="btn${e.edit?' quiet':''}" href="${esc(e.place)}" target="_blank" rel="noopener">Open link</a>`:''}${e.url?`<a class="btn quiet" href="${esc(e.url)}" target="_blank" rel="noopener">Google Calendar</a>`:''}<button class="btn quiet" data-x>Close</button></div></div>`)
+ if(!e.edit)return
+ $('evEdit').onclick=()=>editEvent(e)
+ $('evDel').onclick=v=>{const b=v.target;if(!b.classList.contains('red')){b.className='btn red';b.textContent=e.rec?'Delete this one?':'Delete event?';return}
+  write(b,'delete_event',{calendarId:e.cid,eventId:e.id})}}
+function editEvent(e){
+ const can=cals.filter(c=>/owner|writer/.test(c.role)),mine=can.find(c=>!/@group\./.test(c.id))||can[0],last=e.all?add(e.e,-1):e.e
+ if(!e.id&&!mine)return note(mcp?'Your calendars are still loading, or none of them can be changed.':'Open this page in Claude to add events.',mcp?'Refresh':'')
+ open(`<form><h2>${e.id?'Edit event':'New event'}</h2><label>Title<input id="fT" required maxlength="500" value="${esc(e.id?e.t:'')}" autocomplete="off"></label>
+ <label class="ck"><input type="checkbox" id="fA" ${e.all?'checked':''}>All day</label>
+ <div class="two"><label>Starts<input type="date" id="fS" required value="${ymd(e.s)}"></label><label class="tm">Time<input type="time" id="fSt" value="${e.all?'09:00':hm(e.s)}"></label></div>
+ <div class="two"><label>Ends<input type="date" id="fE" required value="${ymd(last)}"></label><label class="tm">Time<input type="time" id="fEt" value="${e.all?'10:00':hm(e.e)}"></label></div>
+ <label>Location<input id="fL" value="${esc(e.place||'')}" autocomplete="off"></label>
+ ${e.id?`${e.rec?'<p style="color:var(--soft);font-size:14px">Only this date changes, not the whole series.</p>':''}`:`<label>Calendar<select id="fC">${can.map(c=>`<option value="${esc(c.id)}"${c==mine?' selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`}
+ <p class="err" role="alert"></p><div class="act"><button class="btn" id="fGo">Save</button><button type="button" class="btn quiet" data-x>Cancel</button></div></form>`)
+ const form=box.querySelector('form'),times=()=>{form.querySelectorAll('.tm').forEach(l=>{l.hidden=$('fA').checked;l.firstElementChild.required=!$('fA').checked})}
+ const read=()=>{const at=(d,t)=>new Date(`${$(d).value}T${$('fA').checked?'00:00':$(t).value}`);return[at('fS','fSt'),at('fE','fEt')]}
+ times();$('fA').onchange=times;$('fT').focus()
+ // moving the start moves the end with it, as in Google Calendar
+ let [s0,e0]=read();form.addEventListener('change',()=>{let [s,z]=read();if(+s&&+e0&&+s!=+s0&&+z==+e0){z=new Date(+z+(s-s0));$('fE').value=ymd(z);if(!$('fA').checked)$('fEt').value=hm(z)}[s0,e0]=read()})
+ form.onsubmit=v=>{v.preventDefault();const [s,z]=read(),all=$('fA').checked,err=box.querySelector('.err')
+  if(!(all?z>=s:z>s))return err.textContent='The end must be after the start.'
+  const stamp=d=>`${ymd(d)}T${hm(d)}:00`,input={summary:$('fT').value.trim(),location:$('fL').value.trim(),startTime:stamp(s),endTime:stamp(all?add(z,1):z),timeZone:zone,allDay:all}
+  if(!input.summary)return err.textContent='Add a title.'
+  if(!e.id)return write($('fGo'),'create_event',{calendarId:$('fC').value,...input},s)
+  const end=all?add(z,1):z
+  if(input.summary==e.t)delete input.summary
+  if(input.location==e.place)delete input.location
+  if(all==e.all&&+s==+e.s&&+end==+e.e)for(const k of ['startTime','endTime','timeZone','allDay'])delete input[k]
+  if(!Object.keys(input).length)return box.close()
+  write($('fGo'),'update_event',{calendarId:e.cid,eventId:e.id,...input},s)}}
+
 // goals: one document per goal, and one per day holding {goal id: steps}
 let gdb=null,goals=null,log=null,gsaw={},gsel=day0(new Date()),gone='',gedit='',gbusy=0,gq=Promise.resolve()
 const gkey=d=>local(d).slice(0,10),num=v=>Math.max(0,Math.floor(Number(v))||0)
@@ -501,7 +644,7 @@ addEventListener('hashchange',openHealth);addEventListener('visibilitychange',op
 let today=day0(new Date())
 const tick=()=>{const n=new Date(),h=n.getHours()
  $('hi').textContent='Good '+(h<12?'morning':h<18?'afternoon':'evening')+'.'
- $('day').textContent=fmt(n,{weekday:'long',month:'long',day:'numeric'});$('now').textContent=clock(n)
+ $('day').textContent=fmt(n,{weekday:'long',month:'long',day:'numeric'});$('now').textContent=clock(n);nowLine()
  if(!same(n,today)){if(same(gsel,today))gsel=day0(n);today=day0(n);drawGoals();drawFinance();if(mcp)load()}}
 tick();setInterval(tick,1000);drawHome();drawMonth();note('Connecting to your calendar…')
 setInterval(()=>{if(mcp&&!document.hidden)load()},600000)
