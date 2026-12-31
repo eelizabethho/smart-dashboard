@@ -53,6 +53,7 @@ a{color:inherit;text-decoration:none}
 .todo.mail{background:none;border-radius:0;border-top:1px solid var(--line);margin:0;padding:0;font-size:17px}.todo.mail .tk{margin-left:-14px}.todo.mail small{font-size:15px;display:block;margin-top:2px}.todo.mail a{flex:1;padding:14px 0}.todo.mail b{display:block;font-weight:600;overflow-wrap:anywhere}.todo.mail a:hover b{color:var(--link)}#bundo button{border:0;background:none;font:inherit;font-weight:600;color:var(--link);min-height:44px;padding:0 6px;cursor:pointer}
 .a .bars{flex:1;height:auto;min-height:220px}
 /* home */
+.joined #p-home{padding-bottom:24px}
 #p-home{--gap:16px}#p-home header{margin-bottom:16px}#p-home section{gap:12px;margin-bottom:var(--gap)}#p-home h2{font-size:26px}
 #btoday{font-size:clamp(22px,2.3vw,30px);line-height:1.4;letter-spacing:-.015em;font-weight:500;max-width:38em;margin-bottom:24px;text-wrap:pretty}
 #ask{display:flex;gap:8px;max-width:640px;margin-bottom:32px;padding:6px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}#ask:focus-within{box-shadow:inset 0 0 0 2px var(--blue)}
@@ -397,12 +398,23 @@ const nav=[['home','Home','<path d="M10.700 3.500a2 2 0 012.600 0l7 6a2 2 0 01.7
 ['finance','Finance','<path fill-rule="evenodd" d="M6 4h11a2 2 0 012 2v1a2 2 0 012 2v9a2 2 0 01-2 2H6a3 3 0 01-3-3V7a3 3 0 013-3zm0 2a1 1 0 000 2h11V6zm11 6a1.500 1.500 0 100 3 1.500 1.500 0 000-3z"/>']]
 $('dock').innerHTML='<div id="me"><img src="me.svg" alt=""><b>Sample User</b></div>'+nav.map(([k,t,d],i)=>`<label class="${i==2||i==4?'gap':''}"><input type="radio" name="t" id="t-${k}" value="${k}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span>${t}</span></label>`).join('')
 const line=(c,d)=>`<svg class="spark" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><polygon points="${d} 100 36 0 36" fill="${c}" opacity=".16"/><polyline points="${d}" fill="none" stroke="${c}" stroke-width="2.500" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`
-const show=()=>{const h=location.hash.slice(1),k=nav.some(n=>n[0]==h)?h:'home'
- for(const [n] of nav)$('p-'+n).hidden=n!=k
- $('t-'+k).checked=true;scrollTo({top:0,behavior:'instant'})
+// Trial: Goals sits below Home on one scrolling page. Set joined to false to make it a page of its own again.
+const joined=true,pair=k=>joined&&(k=='home'||k=='goals');let spot='',aim=0,hold=false
+const show=e=>{const h=location.hash.slice(1),k=nav.some(n=>n[0]==h)?h:'home',near=e&&pair(k)&&pair(spot)
+ for(const [n] of nav)$('p-'+n).hidden=!(n==k||pair(k)&&pair(n))
+ document.body.classList.toggle('joined',pair(k));spot=k;hold=joined&&k=='goals';aim=Date.now()+(near?1000:200);$('t-'+k).checked=true
+ scrollTo({top:joined&&k=='goals'?$('p-goals').offsetTop:0,behavior:near?'auto':'instant'})
  if(h=='calendar')setTimeout(()=>openFull(true))}
-$('dock').onchange=e=>location.hash=e.target.value
+// click, not change, so that choosing the current page again scrolls back to its start
+$('dock').onclick=e=>{const k=e.target.value;if(!k)return;if(location.hash=='#'+k)show(e);else location.hash=k}
 addEventListener('hashchange',show);show()
+// Home grows while it loads, so Goals stays in place until the first touch, key or wheel
+for(const t of['wheel','touchstart','pointerdown','keydown'])addEventListener(t,()=>hold=false,{passive:true,capture:true})
+new ResizeObserver(()=>{if(hold&&Date.now()>aim-800)scrollTo({top:$('p-goals').offsetTop,behavior:'instant'})}).observe($('p-home'))
+// the sidebar follows the scroll, except while a click is still scrolling; Goals opens on today
+addEventListener('scroll',()=>{if(!pair(spot)||Date.now()<aim)return
+ const y=$('p-goals').getBoundingClientRect().top/innerHeight,k=spot=='goals'?y>.6?'home':'goals':y<.4?'goals':'home'
+ if(k!=spot){spot=k;$('t-'+k).checked=true;if(k=='goals')gend()}},{passive:true})
 // light or dark: the choice is kept in this browser; until one is made, the page follows Claude or the device
 const root=document.documentElement,sayLook=()=>{const d=root.dataset.look=='dark';$('look').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d?'M12 7a5 5 0 100 10 5 5 0 000-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM3.500 4.900l1.400-1.400 2.800 2.800-1.400 1.400zM16.300 17.700l1.400-1.400 2.800 2.800-1.400 1.400zM3.500 19.100l2.800-2.800 1.400 1.400-2.800 2.800zM16.300 6.300l2.800-2.800 1.400 1.400-2.800 2.800z':'M20.500 14.300A8.800 8.800 0 019.700 3.500 9 9 0 1020.500 14.300z'}"/></svg><span>${d?'Light mode':'Dark mode'}</span>`;$('look').ariaLabel=`Switch to ${d?'light':'dark'} mode`}
 let picked=''
