@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Glass dashboard</title>
-<meta name="claude:search" content="A personal dashboard in a clean Apple style. Home and Calendar show the viewer's own Google Calendar, with day, week and month views where events can be added, changed and deleted. Goals is a year grid of daily progress, like a contribution graph. Health shows Apple Watch rings, sleep, heart rate and steps. Finance shows what is left to spend, savings and bills. School shows Canvas assignments week by week, with a progress ring and a to-do list. Home also has a Claude-written plan and the next seven days, and Work has upcoming interviews, application counts and a Gmail summary. White page, gray and black rounded cards, floating glass sidebar. Also known as a life dashboard or planner.">
+<meta name="claude:search" content="A personal dashboard in a clean Apple style. Home and Calendar show the viewer's own Google Calendar, with day, week and month views where events can be added, changed and deleted. Goals is a year grid of daily progress, like a contribution graph. Health shows Apple Watch rings, sleep, heart rate and steps. Finance reads the viewer's own linked bank accounts and shows what is left to spend, savings, spending by category, cash flow, subscriptions and bills. School shows Canvas assignments week by week, with a progress ring and a to-do list. Home also has a Claude-written plan and the next seven days, and Work has upcoming interviews, application counts and a Gmail summary. White page, gray and black rounded cards, floating glass sidebar. Also known as a life dashboard or planner.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--ink:#1d1d1f;--soft:#6e6e73;--card:#f5f5f7;--blue:#1e6ef4;--ghost:#1d1d1f1c;--s:0px;--end:150px}
@@ -280,6 +280,7 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
 <main id="p-finance" hidden>
  <header><h1>Finance.</h1><p><b id="fdaily" style="font-weight:600"></b><span id="fdays"></span></p></header>
  <div class="note" id="fnote" role="status" hidden></div>
+ <div class="note" id="fbank" role="status" hidden><span></span><button class="btn quiet">Try again</button></div>
  <div class="bento">
   <section class="a"><div class="bar"><h2 id="fleft-t">You can spend.</h2><button class="btn quiet" id="fedit" disabled>Edit plan</button></div><div class="big" id="fleft">–</div><div class="track" aria-hidden="true"><i id="fused" style="width:0"></i></div><div class="sum" id="fsum"></div></section>
   <section class="c k"><h3>Savings. <span id="fgoal"></span></h3><div class="big" id="fsaved">–</div><div class="track" aria-hidden="true"><i id="fpart" style="width:0"></i></div><div class="sum" id="fput"></div></section>
@@ -639,6 +640,16 @@ function budget(plan,items,now){
 const money=c=>(c/100).toLocaleString([],{style:'currency',currency:'USD',minimumFractionDigits:c%100?2:0,maximumFractionDigits:2}),cents=v=>Math.round(Number(v)*100)||0
 const due=(day,now)=>{const at=m=>new Date(now.getFullYear(),m,Math.min(day,new Date(now.getFullYear(),m+1,0).getDate())),d=at(now.getMonth());return d<day0(now)?at(now.getMonth()+1):d}
 // bank: {accounts:[{name,type:'cash'|'savings'|'card'|'other',amount}],moves:[{name,cat,date,kind:'in'|'out'|'move',amount}]}, whole cents, what is owed is negative
+// readBank turns the Plaid tools' answers into that shape. Plaid signs spending positive and card or loan balances positive when owed.
+function readBank(accts,txns){
+ const c=v=>typeof v=='number'&&isFinite(v)?Math.round(v*100):null,usd=x=>!x.currency||x.currency=='USD',up=v=>String(v||'').toUpperCase().replace(/[^A-Z]+/g,'_'),say=v=>{v=up(v).replace(/^_|_$/g,'').replaceAll('_',' ').toLowerCase();return v?v[0].toUpperCase()+v.slice(1):'Other'}
+ const accounts=accts.filter(usd).map(x=>{const owed=/credit|loan/i.test(x.type),v=c(x.balances?.current)??(owed?null:c(x.balances?.available))
+  return{name:String(x.name||x.official_name||x.institution_name||'Account'),type:/loan/i.test(x.type)?'loan':owed?'card':/saving|money market|\bcd\b/i.test(x.subtype)?'savings':/depository/i.test(x.type)?'cash':'other',amount:v!==null&&owed?-v:v}})
+ const moves=txns.filter(x=>usd(x)&&c(x.amount)&&/^\d{4}-\d\d-\d\d/.test(x.date)).map(x=>{const a=c(x.amount),cat=up(x.category),detail=up(x.category_detail)
+  // moving money between accounts or paying off a card is not spending; money in counts as a refund only inside a spending category
+  const kind=/^TRANSFER/.test(cat)||/CREDIT_CARD_PAYMENT/.test(detail)?'move':/^INCOME/.test(cat)||a<0&&/^(OTHER|UNCATEGORIZED|LOAN.*|)$/.test(cat)?'in':'out'
+  return{name:String(x.merchant_name||x.description||'Unnamed'),cat:say(cat),detail,date:x.date.slice(0,10),kind,amount:kind=='in'?-a:a}})
+ return{accounts,moves,skipped:accts.some(x=>!usd(x))||txns.some(x=>!usd(x))}}
 // a payment is recurring once it lands in three months running, 25 to 36 days apart, at about the same amount
 function recurring(moves,now){
  const by={},key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,at=s=>{const [y,m,d]=s.split('-');return new Date(y,m-1,d)}
@@ -648,17 +659,17 @@ function recurring(moves,now){
   if(l.length<3||l.some((y,i)=>Math.abs(y.amount-x.amount)>x.amount*.25||i&&(gap(l[i-1],y)<25||gap(l[i-1],y)>36))||(now-at(x.date))/864e5>45)return[]
   const d=at(x.date),day=Math.max(...l.map(y=>+y.date.slice(8))),n=new Date(d.getFullYear(),d.getMonth()+1,1)
   n.setDate(Math.min(day,new Date(n.getFullYear(),n.getMonth()+1,0).getDate()))
-  return[{name:x.name,cat:x.cat,amount:x.amount,next:key(n),bill:/rent|mortgage|utilit|loan|insurance|phone|internet/i.test(x.cat)}]})}
+  return[{name:x.name,cat:x.cat,amount:x.amount,next:key(n),bill:/rent|mortgage|utilit|loan|insurance|phone|internet/i.test(x.cat+' '+x.detail)}]})}
 // the month as the plan sees it: real spending, plus only the bills that have not been paid yet
 function bankItems(bank,typed,now){
  const k=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`,rec=recurring(bank.moves,now),out=bank.moves.filter(x=>x.kind=='out'),like=(a,b)=>{a=a.toLowerCase();b=b.toLowerCase();return a.includes(b)||b.includes(a)}
  const own=typed.filter(x=>x.kind=='bill'&&!rec.some(y=>like(x.name,y.name))),paid=x=>out.some(y=>y.date.startsWith(k)&&like(x.name,y.name))
  return{rec,own,items:[...out.map(x=>({...x,kind:'spend'})),...own.filter(x=>!paid(x)),...rec.filter(x=>x.next<=k+'-31').map(x=>({...x,kind:'bill'}))]}}
 const asDay=s=>{const [y,m,d]=s.split('-');return new Date(y,m-1,d)},fsay=t=>{$('fnote').hidden=!t;$('fnote').textContent=t}
-let bank=null,fmore=false,fdb=null,fplan=null,fitems=null,fedit=null,fkind=''
+let bank=null,bankOn=false,fmore=false,fdb=null,fplan=null,fitems=null,fedit=null,fkind=''
 function drawFinance(){
  const now=new Date(),p={income:0,save:0,start:0,goal:0,...fplan},real=bank&&bankItems(bank,fitems||[],now)
- if(bank)p.start=bank.accounts.reduce((n,x)=>n+(x.type=='savings'?x.amount:0),0)
+ if(bank)p.start=bank.accounts.some(x=>x.type=='savings')?bank.accounts.reduce((n,x)=>n+(x.type=='savings'?x.amount:0),0):p.start+(fitems||[]).reduce((n,x)=>n+(x.kind=='save'?x.amount:0),0)
  const items=real?real.items:fitems||[],b=budget(p,items,now),md=d=>fmt(d,{month:'short',day:'numeric'}),sumRow=(a,v)=>`<p>${a}<b>${money(v)}</b></p>`
  document.querySelectorAll('#p-finance [data-bank]').forEach(x=>x.hidden=!bank);document.querySelectorAll('#p-finance [data-typed]').forEach(x=>x.hidden=!!bank)
  document.querySelectorAll('#fedit,#p-finance [data-new]').forEach(x=>x.disabled=!fitems)
@@ -680,7 +691,7 @@ function drawFinance(){
  if(bank)drawBank(recd,b,now,md,still)
  $('fall').hidden=!bank||fmore||mine.length<=8
  $('flist').innerHTML=bank?mine.slice(0,fmore?undefined:8).map(x=>still(x.name,`${md(asDay(x.date))}, ${x.cat}`,money(x.amount))).join('')||'<p style="color:var(--soft)">No spending this month.</p>':mine.map(x=>row(x,`${md(asDay(x.date))}, ${x.kind=='save'?'savings':'spending'}`,money(x.amount))).join('')||'<p style="color:var(--soft)">Nothing added this month.</p>'
- if(fplan)document.querySelector('#nums [href="#finance"] section').innerHTML=`<div class="big" style="font-size:40px">${money(b.left)}</div><p>Left to spend</p>`}
+ if(fplan)document.querySelector('#nums [href="#finance"] section').innerHTML=`<div class="big" style="font-size:40px">${bankOn&&!bank?'–':money(b.left)}</div><p>Left to spend</p>`}
 function drawBank(rec,b,now,md,still){
  const cats={};for(const x of bank.moves)if(x.kind=='out'&&x.date.startsWith(b.k))cats[x.cat]=(cats[x.cat]||0)+x.amount
  const l=Object.entries(cats).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]),show=l.length>6?[...l.slice(0,5),['Everything else',l.slice(5).reduce((n,x)=>n+x[1],0)]]:l
@@ -691,7 +702,7 @@ function drawBank(rec,b,now,md,still){
  $('fflow').setAttribute('aria-label',months.map(m=>`${m.n}: ${money(m.in)} in, ${money(m.out)} out`).join('. '))
  $('fflow').innerHTML=months.map(m=>`<div title="${esc(m.n)}: ${money(m.in)} in, ${money(m.out)} out"><span><i style="height:${Math.max(0,100*m.in/top)}%"></i><i style="height:${Math.max(0,100*m.out/top)}%"></i></span>${esc(m.n)}</div>`).join('')
  $('fnetw').textContent=`${money(bank.accounts.reduce((n,x)=>n+x.amount,0))} in total.`
- $('faccts').innerHTML=bank.accounts.map(x=>still(x.name,{cash:'Checking',savings:'Savings',card:'Credit card, owed'}[x.type]||'Other',money(x.amount))).join('')
+ $('faccts').innerHTML=bank.accounts.map(x=>still(x.name,{cash:'Checking',savings:'Savings',card:'Credit card, owed',loan:'Loan, owed'}[x.type]||'Other',x.amount===null?'–':money(x.amount))).join('')
  const subs=rec.filter(x=>!x.bill).sort((x,y)=>x.d-y.d);$('fsubs-t').textContent=subs.length?`${money(subs.reduce((n,x)=>n+x.amount,0))} a month.`:''
  $('fsubs').innerHTML=subs.map(x=>still(x.name,'Next '+md(x.d),money(x.amount))).join('')||'<p style="color:var(--soft)">None found.</p>'}
 // a dialog stays open until its change is stored, so a failed save loses nothing
@@ -725,6 +736,33 @@ async function loadFinance(){
   if(fitems||all.length)fitems=all.filter(x=>x.id!='plan')
   drawFinance();drawWeek()},()=>{clearTimeout(slow);fsay('Your finances could not be loaded. Reopen the page to try again.')})}
 drawFinance();loadFinance()
+// the bank is read each time and kept only in memory: never saved to db, the page or Claude's brief
+const banks=['Personal Finance','Plaid'];let bbank=false,bankAt=0
+try{bankOn=localStorage.bank=='1'}catch{}
+const bsay=(t,again)=>{$('fbank').hidden=!t;$('fbank').firstElementChild.textContent=t;$('fbank').lastElementChild.hidden=!again}
+async function loadBank(refresh){
+ if(bbank||!mcp||!refresh&&Date.now()-bankAt<6e5)return
+ bbank=true;if(!bank)bsay('Reading your accounts. Claude may ask you to allow this first.')
+ try{
+  const ask=async(tool,input)=>{for(;;)try{return(await mcp.callTool(banks[0],tool,input,{cache:{staleTime:3e5,refresh:!!refresh}})).payload||{}}catch(e){if(banks.length<2||!/^server_not_(connected|found)$/.test(e?.code))throw e;banks.shift()}}
+  const a=await ask('list_accounts',{});if(!Array.isArray(a.accounts))throw{code:'shape'}
+  const now=new Date(),start=gkey(new Date(now.getFullYear(),now.getMonth()-5,1)),txns=[];let more=true
+  // shortcut: 30 pages is 3,000 transactions in six months, use by_month totals if someone passes that
+  for(let i=0;more&&i<30;i++){
+   const t=await ask('search_transactions',{start_date:start,end_date:gkey(now),direction:'any',limit:100,offset:txns.length});if(!Array.isArray(t.transactions))throw{code:'shape'}
+   txns.push(...t.transactions);more=t.has_more&&t.transactions.length>0}
+  bank=readBank(a.accounts,[...new Map(txns.map((x,i)=>[x.transaction_id||i,x])).values()]);bankAt=Date.now();bankOn=true;try{localStorage.bank='1'}catch{}
+  const stale=(a.institutions||[]).some(x=>/error|login|auth|expired|disconnect|attention|broken/i.test(x.status))
+  bsay([!bank.accounts.length&&'No linked accounts were found.',more&&'Only the latest 3,000 transactions are shown.',bank.skipped&&'Accounts in other currencies are left out.',stale&&'One of your banks may need attention in Personal Finance.'].filter(Boolean).join(' '))
+ }catch(e){
+  bankAt=Date.now() // waits for Try again, or ten minutes, instead of asking on every visit
+  const c=e?.code,denied=/^(needs_reauth|server_not_connected|server_not_found|blocked_by_policy|approval_required|not_in_manifest|consent_required|not_granted|capability_disabled|held_export)$/.test(c);if(denied)bank=null
+  const gone='Your linked accounts could not be found. Check Personal Finance in Claude.',allow='Allow this page to read your accounts to see your real numbers.'
+  bsay(({needs_reauth:'Your bank link needs you to sign in again in Claude, under Personal Finance.',server_not_connected:gone,server_not_found:gone,selection_required:'Claude needs you to choose which finance connection to use.',approval_required:allow,not_in_manifest:'This page is not allowed to read your accounts.',consent_required:allow,blocked_by_policy:'Claude does not let this page read your accounts.',rate_limited:'Your accounts were read too often. Try again in a few minutes.',shape:'Your bank data came back in a form this page does not know.'}[c]||'Your accounts could not be read.')+(bank?' Showing the last numbers.':' Showing what you typed in.'),true)
+ }finally{bbank=false;drawFinance()}}
+const openBank=()=>{if((location.hash=='#finance'||bankOn)&&!document.hidden)loadBank()}
+$('fbank').lastElementChild.onclick=()=>loadBank(true)
+addEventListener('hashchange',openBank);addEventListener('visibilitychange',openBank)
 
 // school: assignments come from the Canvas feed that Google Calendar subscribes to. The feed does not say what is
 // handed in, so school/<id> holds one task added here, or one tick on a Canvas item.
@@ -1034,7 +1072,7 @@ const tick=()=>{const n=new Date(),h=n.getHours()
 tick();setInterval(tick,1000);drawHome();drawMonth();note('Connecting to your calendar…')
 setInterval(()=>{if(mcp&&!document.hidden)load()},600000)
 addEventListener('visibilitychange',()=>{if(mcp&&!document.hidden&&Date.now()-at>300000)load()})
-Promise.resolve(window.claude?.use?.('mcp')).catch(()=>null).then(m=>{mcp=m||null;load();openHealth();openWork()})
+Promise.resolve(window.claude?.use?.('mcp')).catch(()=>null).then(m=>{mcp=m||null;load();openHealth();openWork();if(mcp)openBank();else if(location.hash=='#finance')bsay('Open this page in Claude, signed in, to see your accounts.')})
 }
 </script>
 </body></html>
