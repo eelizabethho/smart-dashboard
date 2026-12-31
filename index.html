@@ -151,6 +151,7 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-o
 .ends{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;margin-top:-10px}
 .todo.hw{background:none;border-radius:0;border-top:1px solid var(--line);margin:0;padding:0}.todo.hw .tk{width:44px;height:50px;margin-right:4px}.todo.hw .nm{display:flex;align-items:center;gap:14px;min-height:50px;padding:6px 0}.todo.hw time{flex:none;width:52px;color:var(--soft);font-size:15px}.todo.hw.now time{color:var(--link);font-weight:600}.todo.hw b{font-weight:500}.todo.hw.now b{font-weight:600}.todo.hw .off{color:var(--soft)}.todo.hw div.nm:hover b{color:inherit}
 .hm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:380px;width:100%;margin:0 auto;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}.hm span{color:var(--soft);font-size:13px}.hm i{font-style:normal;aspect-ratio:1;display:grid;place-items:center;border-radius:50%}.hm .plan{box-shadow:inset 0 0 0 1.5px var(--pale)}.hm .did{background:var(--blue);color:#fff}.hm .now{font-weight:700}.hm i:not(.did).now{color:var(--link)}
+#hstart p{margin-bottom:14px}.arrows button:disabled{opacity:.4;cursor:default}
 .hkey{display:flex;gap:18px;color:var(--soft);font-size:14px}.hkey span{display:flex;align-items:center;gap:7px}.hkey i{width:12px;height:12px;border-radius:50%;background:var(--blue)}.hkey i.plan{background:none;box-shadow:inset 0 0 0 1.5px var(--pale)}
 #hlog{display:grid;gap:12px}#hlog section{padding:24px;gap:14px}#hlog .big{font-size:44px}#hlog .big span{font-size:18px;color:var(--soft);letter-spacing:-.01em}#hlog .bar{margin-top:auto}#hlog .track{height:10px;margin:0}#hlog .spark{margin:0}#hlog .plus{background:var(--blue);color:#fff}
 @media(min-width:620px){#hlog{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1000px){#hlog{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -299,7 +300,7 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
  <header><h1>Health</h1><p><b id="hcount" style="font-weight:600"></b><span id="hcount2"></span></p></header>
  <div class="hnote" id="hsay" role="status" hidden></div>
  <div class="duo">
-  <section><div class="bar"><h2>This week <span id="hplan-t"></span></h2></div><div id="hweek"></div><div id="hstart" hidden style="display:grid;gap:14px"><p class="sub">General advice for adults is 150 minutes of moderate activity and two strength days a week. You can change any day.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="huse">Use this plan</button><button class="btn quiet" id="hown">Write my own</button></div></div></section>
+  <section><div class="bar"><h2>This week <span id="hplan-t"></span></h2></div><div id="hweek"></div><div id="hstart" hidden><p class="sub">General advice for adults is 150 minutes of moderate activity and two strength days a week. You can change any day.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="huse">Use this plan</button><button class="btn quiet" id="hown">Write my own</button></div></div></section>
   <section><h2 id="hmonth-t"></h2><div class="hm" id="hmonth" role="img"></div><div class="hkey" aria-hidden="true"><span><i></i>Done</span><span><i class="plan"></i>Planned</span></div></section>
  </div>
  <div class="head" style="margin:36px 0 16px;flex-wrap:wrap"><h2 id="hlday" aria-live="polite"></h2><div class="tools"><button class="btn quiet" id="hgoals" disabled>Set goals</button><div class="arrows"><button id="hprev" aria-label="Previous day"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hnext" aria-label="Next day"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
@@ -873,9 +874,9 @@ function doPost(e) {
 }
 `
 let hdays={},hturn=0
-// a line through [time, value] pairs, spaced by date
-const trend=p=>{if(p.length<2)return'';const v=p.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),a=p[0][0],w=p.at(-1)[0]-a
- return line('#1e6ef4',p.map(([t,y])=>`${((t-a)/w*100).toFixed(1)} ${(32-(hi>lo?(y-lo)/(hi-lo):.5)*27).toFixed(1)}`).join(' '))}
+// a line through [time, value] pairs with its first and last date; a change smaller than least does not fill the height
+const trend=(p,least=1)=>{if(p.length<2)return'';const v=p.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),h=Math.max(least,hi-lo),mid=(lo+hi)/2,a=p[0][0],w=p.at(-1)[0]-a,md=t=>esc(fmt(new Date(t),{month:'short',day:'numeric'}))
+ return line('#1e6ef4',p.map(([t,y])=>`${((t-a)/w*100).toFixed(1)} ${(18.5-(y-mid)/h*27).toFixed(1)}`).join(' '))+`<div class="ends" style="margin-top:8px"><span>${md(a)}</span><span>${md(p.at(-1)[0])}</span></div>`}
 const key=d=>local(d).slice(0,10),drive=async(tool,input,refresh)=>mcp.callTool('Google Drive',tool,input,{cache:{staleTime:300000,refresh}})
 function readHealth(csv){ // rows of name,time sent,"date=value;date=value"
  const out={},at=[],put=(k,n,v)=>{if(/^\d{4}-\d\d-\d\d$/.test(k)&&Number.isFinite(v))(out[k]??={})[n]=v}
@@ -899,7 +900,7 @@ function drawHealth(){
  const act=days.findLast(d=>Object.keys(goal).some(n=>get(d,n)!=null)),st=last('steps'),walked=days.filter(d=>get(d,'steps')!=null)
  const rings=[['energy','Move','kcal','var(--blue)',100],['exercise','Exercise','min','var(--deep)',82],['stand','Stand','hr','var(--pale)',64]].map(([n,t,u,c,r])=>({t,u,c,r,g:goal[n],v:act&&get(act,n)}))
  $('hcards').innerHTML=`<section><h2>Activity <span>${esc(name(act))}</span></h2><div class="rings"><svg viewBox="0 0 220 220" aria-hidden="true">${rings.map(({v,g,c,r})=>{const l=2*Math.PI*r,f=g?Math.min((v||0)/g,1):0;return`<circle cx="110" cy="110" r="${r}" stroke="var(--ghost)"/>${f?`<circle cx="110" cy="110" r="${r}" stroke="${c}" stroke-dasharray="${l*f} ${l}"/>`:''}`}).join('')}</svg><dl>${rings.map(({t,u,c,g,v})=>`<div><dt><i style="background:${c}"></i>${t}</dt><dd>${num(v)} <span>${g?`of ${esc(g)} `:''}${u}</span></dd></div>`).join('')}</dl></div></section>
-<section><h2>Steps <span>${esc(name(st))}</span></h2><div class="big">${num(st&&get(st,'steps'))}</div><div style="margin-top:auto">${trend(walked.map(d=>[+day0(d),get(d,'steps')]))}${walked.length>1?`<div class="ends" style="margin-top:8px"><span>${esc(fmt(walked[0],{month:'short',day:'numeric'}))}</span><span>${esc(fmt(walked.at(-1),{month:'short',day:'numeric'}))}</span></div>`:''}</div></section>`}
+<section><h2>Steps <span>${esc(name(st))}</span></h2><div class="big">${num(st&&get(st,'steps'))}</div><div style="margin-top:auto">${trend(walked.map(d=>[+day0(d),get(d,'steps')]))}</div></section>`}
 const hnote=(t,btn)=>{$('hnote').innerHTML=`<span>${esc(t)}</span>${btn?`<button class="btn quiet">${btn}</button>`:''}`;const b=$('hnote').querySelector('button');if(b)b.onclick=()=>loadHealth(true)}
 async function loadHealth(refresh){
  if(!mcp)return hnote('Open this page in Claude to see your health data.')
@@ -920,7 +921,7 @@ const openHealth=()=>{if(location.hash=='#health'&&!document.hidden)loadHealth()
 addEventListener('hashchange',openHealth);addEventListener('visibilitychange',openHealth);setInterval(openHealth,3600000)
 // health log: health/plan is the week that repeats, health/goals the targets, and health/2026-12-31 what was logged that day
 let hdb=null,hlog={},hsaw=null,hready=false,hsel=day0(new Date()),hbusy=0,hq=Promise.resolve(),hdo=null
-const starter=['','Walk, 30 minutes','Strength, 20 minutes','Walk, 30 minutes','Strength, 20 minutes','Walk, 30 minutes','Walk or sport, 60 minutes']
+const starter=['','Brisk walk, 45 minutes','Strength, 20 minutes','','Brisk walk, 45 minutes','Strength, 20 minutes','Walk or sport, 60 minutes']
 // plan:start
 // The days of this week and month. A finished day keeps the workout it was done with, even if the plan changes later.
 function hdaysOf(log,plan,now){
@@ -931,11 +932,11 @@ const hsay=t=>{$('hsay').hidden=!t;$('hsay').textContent=t}
 function drawLog(){
  const now=day0(new Date()),f=document.activeElement?.id,own=hlog.plan?.days,{week,month}=hdaysOf(hlog,own||(hready?starter:[]),now),did=week.filter(x=>x.done).length,due=week.filter(x=>x.text).length
  $('hcount').textContent=own?`${did} of ${plural(due,'workout')}`:'';$('hcount2').textContent=own?'This week':''
- $('hplan-t').textContent=!hready?'':own?'Repeats weekly':'Suggested';$('hstart').style.display=hready&&!own?'grid':'none'
+ $('hplan-t').textContent=!hready?'':own?'Repeats weekly':'Suggested';$('hstart').hidden=!hready||!!own
  $('hweek').innerHTML=!hready?'<p class="sub">Your plan will appear here</p>':week.map((x,i)=>{const day=esc(fmt(x.d,{weekday:'long'})),t=`<time>${x.now?'Today':esc(fmt(x.d,{weekday:'short'}))}</time><b class="${x.text?'':'off'}">${esc(x.text||'Rest')}</b>`
   return`<div class="todo hw ${x.now?'now':''}">${own?`${x.text&&!x.next?`<button class="tk" id="hd-${i}" data-done="${i}" aria-pressed="${!!x.done}" aria-label="${day} done: ${esc(x.text)}"></button>`:'<span style="width:48px;flex:none"></span>'}<button class="nm" id="hp-${i}" data-plan="${i}" aria-label="Change ${day}: ${esc(x.text||'Rest')}">${t}</button>`:`<div class="nm">${t}</div>`}</div>`}).join('')
  const n=month.filter(x=>x.done).length,left=own?month.filter(x=>x.planned).length:0
- $('hmonth-t').innerHTML=`${esc(fmt(now,{month:'long'}))} <span>${hready?plural(n,'workout')+' done':''}</span>`
+ $('hmonth-t').innerHTML=`${esc(fmt(now,{month:'long'}))} <span>${hready?plural(n,'workout'):''}</span>`
  $('hmonth').ariaLabel=`${plural(n,'workout')} done and ${left} planned this month`
  $('hmonth').innerHTML=week.map(x=>`<span>${esc(fmt(x.d,{weekday:'narrow'}))}</span>`).join('')+month.map((x,i)=>`<i class="${x.done?'did':own&&x.planned?'plan':''} ${x.now?'now':''}"${i?'':` style="grid-column:${x.d.getDay()+1}"`} title="${esc(fmt(x.d,{month:'short',day:'numeric'})+(x.done||own&&x.planned?': '+x.text:''))}">${i+1}</i>`).join('')
  const k=key(hsel),day=hlog[k]||{},g=hlog.goals||{},upto=Object.keys(hlog).filter(x=>/^\d{4}-/.test(x)&&x<=k).sort(),had=n=>upto.filter(x=>hlog[x][n]!=null).map(x=>[+new Date(x+'T00:00'),hlog[x][n]]),lbs=had('weight').slice(-30),lb=lbs.at(-1),nights=had('sleep').filter(x=>x[0]>+add(hsel,-7)),off=hready?'':'disabled'
@@ -943,7 +944,7 @@ function drawLog(){
  const of=(v,goal,unit)=>`<div class="big">${v==null?'–':esc(v)} <span>${goal?`of ${esc(goal)} `:''}${unit}</span></div>`,bar=(v,goal)=>goal?`<div class="track" aria-hidden="true"><i style="width:${Math.min(100,100*(v||0)/goal)}%"></i></div>`:''
  $('hlog').innerHTML=`<section><h3>Water</h3>${of(day.water||0,g.water,(g.water||day.water||0)==1?'cup':'cups')}${bar(day.water,g.water)}<div class="bar"><div class="arrows"><button id="hw-m" data-water="-1" aria-label="Remove one cup" ${day.water?off:'disabled'}><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="plus" id="hw-p" data-water="1" aria-label="Add one cup" ${off}><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div></div></section>
 <section><h3>Sleep</h3>${of(day.sleep,g.sleep,'hours')}${bar(day.sleep,g.sleep)}<p class="sub">${nights.length>1?`Average ${+(nights.reduce((n,x)=>n+x[1],0)/nights.length).toFixed(1)} over ${nights.length} nights`:''}</p><div class="bar"><button class="btn quiet" id="hl-sleep" data-log="sleep" ${off}>${day.sleep==null?'Add hours':'Change'}</button></div></section>
-<section><h3>Weight</h3>${of(lb?.[1],0,'lb')}<p class="sub">${[lb&&lb[0]!=+hsel?'From '+esc(fmt(new Date(lb[0]),{month:'short',day:'numeric'})):'',g.weight?`Goal ${esc(g.weight)} lb`:''].filter(Boolean).join(' · ')}</p>${trend(lbs)}<div class="bar"><button class="btn quiet" id="hl-weight" data-log="weight" ${off}>${day.weight==null?'Add weight':'Change'}</button></div></section>
+<section><h3>Weight</h3>${of(lb?.[1],0,'lb')}<p class="sub">${[lb&&lb[0]!=+hsel?'From '+esc(fmt(new Date(lb[0]),{month:'short',day:'numeric'})):'',g.weight?`Goal ${esc(g.weight)} lb`:''].filter(Boolean).join(' · ')}</p><div>${trend(lbs,10)}</div><div class="bar"><button class="btn quiet" id="hl-weight" data-log="weight" ${off}>${day.weight==null?'Add weight':'Change'}</button></div></section>
 <section><h3>Food</h3><div>${(day.food||[]).map(x=>`<button class="row" id="he-${esc(x.id)}" data-food="${esc(x.id)}"><b>${esc(x.text)}</b></button>`).join('')||'<p class="sub">Nothing added yet</p>'}</div><div class="bar"><button class="btn quiet" id="hl-food" data-food="" ${off}>Add food</button></div></section>`
  drawHealth()
  if(f&&$(f)!=document.activeElement)$(f)?.focus({preventScroll:true})}
@@ -967,7 +968,7 @@ $('hweek').onclick=e=>{const b=e.target.closest('button');if(!b)return
  if(b.dataset.done)return hput(key(x.d),()=>({done:x.done?'':x.text}))
  hask(`Every ${day}`,[['text','Workout, or empty for a rest day',hlog.plan.days[i],'maxlength="80"']],v=>hwrite('plan',o=>({days:(o.days||hlog.plan.days).map((t,n)=>n==i?v.text.trim():t)})))}
 $('hprev').onclick=()=>{hsel=add(hsel,-1);drawLog()};$('hnext').onclick=()=>{hsel=add(hsel,1);drawLog()}
-$('hgoals').onclick=()=>{const g=hlog.goals||{};hask('Your goals',[['water','Water, cups a day',g.water,number(40,1)],['sleep','Sleep, hours a night',g.sleep,number(24,.5)],['weight','Weight, pounds',g.weight,number(1500,.1)],['move','Move, kcal a day, as in the Fitness app',g.move,number(5000,1)]],v=>hwrite('goals',()=>Object.fromEntries(Object.entries(v).map(([n,x])=>[n,amount(x)]))))}
+$('hgoals').onclick=()=>{const g=hlog.goals||{};hask('Your goals',[['water','Water, cups a day',g.water,number(40,1)],['sleep','Sleep, hours a night',g.sleep,number(24,.5)],['weight','Weight, pounds, or empty for no goal',g.weight,number(1500,.1)],['move','Move, kcal a day, as in the Fitness app',g.move,number(5000,1)]],v=>hwrite('goals',()=>Object.fromEntries(Object.entries(v).map(([n,x])=>[n,amount(x)]))))}
 $('hlog').onclick=e=>{const b=e.target.closest('button');if(!b)return
  const k=key(hsel),{water,log:n,food}=b.dataset,day=hlog[k]||{}
  if(water)return hput(k,o=>({water:Math.min(40,Math.max(0,(o.water||0)+ +water))}))
