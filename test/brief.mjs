@@ -9,6 +9,7 @@ assert.deepEqual(b.have,[{text:'Join call',why:'3 PM',from:'Calendar',url:'#cale
 assert.equal(b.attention[0].url,'https://mail.google.com/x','links never come from the answer')
 assert.deepEqual([b.mail,b.jobs,b.should],['',[],[]],'wrong types become empty')
 assert.deepEqual(readBrief(null,src).have,[])
+assert.deepEqual(readBrief({due:[{date:'2027-01-03',text:'Assessment',src:'e1'},{date:'soon',text:'Vague',src:'e1'},{date:'2027-01-03',text:'Invented',src:'e9'}]},src).due.map(d=>d.text),['Assessment'],'deadlines need a date and a real source')
 const readTracker=new Function(html.match(/const stage=[\s\S]*?\n(?=const whyIn)/)[0]+'return readTracker')()
 const rows=['📤 Applied','Applied','💻 OA / Assessment','🗣️ Interviewing','🎉 Offer','❌ Rejected','👻 Ghosted','Role closed','📝 Applying'].map(s=>['Nov 9, 2026','Acme','Intern',s])
 assert.deepEqual(readTracker([['Job Tracker'],[],['Date Applied','Company','Role','Status'],...rows]).map(j=>j.s),['Waiting','Waiting','In progress','In progress','Offer','Rejected','Closed','Closed'])
