@@ -8,6 +8,7 @@ const b=readBrief({have:[{text:'Join call',why:'3 PM',src:'c1'},{text:'Invented'
 assert.deepEqual(b.have,[{text:'Join call',why:'3 PM',from:'Calendar',url:'#calendar'}],'items need a real source and text')
 assert.equal(b.attention[0].url,'https://mail.google.com/x','links never come from the answer')
 assert.deepEqual([b.today,b.should],['',[]],'wrong types become empty')
+assert.deepEqual(readBrief({have:['It is due Friday.','Call at 3 p.m.','Sign it. Then reply.'].map(why=>({text:'x',why,src:'e1'}))},src).have.map(i=>i.why),['It is due Friday','Call at 3 p.m.','Sign it. Then reply.'],'tile text drops its closing period')
 assert.deepEqual(readBrief(null,src).have,[])
 assert.deepEqual(readBrief({due:[{date:'2027-01-03',text:'Assessment',src:'e1'},{date:'soon',text:'Vague',src:'e1'},{date:'2027-01-03',text:'Invented',src:'e9'}]},src).due.map(d=>d.text),['Assessment'],'deadlines need a date and a real source')
 const readTracker=new Function(html.match(/const stage=[\s\S]*?\n(?=const whyIn)/)[0]+'return readTracker')()
