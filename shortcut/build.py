@@ -47,7 +47,7 @@ def item(prop, date=None):
     return {"Type": "Variable", "VariableName": "Repeat Item", "Aggrandizements": a}
 
 
-url = add("gettext", WFTextActionText="")
+url = add("url", WFURLActionURL="")  # not a Text action: Shortcuts crashes when it previews a URL in one
 for name, label, unit, by_day in TYPES:
     extra = {"WFHKSampleFilteringUnit": unit} if unit else {}
     if by_day:
@@ -67,7 +67,7 @@ for name, label, unit, by_day in TYPES:
     add("gettext", WFTextActionText=line)
     end = add("repeat.each", GroupingIdentifier=group, WFControlFlowMode=2)
     joined = add("text.combine", text=attach(out(end, "Repeat Results")), WFTextSeparator="Custom", WFTextCustomSeparator=";")
-    add("downloadurl", WFURL=text(O, out(url, "Text")), WFHTTPMethod="POST", WFHTTPBodyType="JSON", ShowHeaders=False,
+    add("downloadurl", WFURL=text(O, out(url, "URL")), WFHTTPMethod="POST", WFHTTPBodyType="JSON", ShowHeaders=False,
         WFJSONValues={"WFSerializationType": "WFDictionaryFieldValue", "Value": {"WFDictionaryFieldValueItems": [
             {"WFItemType": 0, "WFKey": text("name"), "WFValue": text(name)},
             {"WFItemType": 0, "WFKey": text("data"), "WFValue": text(O, out(joined, "Combined Text"))}]}})
@@ -76,7 +76,7 @@ with open(sys.argv[1], "wb") as f:
     plistlib.dump({
         "WFWorkflowMinimumClientVersion": 900, "WFWorkflowMinimumClientVersionString": "900", "WFWorkflowClientVersion": "5206.0.6.502",
         "WFWorkflowIcon": {"WFWorkflowIconStartColor": 463140863, "WFWorkflowIconGlyphNumber": 59511},
-        "WFWorkflowImportQuestions": [{"Category": "Parameter", "ActionIndex": 0, "ParameterKey": "WFTextActionText",
+        "WFWorkflowImportQuestions": [{"Category": "Parameter", "ActionIndex": 0, "ParameterKey": "WFURLActionURL",
                                        "Text": "Paste your Web app URL from Google", "DefaultValue": ""}],
         "WFWorkflowInputContentItemClasses": [], "WFWorkflowOutputContentItemClasses": [], "WFWorkflowTypes": [],
         "WFWorkflowActions": actions}, f, fmt=plistlib.FMT_BINARY)
