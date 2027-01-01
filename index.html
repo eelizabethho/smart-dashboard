@@ -166,8 +166,8 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-o
 @media(max-width:619px){.day0{padding:20px;gap:8px 20px}.day0>div:nth-child(2){display:contents}#gweek{grid-column:1/-1;margin-top:8px}.now0 .ring{width:112px;margin:-8px}.now0 .big{font-size:30px}.now0 .big span{font-size:17px}.gt .big{font-size:34px}.gt{padding:18px;min-height:190px}.tiles.three{grid-template-columns:minmax(0,1fr)}.tiles.three .gt{min-height:0}}
 .sheet{border:0;border-radius:28px;padding:28px;width:min(420px,calc(100vw - 32px));color:var(--ink);box-shadow:0 30px 80px #0000004d}.sheet::backdrop{background:#0000004d}
 .sheet form,.fields:not([hidden]){display:grid;gap:14px}
-.cbill{display:grid;gap:4px;justify-items:start;text-align:left;background:var(--hover);border-radius:16px;padding:16px;font-size:15px}.cbill>b{font-size:38px;line-height:1.1;letter-spacing:-.03em}.cbill>strong{font-size:17px}.cbill>.btn,.cbill>div{margin-top:8px}.sheet label{display:grid;gap:6px;font-size:14px;font-weight:600}
-.sheet textarea{min-height:120px;padding:10px 12px!important;resize:vertical}.sheet :is(input,select,textarea){font:inherit;font-size:16px;font-weight:400;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;width:100%;background:var(--card);color:var(--ink)}
+.cbill{display:grid;gap:4px;justify-items:start;text-align:left;background:var(--hover);border-radius:16px;padding:16px;font-size:15px}.cbill>b{font-size:38px;line-height:1.1;letter-spacing:-.03em}.cbill>strong{font-size:17px}.cbill>.btn,.cbill>div{margin-top:8px}.cbill .quiet{background:var(--card)}:is(.sheet,#fstart) label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.sheet textarea{min-height:120px;padding:10px 12px!important;resize:vertical}:is(.sheet,#fstart) :is(input,select,textarea){font:inherit;font-size:16px;font-weight:400;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;width:100%;background:var(--card);color:var(--ink)}#fstart input{background:light-dark(#fff,#2c2c2e)}
 .rings{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 32px}
 .rings svg{width:min(240px,100%)}.rings circle{fill:none;stroke-width:13;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
 .rings dl{margin:0;display:grid;gap:14px}.rings dt{color:var(--soft);font-size:15px;display:flex;align-items:center;gap:8px}.rings dt i{width:10px;height:10px;border-radius:50%}
@@ -916,7 +916,7 @@ function drawCards(now){
  // the reason and the way to fix it sit inside the first card that needs them
  let told=!t;const type=n=>`<button class="btn quiet" data-card="${esc(n)}">Type it myself</button>`
  $('fcards').innerHTML=l.sort((x,y)=>x[0]-y[0]).map(([,h,miss])=>{const say=miss!==undefined&&!told;if(say)told=true;return`<div class="cbill">${h}${say?`<p>${esc(t)}</p>`:''}${miss!==undefined?`<div style="display:flex;flex-wrap:wrap;gap:8px">${say?b:''}${type(miss)}</div>`:''}</div>`}).join('')+(told?'':`<div class="cbill"><p>${esc(t)}</p><div style="display:flex;flex-wrap:wrap;gap:8px">${b}${l.length||!fitems?'':type('')}</div></div>`)||'<p style="color:var(--soft)">No credit cards found</p>'
- $('fcards-t').textContent=next?`Next ${fmt(next,{month:'short',day:'numeric'})}`:'';$('fcardnote').hidden=!l.length}
+ $('fcards-t').textContent=next?`Next ${fmt(next,{month:'short',day:'numeric'})}`:'';$('fcardnote').hidden=!l.length||fplan?.mode=='stretch'||!fplan}
 const owing=()=>(fitems||[]).reduce((n,x)=>n+(x.kind=='owe'?x.amount:0),0)
 // no weekly amount is shown until the card bill is known, because it would be too high
 function drawRun(run,parts,owe,stash){
@@ -975,7 +975,7 @@ function fopen(kind,x){
  const ask=x?.kind=='maybe';if(ask)$('fi-t').textContent='Is this yours?'
  $('fi-ok').textContent=ask?'Yes, add it':'Save';$('fi-del').hidden=!x;$('fi-del').textContent=ask?'Not mine':'Delete';$('fitem').querySelector('[role=alert]').textContent='';$('fitem').showModal()}
 $('p-finance').onclick=e=>{const b=e.target.closest('button');if(!b)return
- if(b.dataset.new)fopen(b.dataset.new);else if(b.dataset.plan)openPlan(b.dataset.plan);else if(b.dataset.card){fopen('card');$('fi-name').value=b.dataset.card}else if('ask' in b.dataset)askBank();else if('again' in b.dataset)loadBank(true);else if(b.dataset.seen)openSeen(fseen[b.dataset.seen]);else if(b.dataset.id){const x=fitems.find(i=>i.id==b.dataset.id);if(x.kind=='hide'){b.disabled=true;fdb.doc('finance/'+x.id).delete().catch(()=>{b.disabled=false;fsay('That did not save. Please try again.')})}else fopen(x.kind=='maybe'?'sub':x.kind,x)}else if('no' in b.dataset)b.closest('dialog').close()}
+ if(b.dataset.new)fopen(b.dataset.new);else if(b.dataset.plan)openPlan(b.dataset.plan);else if('card' in b.dataset){fopen('card');$('fi-name').value=b.dataset.card}else if('ask' in b.dataset)askBank();else if('again' in b.dataset)loadBank(true);else if(b.dataset.seen)openSeen(fseen[b.dataset.seen]);else if(b.dataset.id){const x=fitems.find(i=>i.id==b.dataset.id);if(x.kind=='hide'){b.disabled=true;fdb.doc('finance/'+x.id).delete().catch(()=>{b.disabled=false;fsay('That did not save. Please try again.')})}else fopen(x.kind=='maybe'?'sub':x.kind,x)}else if('no' in b.dataset)b.closest('dialog').close()}
 $('fall').onclick=()=>{fmore=true;drawFinance()}
 const formPlan=()=>{
  const v=k=>$('fp-'+k).value,n=k=>cents(v(k)),maybe=k=>v(k)===''?null:n(k),base={...fplan,mode:v('mode'),start:n('start'),goal:n('goal')};delete base.id
