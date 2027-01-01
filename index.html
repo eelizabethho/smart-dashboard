@@ -165,7 +165,8 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-o
 @media(max-width:900px){.tiles:not(.three){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:619px){.day0{padding:20px;gap:8px 20px}.day0>div:nth-child(2){display:contents}#gweek{grid-column:1/-1;margin-top:8px}.now0 .ring{width:112px;margin:-8px}.now0 .big{font-size:30px}.now0 .big span{font-size:17px}.gt .big{font-size:34px}.gt{padding:18px;min-height:190px}.tiles.three{grid-template-columns:minmax(0,1fr)}.tiles.three .gt{min-height:0}}
 .sheet{border:0;border-radius:28px;padding:28px;width:min(420px,calc(100vw - 32px));color:var(--ink);box-shadow:0 30px 80px #0000004d}.sheet::backdrop{background:#0000004d}
-.sheet form,.fields:not([hidden]){display:grid;gap:14px}.sheet label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.sheet form,.fields:not([hidden]){display:grid;gap:14px}
+.cbill{display:grid;gap:4px;justify-items:start;text-align:left;background:var(--hover);border-radius:16px;padding:16px;font-size:15px}.cbill>b{font-size:38px;line-height:1.1;letter-spacing:-.03em}.cbill>strong{font-size:17px}.cbill>.btn,.cbill>div{margin-top:8px}.sheet label{display:grid;gap:6px;font-size:14px;font-weight:600}
 .sheet textarea{min-height:120px;padding:10px 12px!important;resize:vertical}.sheet :is(input,select,textarea){font:inherit;font-size:16px;font-weight:400;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;width:100%;background:var(--card);color:var(--ink)}
 .rings{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 32px}
 .rings svg{width:min(240px,100%)}.rings circle{fill:none;stroke-width:13;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
@@ -388,7 +389,12 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
  <div class="note" id="fnote" role="status" hidden></div>
  <div class="note" id="fbank" role="status" hidden><span></span><button class="btn">Try again</button></div>
  <div class="bento">
-  <section class="two"><div class="bar"><h3 id="fleft-t">You can spend</h3><button class="btn quiet" id="fedit" disabled>Edit plan</button></div><div class="fpie"><div class="hole"><svg viewBox="0 0 200 200" id="fpie" aria-hidden="true"></svg><div><b id="fleft"></b><span id="fleft-s"></span></div></div><div class="leg" id="fsum"></div></div><div id="fkeep" style="display:grid;gap:12px;justify-items:start;font-size:15px;color:var(--soft)"></div></section>
+  <section class="two"><div class="bar"><h3 id="fleft-t">You can spend</h3><button class="btn quiet" id="fedit" disabled>Edit plan</button></div><div class="fpie"><div class="hole"><svg viewBox="0 0 200 200" id="fpie" aria-hidden="true"></svg><div><b id="fleft"></b><span id="fleft-s"></span></div></div><div class="leg" id="fsum"></div></div><form id="fstart" class="fields" hidden><p id="fs-say" style="font-weight:600"></p>
+   <label id="fs-cashl">Money in the bank today<input id="fs-cash" type="number" inputmode="decimal" min="0" max="10000000" step=".01"></label>
+   <label id="fs-cardl">Credit card bill to pay off, or 0 if there is none<input id="fs-card" type="number" inputmode="decimal" min="0" max="10000000" step=".01"></label>
+   <label>Make your money last until<input id="fs-until" type="date" required></label>
+   <div id="fs-see" role="status"></div><p role="alert"></p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn">Use this plan</button><button type="button" class="btn quiet" data-plan="mode">More options</button></div></form><div id="fkeep" style="display:grid;gap:12px;justify-items:start;font-size:15px;color:var(--soft)"></div></section>
+  <section class="two"><div class="bar"><h3>Credit card bills <span id="fcards-t"></span></h3><button class="btn quiet" data-new="card" disabled>Add card</button></div><div id="fcards" style="display:grid;gap:12px"></div><p id="fcardnote" style="color:var(--soft);font-size:14px" hidden>Card payments do not lower what you can spend each month, because the purchases already count</p></section>
   <section class="two"><h3>Spending over time <span id="ftrend-t"></span></h3><div id="ftrend" class="ffill"></div></section>
   <section class="two"><h3>Where it went <span id="fcat-t"></span></h3><div class="cats" id="fcats"></div></section>
   <section class="two"><h3>Money in and out <span id="fnet"></span></h3><div id="fflow" class="ffill"></div></section>
@@ -397,7 +403,7 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
   <section class="two" style="gap:10px"><div class="bar"><h3>Outside your bank</h3><div class="bar" style="gap:8px"><button class="btn quiet" data-new="have" disabled>Add money</button><button class="btn quiet" data-new="owe" disabled>Add debt</button></div></div><div id="fout"></div></section>
   <section class="two" data-bank hidden style="gap:10px"><h3>Accounts <span id="fnetw"></span></h3><div id="faccts"></div></section>
   <section class="two" style="gap:10px"><div class="bar"><h3>Subscriptions <span id="fsubs-t"></span></h3><button class="btn quiet" data-new="sub" disabled>Add</button></div><div id="fsubs"></div><div id="fask" hidden><p style="font-weight:600;margin:14px 0 8px">Possible, please confirm</p><div id="fwait"></div></div><details id="fgone" hidden><summary style="cursor:pointer;color:var(--soft);font-size:15px;min-height:44px;align-content:center">Dismissed</summary><div></div></details></section>
-  <section class="two" style="gap:10px"><div class="bar"><h3>Bills <span id="fbills-t">Monthly</span></h3><div class="bar" style="gap:8px"><button class="btn quiet" data-new="bill" disabled>Add bill</button><button class="btn quiet" data-new="card" disabled>Add card</button></div></div><div id="fcards"></div><div id="fbills"></div><p id="fcardnote" style="color:var(--soft);font-size:14px" hidden>Card payments do not lower what you can spend, because the purchases already count</p></section>
+  <section class="two" style="gap:10px"><div class="bar"><h3>Other bills <span>Rent, phone and the like</span></h3><button class="btn quiet" data-new="bill" disabled>Add bill</button></div><div id="fbills"></div></section>
  </div>
  <section style="margin-top:12px;gap:10px"><div class="bar"><h2>This month</h2><div data-typed style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn quiet" data-new="save" disabled>Add savings</button><button class="btn" data-new="spend" disabled>Add spending</button></div></div><div id="flist"></div><button class="btn quiet" id="fall" style="align-self:start" hidden>Show all</button></section>
  <dialog class="sheet" id="fplan" aria-labelledby="fp-t"><form><h2 id="fp-t">Spending plan</h2>
@@ -811,7 +817,7 @@ function stretch(p,real,now){
  const cash=bank?sum(accts.filter(x=>x.type=='cash'||x.type=='savings'&&p.useSavings),x=>x.amount||0):p.cash==null?null:p.cash-sum(typed.filter(x=>x.kind=='spend'&&x.at>(p.cashAt||0)),x=>x.amount)
  // the whole balance has to be paid sooner or later, so it all comes out first, not only the last statement
  const own=typed.filter(x=>x.kind=='card'),owed=cards.map(x=>{const t=own.find(y=>payee(y,x)),bill=bank.cards.find(y=>y.name==x.name)?.amount;return x.amount===null?t?.amount??bill??null:Math.max(0,-x.amount,bill||0)}),loose=own.filter(x=>!cards.some(y=>payee(x,y)))
- const card=owed.includes(null)?p.card??null:cards.length||loose.length?sum(owed,x=>x)+sum(loose,x=>x.amount)+(cards.length?0:p.card||0):p.card??null
+ const card=owed.includes(null)?p.card??null:cards.length||loose.length?sum(owed,x=>x)+sum(loose,x=>x.amount):p.card??null
  const first=new Date(today.getFullYear(),today.getMonth()+(today.getDate()>1?1:0),1),seen=real?.all||[],out=[]
  const put=(name,d,amount,yearly)=>out.push(...repeats(d,amount,end,yearly).map(x=>({...x,name})))
  for(const x of seen.filter(x=>!x.maybe||typed.some(y=>y.kind=='sub'&&payee(y,x))))put(x.name,asDay(x.next),x.amount)
@@ -848,10 +854,9 @@ function drawFinance(){
  drawTrend(per,spends,month?b.spent+b.left:0,now,md);drawCats(spends.filter(x=>x.date.startsWith(b.k)),b);drawFlow(now)
  const av=n=>`<i aria-hidden="true">${esc((words(n)[0]||'·')[0].toUpperCase())}</i>`,row=(x,sub,v)=>`<button class="row fr" data-id="${esc(x.id)}">${av(x.name)}<span><b>${esc(x.name)}</b><small>${esc(sub)}</small></span><span>${v}</span></button>`
  fseen=[];const still=(a,s,v,l,why,drop)=>{const t=`${av(a)}<span><b>${esc(a)}</b><small>${esc(s)}</small></span><span>${v}</span>`;return l?`<button class="row fr" data-seen="${fseen.push({name:a,l,why,drop})-1}">${t}</button>`:`<div class="row fr">${t}</div>`},recd=(real?.all||[]).map(x=>({...x,d:asDay(x.next)}))
- $('fbills-t').textContent=bank?'Coming up':'Monthly'
- // everything expected next, in date order: cards, bills you typed, and charges that repeat in the bank
- const soonRow=x=>{const late=x.d<day0(now);return still(x.name,`${late?'Was expected':'Expected'} ${md(x.d)}${x.bill?'':', subscription or other repeat'}${late?', not seen yet':''}`,money(x.amount),x.seen,`Predicted, because ${x.seen.length} similar charges came about a month apart. Your bank did not send this as a bill.`,true)}
- $('fbills').innerHTML=[...drawCards(now,md,row,still),...(real?.own||(fitems||[]).filter(x=>x.kind=='bill')).map(x=>{const d=due(x.day,now);return[d,row(x,'Due '+md(d),money(x.amount))]}),...(fitems||[]).filter(x=>x.kind=='year'||x.kind=='sub'&&(x.day||x.from)&&!recd.some(y=>!y.maybe&&payee(x,y))).map(x=>[nextOf(x,now),x]).filter(([d])=>d-now<60*864e5).map(([d,x])=>[d,row(x,`Due ${md(d)}, ${x.kind=='year'?'once a year':'subscription'}${x.note?', '+x.note:''}`,money(x.amount))]),...recd.filter(x=>!x.maybe).map(x=>[x.d,soonRow(x)])].sort((x,y)=>x[0]-y[0]).map(x=>x[1]).join('')||'<p style="color:var(--soft)">No bills yet</p>'
+ drawCards(now)
+ const soonRow=x=>{const late=x.d<day0(now);return still(x.name,`${late?'Was expected':'Expected'} ${md(x.d)}${late?', not seen yet':''}`,money(x.amount),x.seen,`Predicted, because ${x.seen.length} similar charges came about a month apart. Your bank did not send this as a bill.`,true)}
+ $('fbills').innerHTML=[...(real?.own||(fitems||[]).filter(x=>x.kind=='bill')).map(x=>{const d=due(x.day,now);return[d,row(x,'Due '+md(d),money(x.amount))]}),...recd.filter(x=>!x.maybe&&x.bill).map(x=>[x.d,soonRow(x)])].sort((x,y)=>x[0]-y[0]).map(x=>x[1]).join('')||'<p style="color:var(--soft)">No other bills</p>'
  const mineOf=k=>(fitems||[]).filter(x=>x.kind==k),none=t=>`<p style="color:var(--soft)">${t}</p>`,have=add(mineOf('have'),x=>1),owe=add(mineOf('owe'),x=>1),held=bank?add(bank.accounts,x=>1):0
  $('fall-in').textContent=fitems&&(bank||have||owe)?money(held+have-owe):''
  const piles=[...(bank?[['In linked accounts',held]]:[]),['Outside your bank',have],['You owe',-owe]],most=Math.max(1,...piles.map(x=>Math.abs(x[1])))
@@ -859,12 +864,14 @@ function drawFinance(){
  $('fout').innerHTML=[...mineOf('have').map(x=>row(x,x.save?'Savings, added by you':'Added by you',money(x.amount))),...mineOf('owe').map(x=>row(x,'You owe this, pay later',money(-x.amount)))].join('')||none('Add cash, or money you owe someone')
  // a subscription you added stays editable and takes its date from the bank when the bank shows it too
  const subs=mineOf('sub'),wait=mineOf('maybe'),found=recd.filter(x=>!x.bill&&!subs.some(y=>payee(y,x))).sort((x,y)=>x.maybe-y.maybe||x.d-y.d)
- const live=subs.map(x=>{const y=recd.find(y=>payee(x,y)),wait=!y&&x.from&&asDay(x.from)>now;return{...x,y,wait,amount:y?.amount??x.amount}}),long=d=>fmt(d,{month:'short',day:'numeric',...(d.getFullYear()==now.getFullYear()?{}:{year:'numeric'})}),sure=found.filter(x=>!x.maybe)
+ const live=subs.map(x=>{const y=recd.find(y=>payee(x,y)),wait=!y&&x.from&&asDay(x.from)>now;const seen=!y&&!wait&&!x.day&&!x.from&&bank?.moves.filter(m=>m.kind=='out'&&payee(x,m)).sort((a,b)=>b.date.localeCompare(a.date))[0];return{...x,y,wait,amount:y?.amount??x.amount,d:wait?asDay(x.from):y?y.d:x.day||x.from?nextOf(x,now):seen?due(+seen.date.slice(8),now):null}}),long=d=>fmt(d,{month:'short',day:'numeric',...(d.getFullYear()==now.getFullYear()?{}:{year:'numeric'})}),sure=found.filter(x=>!x.maybe)
  $('fsubs-t').textContent=subs.length||sure.length?`${sure.length?'About ':''}${money(add(live,x=>!x.wait)+add(sure,x=>1))} a month`:''
- $('fsubs').innerHTML=live.sort((x,y)=>x.wait-y.wait).map(x=>row(x,(x.wait?`Starts ${long(asDay(x.from))}, not in the total yet`:x.y?`Added by you, price from your bank, next ${md(x.y.d)}`:x.day||x.from?`Added by you, next ${md(nextOf(x,now))}`:'Added by you, monthly')+(x.note?`, ${x.note}`:''),money(x.amount))).join('')+found.map(x=>still(x.name,x.maybe?'Possible: same amount two months running, not in the total':`Found in your bank, next ${md(x.d)}`,money(x.amount),x.seen,x.maybe?'Listed because the same amount was charged two months running. It may not be a subscription.':`Listed because ${x.seen.length} similar charges came about a month apart.`,true)).join('')||none(bank?'None found':'Add one, or connect your bank to find them')
+ const day=d=>d<day0(now)?`Was expected ${md(d)}, not seen yet`:`Renews ${long(d)}`,end=new Date(9e14)
+ $('fsubs').innerHTML=[...live.map(x=>[x.d||end,row(x,(x.wait?`Starts ${long(x.d)}, not in the total yet`:x.d?day(x.d)+(x.y?', price from your bank':''):'Renewal date not known, select to add the day')+(x.note?`, ${x.note}`:''),money(x.amount))]),...mineOf('year').map(x=>{const d=nextOf(x,now);return[d,row(x,`Due ${long(d)}, once a year${x.note?`, ${x.note}`:''}`,money(x.amount))]}),...found.map(x=>[x.maybe?end:x.d,still(x.name,x.maybe?'Possible: same amount two months running, not in the total':day(x.d)+', found in your bank',money(x.amount),x.seen,x.maybe?'Listed because the same amount was charged two months running. It may not be a subscription.':`Listed because ${x.seen.length} similar charges came about a month apart.`,true)])].sort((x,y)=>x[0]-y[0]).map(x=>x[1]).join('')||none(bank?'None found':'Add one, or connect your bank to find them')
  const gone=mineOf('hide');$('fgone').hidden=!gone.length;$('fgone').lastElementChild.innerHTML=gone.map(x=>row(x,'Dismissed, still counts as spending when charged','Bring back')).join('')
  $('fask').hidden=!wait.length;$('fwait').innerHTML=wait.map(x=>row(x,x.note||'',x.amount?money(x.amount):'Price?')).join('')
  if(bank)drawBank(still)
+ drawStart()
  $('fall').hidden=!bank||fmore||mine.length<=8
  $('flist').innerHTML=bank?mine.slice(0,fmore?undefined:8).map(x=>still(x.name,`${md(asDay(x.date))}, ${x.cat}${x.pending===true?', pending':''}`,money(x.amount),[x],x.pending===true?'Listed because your bank shows this charge. It is pending, so it can still change or disappear.':'Listed because your bank shows this charge.')).join('')||'<p style="color:var(--soft)">No spending this month</p>':mine.map(x=>row(x,`${md(asDay(x.date))}, ${x.kind=='save'?'savings':'spending'}`,money(x.amount))).join('')||'<p style="color:var(--soft)">Nothing added this month</p>'
 }
@@ -880,28 +887,36 @@ function openSeen({name,l,why,drop}){
  $('fs-no').hidden=!drop||!fdb;$('fs-no').onclick=()=>fsave($('fseen'),()=>fdb.collection('finance').doc().set({kind:'hide',name,amount:l[0].amount,at:Date.now()}))
  $('fseen').querySelector('[role=alert]').textContent='';$('fseen').showModal()}
 // bank due dates win over typed ones; a card payment never counts as spending, because its purchases already do
-function drawCards(now,md,row,still){
- const typed=(fitems||[]).filter(x=>x.kind=='card'),cards=bank?.cards||[],used=new Set(),l=[],why=bank?.cardsWhy,far=new Date(9e14);let lost=0
- for(const x of cards){
-  const t=typed.find(y=>payee(y,x)),n='Pay '+x.name
+function drawCards(now){
+ const typed=(fitems||[]).filter(x=>x.kind=='card'),used=new Set(),l=[],why=bank?.cardsWhy,far=new Date(9e14),full=d=>fmt(d,{month:'long',day:'numeric'})
+ const left=d=>{const n=Math.round((d-day0(now))/864e5);return n<0?'overdue':n?`in ${plural(n,'day')}`:'today'},line=(...a)=>a.filter(Boolean).map(t=>`<span style="color:var(--soft)">${esc(t)}</span>`).join('')
+ const bill=(name,v,d,more)=>`<span style="font-weight:600">${esc(name)}</span><b>${v}</b><strong${d<day0(now)?' style="color:var(--red)"':''}>${d<day0(now)?'Was due':'Pay by'} ${full(d)}, ${left(d)}</strong>${more}`
+ let lost=0,next=null
+ for(const x of bank?.cards||[]){
+  const t=typed.find(y=>payee(y,x)),owed=Math.max(0,-(bank.accounts.find(y=>y.type=='card'&&y.name==x.name)?.amount||0)),all=owed?`You owe ${money(owed)} on this card in total`:''
   if(x.due&&(x.amount!==null||!t)){if(t)used.add(t.id)
-   const paid=x.amount===0&&!x.late;l.push([paid?far:asDay(x.due),still(paid?x.name:n,paid?`Last statement is paid, it was due ${md(asDay(x.due))}`:`${x.late?'Overdue, was due':'Due'} ${md(asDay(x.due))}${x.min?`, minimum ${money(x.min)}`:''}${x.part?', less your last payment':''}${x.amount===null?', your bank did not send the amount':''}`,x.amount===null?'–':money(x.amount))])}
-  else if(!t&&!x.owes&&!why)l.push([far,still(x.name,'Nothing owed on this card',money(0))])
-  else if(!t){lost++;l.push([new Date(0),`<button class="row fr" data-card="${esc(x.name)}"><i aria-hidden="true">!</i><span><b>${esc(n)}</b><small>Due date missing, select to type the date and amount</small></span><span>Add</span></button>`])}}
+   const d=asDay(x.due)
+   if(x.amount===0&&!x.late)l.push([far,`<span style="font-weight:600">${esc(x.name)}</span><b>${money(0)}</b><strong>Nothing to pay now</strong>${line(`Your last statement is paid. It was due ${full(d)}`,all)}`])
+   else{l.push([d,bill(x.name,x.amount===null?'–':money(x.amount),d,line(x.amount===null&&'Your bank did not send the amount',x.min&&`Minimum ${money(x.min)}`,x.part&&'Your last payment is already taken off',all))]);if(!next||d<next)next=d}}
+  else if(!t&&!x.owes&&!why)l.push([far,`<span style="font-weight:600">${esc(x.name)}</span><b>${money(0)}</b><strong>Nothing owed on this card</strong>`])
+  else if(!t){lost++;l.push([new Date(0),`<span style="font-weight:600">${esc(x.name)}</span>${owed?`<b>${money(owed)}</b>`:''}<strong>Due date not known yet</strong>${line(owed&&'This is everything you owe on the card. The bill itself may be lower')}`,x.name])}}
  for(const x of typed)if(!used.has(x.id)){
   // the amount belongs to one bill, so once that due date has passed it needs typing again
   const d=due(x.day,now),old=x.at<+new Date(d.getFullYear(),d.getMonth()-1,Math.min(x.day,new Date(d.getFullYear(),d.getMonth(),0).getDate()))
-  l.push([d,row({...x,name:'Pay '+x.name},`Due ${md(d)}, typed by you${old?', amount is from an earlier bill':''}`,old?'Update':money(x.amount))])}
- const type=' Until then, you can type the date and amount for each card.',said=bank?.cardsSay?` Your bank's message: “${bank.cardsSay}”.`:''
- const [t,b]=!bank?[typed.length?'':'Card due dates need your bank. Connect it, or select Add card to type the date and amount.']
-  :why=='ask'?['This page has not been allowed to read card due dates yet. Select the button and allow Personal Finance.'+type,'<button class="btn" data-ask>Allow card due dates</button>']
-  :why=='refused'?['Claude is still blocking card due dates on this page. Open the Permissions menu for this page in Claude, turn on Personal Finance (it may say Plaid), then try again.'+type,'<button class="btn" data-ask>Try again</button>']
-  :why=='policy'?['Claude does not let this page read card due dates. Type the date and amount for each card instead.']
-  :why?['Card due dates could not be read just now.'+type,'<button class="btn quiet" data-again>Try again</button>']
-  :lost?[`Your bank answered, but it did not send a due date for ${lost==1?'one card':lost+' cards'}.${said} Your card's own app or statement has the date, so type it here.`]:['']
- $('fcards').innerHTML=t?`<div style="background:var(--hover);border-radius:16px;padding:16px;display:grid;gap:12px;justify-items:start;font-size:15px"><p>${esc(t)}</p>${b||''}</div>`:''
- $('fcardnote').hidden=!l.length
- return l}
+  l.push([d,bill(x.name,old?'–':money(x.amount),d,line(old?'Your last bill has passed. Type the new amount':'Typed by you')+`<button class="btn quiet" data-id="${esc(x.id)}">${old?'Update amount':'Change'}</button>`)]);if(!next||d<next)next=d}
+ const said=bank?.cardsSay?` Its message: “${bank.cardsSay}”.`:'',allow=t=>`<button class="btn" data-ask>${t}</button>`
+ const [t,b='']=!bank?[typed.length?'':'Connect your bank to see when each card is due and how much to pay. You can also type it yourself.',mcp?allow('Connect my bank'):'']
+  :why=='ask'?['This page has not been allowed to read card due dates yet. Select the button, then allow Personal Finance.',allow('Allow card due dates')]
+  :why=='refused'?['Claude is still blocking card due dates here. Open the Permissions menu for this page in Claude, turn on Personal Finance (it may say Plaid), then try again.',allow('Try again')]
+  :why=='policy'?['Claude does not let this page read card due dates, so please type them.']
+  :why=='needs_reauth'?['Your bank link needs you to sign in again. Do that in Claude, under Personal Finance, then try again.',allow('Try again')]
+  :why=='tool_error'?[`Your bank connection could not give card due dates.${said} Check the bank link in Claude, under Personal Finance, or type the date from your card's app.`,allow('Try again')]
+  :why?['Card due dates could not be read just now.','<button class="btn" data-again>Try again</button>']
+  :lost?[`Your bank answered, but it did not send a due date.${said} The date is in your card's own app or on its statement.`]:['']
+ // the reason and the way to fix it sit inside the first card that needs them
+ let told=!t;const type=n=>`<button class="btn quiet" data-card="${esc(n)}">Type it myself</button>`
+ $('fcards').innerHTML=l.sort((x,y)=>x[0]-y[0]).map(([,h,miss])=>{const say=miss!==undefined&&!told;if(say)told=true;return`<div class="cbill">${h}${say?`<p>${esc(t)}</p>`:''}${miss!==undefined?`<div style="display:flex;flex-wrap:wrap;gap:8px">${say?b:''}${type(miss)}</div>`:''}</div>`}).join('')+(told?'':`<div class="cbill"><p>${esc(t)}</p><div style="display:flex;flex-wrap:wrap;gap:8px">${b}${l.length||!fitems?'':type('')}</div></div>`)||'<p style="color:var(--soft)">No credit cards found</p>'
+ $('fcards-t').textContent=next?`Next ${fmt(next,{month:'short',day:'numeric'})}`:'';$('fcardnote').hidden=!l.length}
 const owing=()=>(fitems||[]).reduce((n,x)=>n+(x.kind=='owe'?x.amount:0),0)
 // no weekly amount is shown until the card bill is known, because it would be too high
 function drawRun(run,parts,owe,stash){
@@ -971,12 +986,27 @@ function planForm(){
  const v=formPlan();if(mode!='stretch'||!v.until)return $('fp-see').textContent=''
  const now=new Date(),r=stretch(v,bank&&bankItems(bank,fitems||[],now),now)
  $('fp-see').textContent=r.end<day0(now)?'Choose a date that is still ahead':r.cash===null?'Type how much money you have to see a weekly amount':r.card===null?'Enter your card bill to see a weekly amount':r.short>0?`You would be ${money(r.short)} short before then`:`That gives you ${money(r.week)} a week`}
+const yearEnd=()=>{const now=new Date(),end=new Date(now.getFullYear(),12,0);return gkey(now<end?end:new Date(now.getFullYear()+1,12,0))}
+const cardKnown=()=>stretch({until:yearEnd()},bank&&bankItems(bank,fitems||[],new Date()),new Date()).card!==null
+// before there is a plan, the top card asks only for what is missing and shows the weekly amount at once. Nothing is stored until it is accepted
+const startPlan=()=>{const n=k=>$('fs-'+k).value===''?null:cents($('fs-'+k).value);return{mode:'stretch',until:$('fs-until').value,start:0,goal:0,useSavings:false,card:n('card'),pay:0,payFrom:null,...(bank?{}:{cash:n('cash'),cashAt:Date.now()})}}
+function drawStart(){
+ const on=!!fitems&&!fplan;$('fstart').hidden=!on;document.querySelector('#p-finance .fpie').hidden=on;$('fedit').hidden=on;if(!on)return
+ if(!$('fs-until').value)$('fs-until').value=yearEnd()
+ const known=cardKnown(),p=startPlan(),now=new Date();$('fs-cashl').hidden=!!bank;$('fs-cardl').hidden=known
+ const r=p.until?stretch(p,bank&&bankItems(bank,fitems,now),now):{},need=[!bank&&'the money you have',!known&&'your credit card bill'].filter(Boolean)
+ $('fleft-t').textContent='Your spending plan'
+ $('fs-say').textContent=need.length?`Type ${need.join(' and ')} to see what you can spend each week`:'This is worked out from your bank. Keep it, or change the date'
+ $('fs-see').innerHTML=!p.until||r.end<day0(now)?'Choose a date that is still ahead':r.week===undefined?'':r.short>0?`<div class="big">${money(r.short)} short</div><p>Your card, bills and subscriptions come to more than you have</p>`:`<div class="big">${money(r.week)} a week</div><p>After ${money(r.card)} for your card and ${money(r.bills)} for bills and subscriptions</p>`
+ $('fstart').querySelector('.btn').disabled=r.week===undefined}
+$('fstart').oninput=drawStart
+$('fstart').onsubmit=async e=>{e.preventDefault();const b=$('fstart').querySelector('.btn'),err=$('fstart').querySelector('[role=alert]');b.disabled=true;err.textContent='';try{await fdb.doc('finance/plan').set(startPlan())}catch{err.textContent='That did not save. Please try again.'}b.disabled=false}
 function openPlan(at){
- const now=new Date(),may=new Date(now.getFullYear(),5,0),p=fplan||{},put=(k,v)=>$('fp-'+k).value=v==null?'':v/100
+ const p=fplan||{...(fitems?startPlan():{}),mode:'stretch'},put=(k,v)=>$('fp-'+k).value=v==null?'':v/100
  $('fp-mode').value=p.mode||(fplan?'month':'stretch');for(const k of['income','save','start','goal','cash','card','pay'])put(k,p[k]||(/cash|card/.test(k)&&p[k]===0?0:null))
- $('fp-until').value=p.until||gkey(now<may?may:new Date(now.getFullYear()+1,5,0));$('fp-payfrom').value=p.payFrom||'';$('fp-use').checked=!!p.useSavings
+ $('fp-until').value=p.until||yearEnd();$('fp-payfrom').value=p.payFrom||'';$('fp-use').checked=!!p.useSavings
  // the bank fills in what it knows, so only the rest is asked
- const cards=(bank?.accounts||[]).filter(x=>x.type=='card');$('fp-cashl').hidden=!!bank;$('fp-usel').style.display=bank?.accounts.some(x=>x.type=='savings')?'flex':'none';$('fp-cardl').hidden=cards.length>0&&cards.every(x=>x.amount!==null)
+ $('fp-cashl').hidden=!!bank;$('fp-usel').style.display=bank?.accounts.some(x=>x.type=='savings')?'flex':'none';$('fp-cardl').hidden=cardKnown()
  $('fplan').querySelector('[role=alert]').textContent='';planForm();$('fplan').showModal();if(at)$('fp-'+at).focus()}
 $('fedit').onclick=()=>openPlan()
 $('fplan').oninput=planForm
@@ -1012,7 +1042,7 @@ async function loadBank(refresh){
    const t=await ask('search_transactions',{start_date:start,end_date:gkey(now),direction:'any',limit:100,offset:txns.length});if(!Array.isArray(t.transactions))throw{code:'shape'}
    txns.push(...t.transactions);more=t.has_more&&t.transactions.length>0}
   let liabs=[],why='',say=''
-  if(a.accounts.some(x=>/credit/i.test(x.type)))try{const l=await ask('get_liabilities',{});if(!Array.isArray(l.liabilities))throw{code:'shape'};liabs=l.liabilities;say=String((l.institutions||[]).find(x=>x?.data_message)?.data_message||'').slice(0,200)}catch(e){why=/^(not_in_manifest|approval_required|consent_required|not_granted)$/.test(e?.code)?brefused?'refused':'ask':e?.code=='blocked_by_policy'?'policy':'error'}
+  if(a.accounts.some(x=>/credit/i.test(x.type)))try{const l=await ask('get_liabilities',{});if(!Array.isArray(l.liabilities))throw{code:'shape'};liabs=l.liabilities;say=String((l.institutions||[]).find(x=>x?.data_message)?.data_message||'').slice(0,200)}catch(e){why=/^(not_in_manifest|approval_required|consent_required|not_granted)$/.test(e?.code)?brefused?'refused':'ask':e?.code=='blocked_by_policy'?'policy':/^(needs_reauth|tool_error)$/.test(e?.code)?e.code:'error';if(why=='tool_error')say=String(e.message||'').slice(0,200)}
   bank=readBank(a.accounts,[...new Map(txns.map((x,i)=>[x.transaction_id||i,x])).values()],liabs);bank.cardsWhy=why;bank.cardsSay=say;bankAt=Date.now();
   const stale=(a.institutions||[]).some(x=>/error|login|auth|expired|disconnect|attention|broken/i.test(x.status))
   bsay([!bank.accounts.length&&'No linked accounts were found.',more&&'Only the latest 3,000 transactions are shown.',bank.skipped&&'Accounts in other currencies are left out.',stale&&'One of your banks may need attention in Personal Finance.'].filter(Boolean).join(' '))
