@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert'
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8')
-const {readBrief,interviews,plainBrief}=new Function(html.split('// brief:start')[1].split('// brief:end')[0]+'return{readBrief,interviews,plainBrief}')()
+const {readBrief,readFeed,interviews,plainBrief}=new Function(html.split('// brief:start')[1].split('// brief:end')[0]+'return{readBrief,readFeed,interviews,plainBrief}')()
 const src={e1:{from:'Acme',url:'https://mail.google.com/x'},c1:{from:'Calendar',url:'#calendar'}}
 const b=readBrief({attention:[{text:'Join call',why:'3 PM',src:'c1'},{text:'Invented',src:'e9'},{text:'Proto',src:'constructor'},{src:'e1'},null,{text:'Reply',src:'e1',url:'https://evil.example'}],attention2:7,interviews:'no'},src)
 assert.deepEqual(b.attention.slice(0,1),[{text:'Join call',why:'3 PM',from:'Calendar',url:'#calendar'}],'items need a real source and text')
@@ -29,4 +29,8 @@ assert.equal(read[0].text,'It shipped');assert.equal(read[0].url,from[0].url,'li
 const isRead=new Function(html.split('// news:start')[1].split('// news:end')[0]+'return isRead')(),off=[{k:'example.com/a',d:'2027-01-03'}]
 assert.ok(isRead(story('Reworded','2027-01-02','https://www.example.com/a/?ref=x'),off),'a removed story stays gone when it is found again')
 assert.ok(!isRead(story('Later','2027-01-09','https://example.com/a'),off)&&!isRead(story('Other','2027-01-03','https://example.com/b'),off))
+const post=(text,date,url)=>({text,why:'Closes Friday.',kind:'Event',date,url}),li='https://www.linkedin.com/feed/update/1'
+const posts=readFeed({items:[post('Older','2026-12-28',li),post('Newer','2027-01-03','https://evil.example'),post('Stale','2026-12-01',li),post('Future','2027-01-09',li),post('No date',''),null]},now)
+assert.deepEqual(posts.map(p=>[p.text,p.url,p.key]),[['Newer','','li Newer'],['Older',li,'li '+li]],'only recent posts, and only links to LinkedIn')
+assert.equal(posts[0].why,'Closes Friday');assert.deepEqual(readFeed(undefined,now),[])
 console.log('ok')
