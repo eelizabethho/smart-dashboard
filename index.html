@@ -1505,6 +1505,7 @@ document.querySelectorAll('[data-bgo]').forEach(b=>b.onclick=async()=>{if(mcp)aw
 async function loadBrief(){
  const db=await Promise.resolve(window.claude?.use?.('db')).catch(()=>null)
  if(!db)return sayBrief('Open this page in Claude, signed in, to get your plan.')
+ window.claude.use('sample').then(x=>x?.limits()).then(l=>db.doc('brief/newslog').set({at:Date.now(),limits:JSON.stringify(l??null)})).catch(()=>{}) // temporary
  db.doc('brief/news').onSnapshot(s=>{if(!nbusy&&s.exists){news=s.data();drawNews()}if(!s.metadata.fromCache){nready=true;maybeNews()}},()=>nsay('Your saved news could not be loaded'))
  db.doc('brief/done').onSnapshot(s=>{done=s.exists?s.data().list||[]:[];drawBrief()},()=>{done=null})
  db.doc('brief/now').onSnapshot(s=>{if(!bbusy&&s.exists){brief=s.data();drawBrief()}if(!s.metadata.fromCache){bsaved=true;maybeBrief()}},()=>sayBrief('Your saved plan could not be loaded. Select Refresh to write a new one.'))}
