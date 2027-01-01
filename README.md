@@ -1,10 +1,18 @@
+<div align="center">
+
+<img src="docs/icon.png" width="150" alt="App icon: a kitten in a fuzzy blue shark hat">
+
 # Smart Dashboard
 
-One page for the whole day: calendar, goals, work, school, news, health and money. It is a single HTML file with no framework, no dependencies and no build step.
+One page for the whole day: calendar, goals, work, school, news, health and money.
 
-![A tour of the dashboard with sample data, in light and dark mode](docs/demo.gif)
+<img src="docs/demo.gif" alt="The app icon opens the dashboard in its own window, followed by a tour with sample data in light and dark mode">
 
-*Everything shown here is made-up sample data.*
+<sub>Everything shown here is made-up sample data.</sub>
+
+</div>
+
+It is a single HTML file with no framework, no dependencies and no build step.
 
 ## Try it
 
@@ -15,6 +23,16 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Go to <http://localhost:8000/?sample>. You can add events, tick off tasks and edit the budget. Changes last until you reload.
+
+## Use it as a Mac app
+
+The dashboard can sit on the desktop with its own icon. The app is a small bundle whose only job is to open the page in its own Chrome window, without tabs or an address bar:
+
+```bash
+open -na "Google Chrome" --args --app="http://localhost:8000/?sample"
+```
+
+Replace the address with the one where your own copy runs.
 
 ## What it does
 
@@ -53,3 +71,7 @@ for t in test/*.mjs shortcut/test.mjs; do node "$t"; done
 ```
 
 They cover the calendar layout, the budget and subscription logic, the school week, the health plan, and the checks on Claude's answers.
+
+## Credits
+
+<sub>The icon artwork is not mine. The original picture shows the Xiaohongshu (小红书) account number 26278763159, and all rights belong to its artist.</sub>
