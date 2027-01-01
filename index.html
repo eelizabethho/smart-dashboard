@@ -53,11 +53,13 @@ a{color:inherit;text-decoration:none}
 .a .bars{flex:1;height:auto;min-height:220px}
 /* ai news */
 #news{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:20px}
-#news a{display:flex;flex-direction:column;background:var(--card);border-radius:28px;overflow:hidden;color:inherit;text-decoration:none}
-#news svg{display:block;width:100%;aspect-ratio:16/9}#news a>div{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+#news article{position:relative;display:flex;background:var(--card);border-radius:28px;overflow:hidden}#news a{flex:1;min-width:0;display:flex;flex-direction:column;color:inherit;text-decoration:none}
+#news button{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#1d1d1f;box-shadow:0 2px 10px #0003;display:grid;place-items:center;cursor:pointer}#news button:hover{background:#1e6ef4;color:#fff}#news button svg{width:22px;aspect-ratio:1;min-height:0;height:auto}
+#nundo{position:fixed;z-index:3;left:50%;translate:-50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 78px);background:#1d1d1f;color:#fff;border-radius:22px;padding:4px 8px 4px 20px;display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap;box-shadow:0 0 0 1px #ffffff24,0 8px 30px #0005}#nundo[hidden]{display:none}#nundo button{border:0;background:none;font:inherit;font-weight:600;color:#78aaff;min-height:44px;padding:0 12px;cursor:pointer}@media(min-width:760px){#nundo{bottom:26px}}
+#news a svg{display:block;width:100%;aspect-ratio:16/9}#news a>div{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
 #news small{font-size:14px;color:var(--soft)}#news h2{font-size:21px;line-height:1.25;overflow-wrap:anywhere}#news a:hover h2{color:var(--link)}#news p{font-size:16px;line-height:1.45;color:var(--soft)}
 #news .lead{grid-column:1/-1}#news .lead h2{font-size:clamp(26px,3.4vw,40px);line-height:1.12}#news .lead p{font-size:18px}
-@media(min-width:900px){#news .lead{display:grid;grid-template-columns:3fr 2fr}#news .lead svg{height:100%;min-height:340px;aspect-ratio:auto}#news .lead>div{padding:36px;justify-content:center;gap:14px}}
+@media(min-width:900px){#news .lead a{display:grid;grid-template-columns:3fr 2fr}#news .lead a svg{height:100%;min-height:340px;aspect-ratio:auto}#news .lead a>div{padding:36px 68px 36px 36px;justify-content:center;gap:14px}}
 /* home */
 main.more{padding-bottom:40px}
 #p-home{--gap:16px}#p-home header{margin-bottom:16px}#p-home section{gap:12px;margin-bottom:var(--gap)}#p-home h2{font-size:26px}
@@ -234,7 +236,7 @@ div.row{cursor:default}div.row:hover b{color:inherit}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 
 /* brief */
-#nsay:empty{display:none}#ngo{padding:0!important}
+#nsay{margin-top:14px;color:var(--soft);font-size:16px}#nsay:empty{display:none}
 a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row time{flex:none;width:76px;color:var(--soft);font-variant-numeric:tabular-nums}a.row time+span{flex:1}.sub{color:var(--soft)}
 
 /* school */
@@ -348,9 +350,10 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
 </main>
 <main id="p-news" hidden>
  <header><h1>AI News</h1><p><b id="nwhen" style="font-weight:600"></b></p></header>
- <div class="bar"><div class="seg" id="nseg" role="group" aria-label="Show"><button data-a="" aria-pressed="true">All</button><button data-a="Claude" aria-pressed="false">Claude</button><button data-a="AI" aria-pressed="false">Other AI</button></div></div>
+ <div class="bar"><div class="seg" id="nseg" role="group" aria-label="Show"><button data-a="" aria-pressed="true">All</button><button data-a="Claude" aria-pressed="false">Claude</button><button data-a="AI" aria-pressed="false">Other AI</button></div><button class="btn" id="ngo">Update news</button></div>
+ <p id="nsay" role="status"></p>
  <div id="news"></div>
- <div class="foot"><span id="nsay" role="status"></span><button id="ngo">Update news</button></div>
+ <p id="nundo" role="status" hidden></p>
 </main>
 <main id="p-health" hidden>
  <header><h1>Health</h1><p><b id="hcount" style="font-weight:600"></b><span id="hcount2"></span></p></header>
@@ -517,7 +520,7 @@ function drawHome(){
  $('btoday').textContent=fresh&&b.today||(soon?plainBrief(show,now):'')
  // one quiet line for each area with something new
  const line=(to,name,t)=>t?`<a href="${to}"><b>${name}</b><span>${esc(t)}</span><i aria-hidden="true">›</i></a>`:'',due7=schoolWeek(sfeed||[],sdocs||{},day0(now),now).work.filter(x=>!x.done).length
- $('glance').innerHTML=line('#work','Email',done&&mail.length?`${plural(mail.length,'email')} ${mail.length==1?'needs':'need'} you`:'')+line('#news','AI news',recent(news?.items||[],now)[0]?.title)+line('#school','School',due7?`${due7} due in the next seven days`:'')}
+ $('glance').innerHTML=line('#work','Email',done&&mail.length?`${plural(mail.length,'email')} ${mail.length==1?'needs':'need'} you`:'')+line('#news','AI news',unread()[0]?.title)+line('#school','School',due7?`${due7} due in the next seven days`:'')}
 let mailSeen=null
 
 // calendar
@@ -1433,8 +1436,10 @@ function readNews(answer,sources,now){
 function recent(items,now){
  const at=i=>{const [y,m,d]=(/^\d{4}-\d\d-\d\d$/.test(i.date)?i.date:'0-1-1').split('-');return+new Date(y,m-1,d)}
  return items.filter(i=>at(i)<=now&&now-at(i)<15*864e5).sort((a,b)=>!!b.top-!!a.top||at(b)-at(a)).slice(0,14)}
+// A story checked off stays gone when a search finds its link again. The date may differ by a day, but a page that keeps adding news, such as a changelog, can return.
+const isRead=(i,list)=>list.some(x=>x.k==site(i.url)&&Math.abs(new Date(i.date)-new Date(x.d))<2*864e5)
 // news:end
-let news=null,nbusy=false,nready=false,ntried=0,nshow=''
+let news=null,nbusy=false,nready=false,ntried=0,nshow='',nread=null,ngone=null,nlate=0,nsaves=0 // nread: stories checked off, kept in brief/read; null until it has loaded
 // Artifacts cannot load pictures from other sites, so each story gets a drawing of its topic: a is the main colour, b the accent
 const art={
  model:(a,b)=>[40,90,140].flatMap(y=>[65,115].flatMap(z=>[`M90 ${y}L160 ${z}`,`M160 ${z}L230 ${y}`])).map(d=>`<path d="${d}" stroke="${b}" stroke-width="3"/>`).join('')+[40,90,140].map(y=>`<circle cx="90" cy="${y}" r="13" fill="${a}"/><circle cx="230" cy="${y}" r="13" fill="${a}"/>`).join('')+[65,115].map(y=>`<circle cx="160" cy="${y}" r="17" fill="${a}"/>`).join(''),
@@ -1448,25 +1453,47 @@ const art={
 const inks=[['#1e6ef4','#fff','#a9c8ff'],['#ffc53d','#1d1d1f','#fff'],['#0b3d91','#78aaff','#fff'],['#ff7a5c','#fff','#7a1f10'],['#a9c8ff','#0b3d91','#fff'],['#0f5c49','#bfe3d4','#ffc53d'],['#cfc4ff','#35237d','#fff']]
 const cover=(i,n)=>{const [bg,a,b]=inks[n%inks.length];return`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-400" y="-400" width="1120" height="980" fill="${bg}"/>${(art[i.topic]||art.feature)(a,b)}</svg>`}
 const nsay=t=>{$('nsay').textContent=t;$('ngo').disabled=nbusy}
+const unread=()=>recent((news?.items||[]).filter(i=>!isRead(i,nread||[])),new Date())
+const searched=()=>{const d=new Date(news.at);return`The news was last searched ${same(d,new Date())?'today':'on '+fmt(d,{month:'short',day:'numeric'})} at ${clock(d)}`}
 function drawNews(){
- const now=new Date(),all=recent(news?.items||[],now).map((i,n)=>({...i,n})),l=all.filter(i=>!nshow||i.about==nshow),d=news&&new Date(news.at)
- $('nwhen').textContent=news?`Updated ${same(d,now)?'today':fmt(d,{month:'short',day:'numeric'})}`:''
+ const now=new Date(),l=unread().map((i,n)=>({...i,n})).filter(i=>!nshow||i.about==nshow),d=news&&new Date(news.at)
+ $('nwhen').textContent=news?`Searched ${same(d,now)?'today':fmt(d,{month:'short',day:'numeric'})}`:''
  for(const b of $('nseg').children)b.setAttribute('aria-pressed',b.dataset.a==nshow)
- $('news').innerHTML=l.map((i,k)=>`<a href="${site(i.url)?esc(i.url):'#news'}" target="_blank" rel="noopener"${k?'':' class="lead"'}>${cover(i,i.n)}<div><h2>${esc(i.title)}</h2><p>${esc(i.text)}</p><small>${esc([site(i.url).split('/')[0],fmt(asDay(i.date),{month:'short',day:'numeric'})].join(' · '))}</small></div></a>`).join('')||`<p class="sub">${!news?'AI news and new Claude features will appear here':nshow?'No stories in this group from the last two weeks':'No news from the last two weeks was found'}</p>`
+ $('news').innerHTML=l.map((i,k)=>`<article${k?'':' class="lead"'}><a href="${site(i.url)?esc(i.url):'#news'}" target="_blank" rel="noopener">${cover(i,i.n)}<div><h2>${esc(i.title)}</h2><p>${esc(i.text)}</p><small>${esc([site(i.url).split('/')[0],fmt(asDay(i.date),{month:'short',day:'numeric'})].join(' · '))}</small></div></a>${nread?`<button data-k="${esc(site(i.url))}" data-d="${esc(i.date)}" title="Read or not interested" aria-label="Remove story: ${esc(i.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.500l3.400 3.400L15 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:''}</article>`).join('')||`<p class="sub">${!news?'AI news and new Claude features will appear here':nshow?'No unread stories in this group':'You have no unread stories. Select Update news to check for more.'}</p>`
  drawHome()}
+// says plainly when the web was not searched, and when it last was
 async function getNews(){
  if(nbusy)return
- nbusy=true;ntried=Date.now();nsay('Searching the web…');let end=''
+ nbusy=true;ntried=Date.now();nsay('Checking for news…');let end=''
+ const had=new Set(unread().map(i=>i.url)),fresh=()=>{const n=unread().filter(i=>!had.has(i.url)).length;return n?`${n} new ${n==1?'story':'stories'}`:'Nothing new'}
  try{
   const sample=await Promise.resolve(window.claude?.use?.('sample')).catch(()=>null)
   if(!sample||!gdb)end='Open this page in Claude, signed in, to get the news'
-  else if(!(await sample.limits()).webSearch)end='The Claude app cannot search the web from this page yet'+(news?`, so these stories are from ${fmt(new Date(news.at),{month:'short',day:'numeric'})}`:'')
+  else if(!(await sample.limits()).webSearch){
+   const s=await gdb.doc('brief/news').get();if(s.exists)news=s.data()
+   end=news?`${fresh()} in your saved news. ${searched()}. This page cannot search the web in the Claude app.`:'This page cannot search the web in the Claude app'}
   else{
+   nsay('Searching the web…')
    const now=new Date(),a=await sample(newsAsk(now),{webSearch:true,cache:false}),items=a.truncated?null:readNews(a.text,a.sources,now)
-   if(!items||!items.length&&news)end='No new stories with a clear source and date were found'
-   if(items&&(items.length||!news)){news={at:+now,items};drawNews();await gdb.doc('brief/news').set(news).catch(()=>end='This news could not be saved, so it will be searched again next time')}}
+   if(!items)end='The search gave no usable answer. Try again.'
+   else{
+    // unread stories from the last search stay until they are checked off or too old
+    const links=new Set(items.map(i=>site(i.url)));news={at:+now,items:[...items,...(news?.items||[]).filter(i=>!links.has(site(i.url))&&!isRead(i,nread||[])&&now-new Date(i.date)<16*864e5).map(i=>({...i,top:false}))]};end=fresh()+' from the web'
+    await gdb.doc('brief/news').set(news).catch(()=>end='This news could not be saved, so it will be searched again next time')}}
  }catch(e){end={not_granted:'Allow this page to use Claude to get the news',rate_limited:'You have reached a Claude limit. Try again later.'}[e?.code]||'The news could not be updated'}
- nbusy=false;nsay(end)}
+ nbusy=false;drawNews();nsay(end)}
+async function saveRead(next,last){
+ const was=nread;nread=next;ngone=last;drawNews();clearTimeout(nlate)
+ const say=t=>{$('nundo').hidden=!t;$('nundo').innerHTML=t}
+ say(last?'Story removed <button>Undo</button>':'');if(last)nlate=setTimeout(()=>say(''),10000)
+ nsaves++
+ try{await gdb.doc('brief/read').set({list:next})}catch{nread=was;ngone=null;drawNews();say('That could not be saved. Try again.&nbsp;');clearTimeout(nlate);nlate=setTimeout(()=>say(''),10000)}
+ nsaves--}
+$('news').onclick=e=>{const b=e.target.closest('button');if(!b)return
+ const at=[...$('news').querySelectorAll('button')].indexOf(b),x={k:b.dataset.k,d:b.dataset.d}
+ saveRead([...nread.filter(y=>Date.now()-new Date(y.d)<30*864e5),x],x)
+ const l=$('news').querySelectorAll('button');(l[at]||l[at-1]||$('ngo')).focus({preventScroll:true})}
+$('nundo').onclick=e=>{if(e.target.closest('button'))saveRead(nread.filter(x=>x.k!=ngone.k||x.d!=ngone.d),null)}
 $('ngo').onclick=getNews
 $('nseg').onclick=e=>{const b=e.target.closest('button');if(b){nshow=b.dataset.a;drawNews()}}
 // once a day by itself; after a failure it waits six hours or for the button
@@ -1581,6 +1608,7 @@ async function loadBrief(){
  const db=await Promise.resolve(window.claude?.use?.('db')).catch(()=>null)
  if(!db)return sayBrief('Open this page in Claude, signed in, to get your plan.')
  db.doc('brief/news').onSnapshot(s=>{if(!nbusy&&s.exists){news=s.data();drawNews()}if(!s.metadata.fromCache){nready=true;maybeNews()}},()=>nsay('Your saved news could not be loaded'))
+ db.doc('brief/read').onSnapshot(s=>{if(!nsaves){nread=s.exists?s.data().list||[]:[];drawNews()}},()=>nsay('The stories you removed could not be loaded'))
  db.doc('brief/done').onSnapshot(s=>{done=s.exists?s.data().list||[]:[];drawBrief()},()=>{done=null})
  db.doc('brief/now').onSnapshot(s=>{if(!bbusy&&s.exists){brief=s.data();drawBrief()}if(!s.metadata.fromCache){bsaved=true;maybeBrief()}},()=>sayBrief('Your saved plan could not be loaded. Select Refresh to write a new one.'))}
 drawWork();drawNews();drawBrief();loadBrief()

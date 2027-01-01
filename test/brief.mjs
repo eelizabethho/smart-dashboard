@@ -26,4 +26,7 @@ const story=(title,date,url)=>({about:'AI',title,text:'It shipped.',date,url}),f
 const read=readNews('Here: '+JSON.stringify({items:[story('Older','2026-12-28','https://example.com/a'),story('New','2027-01-03','https://example.com/a?ref=x'),story('Invented','2027-01-03','https://example.com/made-up'),story('Old','2026-11-01','https://example.com/old'),story('Future','2027-02-01','https://example.com/next'),story('No date','','https://example.com/a'),story('Script','2027-01-03','javascript:alert(1)'),null]}),from,now)
 assert.deepEqual(read.map(x=>x.title),['Older','New'],'news needs a real source and a recent date; the top story leads')
 assert.equal(read[0].text,'It shipped');assert.equal(read[0].url,from[0].url,'links come from the search, never from the answer');assert.equal(readNews('no json',from,now),null)
+const isRead=new Function(html.split('// news:start')[1].split('// news:end')[0]+'return isRead')(),off=[{k:'example.com/a',d:'2027-01-03'}]
+assert.ok(isRead(story('Reworded','2027-01-02','https://www.example.com/a/?ref=x'),off),'a removed story stays gone when it is found again')
+assert.ok(!isRead(story('Later','2027-01-09','https://example.com/a'),off)&&!isRead(story('Other','2027-01-03','https://example.com/b'),off))
 console.log('ok')
