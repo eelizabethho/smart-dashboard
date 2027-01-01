@@ -93,9 +93,10 @@ main.more{padding-bottom:40px}
 .dn{width:36px;height:36px;border-radius:50%!important;display:inline-grid;place-items:center;font-weight:600!important}
 .dn:hover{background:var(--hover)!important}.now>.dn,.now.dn{background:var(--blue)!important;color:#fff!important}
 .chip{display:block;width:calc(100% - 4px);margin:0 2px;height:22px;padding:0 6px!important;border-radius:6px!important;font-size:13px!important;line-height:22px!important;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-:root[data-look=dark] .chip:not(.full)::before{filter:brightness(1.35)}
-.chip:hover{background:var(--hover)!important}.chip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px}
-.chip.full{background:var(--c)!important;color:#fff!important;font-weight:500!important}.chip.full::before{display:none}.chip.full:hover,.block:hover{filter:brightness(.92)}
+/* calendar colors by topic: soft fill, readable text, stronger edge */
+.chip,.block{--f:light-dark(#e5eaf1,#3b4454);--t:light-dark(#37475c,#d3dce9);--c:light-dark(#8fa1b8,#8fa1b8)}[data-t=gym]{--f:light-dark(#d6f0dc,#24482f);--t:light-dark(#17512a,#bcebc9);--c:light-dark(#5cb87a,#5cb87a)}[data-t=focus]{--f:light-dark(#dae7fe,#233f6e);--t:light-dark(#163f86,#c4d9fd);--c:light-dark(#5b93f0,#6b9ff5)}[data-t=talk]{--f:light-dark(#ff9f8c,#ef8370);--t:light-dark(#541205,#2d0700);--c:light-dark(#d9482f,#ffc2b5)}[data-t=speech]{--f:light-dark(#fcdfec,#57294a);--t:light-dark(#8a1f57,#fbc8e0);--c:light-dark(#e87bb0,#e87bb0)}[data-t=food]{--f:light-dark(#ffebcb,#54401c);--t:light-dark(#6b4300,#f8dfad);--c:light-dark(#f0ae3f,#e5a93f)}[data-t=make]{--f:light-dark(#e7defc,#43316f);--t:light-dark(#54309c,#dacbfc);--c:light-dark(#9a78ea,#a387ee)}[data-t=calm]{--f:light-dark(#eeedfb,#35344f);--t:light-dark(#4d4b82,#d0cff0);--c:light-dark(#b3b0e4,#8b88c4)}[data-t=rest]{--f:light-dark(#f3f3f6,#37373a);--t:light-dark(#66666d,#b4b4ba);--c:light-dark(#cfcfd6,#5f5f64)}[data-t=school]{--f:light-dark(#cff0ef,#1b4a4d);--t:light-dark(#0b4f54,#aee8e9);--c:light-dark(#35aab0,#35aab0)}
+:is(.chip,.block){background:var(--f)!important;color:var(--t)!important;font-weight:500!important}:is(.chip,.block):hover{filter:brightness(.95)}
+.chip.more{background:none!important;color:var(--soft)!important}
 .wrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:34px repeat(4,24px);border-top:1px solid var(--line);min-height:134px;position:relative}
 .wrow:first-child{border-top:0}
 .cell{grid-row:1/-1;border-left:1px solid var(--line);text-align:center;padding-top:3px;cursor:pointer}.cell:hover{background:var(--hover)}
@@ -111,12 +112,12 @@ main.more{padding-bottom:40px}
 .body{display:grid;grid-template-columns:52px minmax(0,1fr);height:1152px}
 .body .gut span{display:block;height:48px;translate:0 -9px}.body .gut span:first-child{visibility:hidden}
 .col{position:relative;border-left:1px solid var(--line);cursor:pointer;background:repeating-linear-gradient(var(--line) 0 1px,#0000 1px 48px)}
-.block{position:absolute;border-radius:7px!important;background:var(--c)!important;color:#fff!important;font-size:13px!important;line-height:1.25!important;text-align:left;padding:3px 6px!important;overflow:hidden;box-shadow:0 0 0 1px var(--top);display:flex!important;flex-direction:column;justify-content:flex-start;align-items:stretch}
-.block b{font-weight:600;overflow-wrap:anywhere;hyphens:auto}.block.short{padding-block:0!important}.block.short b{white-space:nowrap}.block span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.block.short span{display:none}
+.block{position:absolute;border-radius:8px!important;border-left:3px solid var(--c)!important;font-size:13px!important;line-height:1.25!important;text-align:left;padding:3px 6px!important;overflow:hidden;box-shadow:0 0 0 1px var(--top);display:flex!important;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.block b{font-weight:600;overflow-wrap:anywhere;hyphens:auto}.block.short{padding-block:0!important}.block.short b{white-space:nowrap}.block span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.block.short span{display:none}.block.tiny{font-size:10px!important;line-height:11px!important;border-radius:4px!important}
 #nowl{position:absolute;left:0;right:0;height:2px;background:var(--red);z-index:1;pointer-events:none}#nowl::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--red)}
 .mini{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;font-size:13px;color:var(--soft)}
 .mini button{width:30px;height:30px;border-radius:50%;color:var(--ink);font-size:13px}.mini button:hover{background:var(--hover)}.mini .out{color:var(--soft)}.mini [aria-current=date]{box-shadow:inset 0 0 0 2px var(--blue)}.mini .now{background:var(--blue);color:#fff}
-#cals label{display:flex;align-items:center;gap:10px;min-height:36px;font-size:15px;overflow-wrap:anywhere;cursor:pointer}#cals input{width:18px;height:18px;flex:none;accent-color:var(--c)}
+#cals label{display:flex;align-items:center;gap:10px;min-height:36px;font-size:15px;overflow-wrap:anywhere;cursor:pointer}#cals input{width:18px;height:18px;flex:none;accent-color:var(--blue)}
 #ev,.sheet{background:light-dark(#fff,#232325)}#ev{border:0;border-radius:28px;padding:26px;width:min(460px,calc(100vw - 32px));color:var(--ink);box-shadow:0 24px 70px #0000004d}#ev::backdrop{background:#0000004d}
 #ev h2{font-size:24px;overflow-wrap:anywhere}#ev form,#ev .info{display:grid;gap:14px}#ev .info p{overflow-wrap:anywhere;color:var(--soft)}#ev .desc{white-space:pre-wrap;max-height:200px;overflow:auto;font-size:15px}
 #ev label{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--soft)}#ev label.ck{display:flex;align-items:center;gap:8px;min-height:32px}#ev label.ck input{width:18px;min-height:18px;accent-color:var(--blue)}
@@ -124,7 +125,7 @@ main.more{padding-bottom:40px}
 #ev .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#ev .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}#ev .act a{display:inline-grid;place-items:center}
 #ev .err{color:var(--red)!important}#ev .red{background:#c9000f}.btn:disabled{opacity:.6}
 input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-@media(max-width:619px){#grid .chip{padding:0 3px!important;font-size:12px!important;text-overflow:clip}#grid .wrow .chip::before{display:none}.top,.body{grid-template-columns:40px minmax(0,1fr)}.gut{font-size:11px;padding-right:4px}.cal>section{padding:8px;border-radius:24px}.block{padding-inline:3px!important;font-size:12px!important}}
+@media(max-width:619px){#grid .chip{padding:0 3px!important;font-size:12px!important;text-overflow:clip}.top,.body{grid-template-columns:40px minmax(0,1fr)}.gut{font-size:11px;padding-right:4px}.cal>section{padding:8px;border-radius:24px}.block{padding-inline:3px!important;font-size:12px!important}}
 @media(min-width:1180px){.cal{grid-template-columns:minmax(0,1fr) 260px}}@media(min-width:700px) and (max-width:1179px){.cal aside{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* goals */
@@ -500,7 +501,7 @@ $('look').onclick=()=>{picked=root.dataset.look=root.dataset.look=='dark'?'light
 device.addEventListener('change',follow);new MutationObserver(follow).observe(root,{attributeFilter:['data-theme']});sayLook()
 
 // calendar
-const S='Google Calendar',tint=['#1e6ef4','#188038','#b85000','#8e24aa','#007a8a','#d01884']
+const S='Google Calendar'
 const denied=['needs_reauth','server_not_connected','selection_required','not_in_manifest','blocked_by_policy','approval_required','consent_required','not_granted','capability_disabled','capability_removed','held_export','user_changed']
 let mcp=null,cals=[],soon=null,month=null,cur=day0(new Date()),turn=0,wrote=0,at=0,missed=[]
 const why=e=>({needs_reauth:'Reconnect Google Calendar in Claude under Settings, Connectors.',server_not_connected:'Google Calendar is not connected. Add it in Claude under Settings, Connectors.',selection_required:'Choose which Google Calendar connection to use when Claude asks.',not_in_manifest:'Google Calendar is not allowed for this page.',consent_required:'Allow Google Calendar to show your events.',approval_required:'Allow Google Calendar to show your events.',blocked_by_policy:'Google Calendar is unavailable for this page.',rate_limited:'Google Calendar is busy. Wait a moment, then try again.',held_export:e?.message}[e?.code]||'Google Calendar did not respond.')
@@ -509,7 +510,7 @@ const norm=(e,c)=>{
  if(e.status=='cancelled'||e.attendees?.some(a=>a.self&&a.responseStatus=='declined'))return
  const all=!!e.start?.date,p=x=>{if(!all)return new Date(x.dateTime);const [y,m,d]=x.date.split('-');return new Date(y,m-1,d)}
  if(!e.start||!e.end)return
- return{all,s:p(e.start),e:p(e.end),t:(e.summary||'Untitled event').replace(/\[([A-Z]{2,5})_(\d{4})_[^\]]*\]\s*$/,'[$1 $2]'),where:/^https?:/.test(e.location||'')?'Online':e.location||'',url:/^https:\/\//.test(e.htmlLink||'')?e.htmlLink:'',cal:c.name,c:c.c,hol:c.hol,id:e.id,cid:c.id,desc:e.description||'',place:e.location||'',rec:!!e.recurringEventId,
+ return{all,s:p(e.start),e:p(e.end),t:(e.summary||'Untitled event').replace(/\[([A-Z]{2,5})_(\d{4})_[^\]]*\]\s*$/,'[$1 $2]'),where:/^https?:/.test(e.location||'')?'Online':e.location||'',url:/^https:\/\//.test(e.htmlLink||'')?e.htmlLink:'',cal:c.name,color:e.colorId,hol:c.hol,id:e.id,cid:c.id,desc:e.description||'',place:e.location||'',rec:!!e.recurringEventId,
   // events with guests stay read-only here, because changing them emails the guests
   edit:/owner|writer/.test(c.role)&&!!e.organizer?.self&&(e.eventType||'DEFAULT')=='DEFAULT'&&!e.attendees?.some(a=>!a.self)}}
 const zone=Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -539,6 +540,24 @@ let mailSeen=null
 // calendar
 const keep={get:k=>{try{return JSON.parse(localStorage['cal-'+k])}catch{}},set:(k,v)=>{try{localStorage['cal-'+k]=JSON.stringify(v)}catch{}}}
 let mode=keep.get('mode')||(innerWidth<760?'day':'week'),off=new Set(keep.get('off')||[]),shown=[],drawn=''
+// topic:start
+// The topic that is named first in the title sets the color. A real interview comes before any other word, but practice for one is focus work.
+const topics0={gym:/\b(gym|workout|work out|lift(ing)?|weights|abs|legs|glutes|cardio|yoga|pilates|swim(ming)?|run(ning)?|walk)\b/,
+ food:/\b(breakfast|brunch|lunch|dinner|snack|meal|cook(ing)?|supermarket|grocer(y|ies))\b/,
+ speech:/\b(speech|speaking)\b/,
+ focus:/\b(acme|interview|coding|algorithms?|prep|mock|apply|applications?)\b/,
+ make:/\b(side project|ai reading|read(ing)?|hackathon)\b/,
+ calm:/\b(wake up|get(ting)? ready|shower|wind(ing)? down|sleep|debrief|bed(time)?)\b/,
+ rest:/\b(break|free time|rest|relax)\b/,
+ school:/\[[a-z]{2,5} \d{4}\]|\b(class|lecture|lab|homework|assignment|problem set|quiz|midterm|exam|study group|study|office hours|recitation)\b/}
+// A title that says nothing known falls back to the event's own Google color.
+const byColor={1:'calm',2:'gym',3:'make',4:'speech',5:'food',6:'talk',7:'school',8:'rest',9:'focus',10:'gym',11:'talk'}
+function topic(e){
+ const t=e.t.toLowerCase()
+ if(/canvas/i.test(e.cal))return'school'
+ if(/\binterview|(phone|technical|recruiter) screen|recruiter call|superday|final round/.test(t)&&!/\b(mock|prep|prepare|practice|study|review)\b/.test(t))return'talk'
+ return Object.entries(topics0).map(([k,re])=>[t.search(re),k]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0])[0]?.[1]||byColor[e.color]||'other'}
+// topic:end
 // layout:start
 const DAY=864e5,gap=(a,b)=>Math.round((day0(b)-day0(a))/DAY),long=e=>e.all||e.e-e.s>=DAY
 // Rows of the month and all-day grids: each event gets the first free row across its days.
@@ -550,13 +569,13 @@ function lanes(evs,first,n){const busy=[]
 // Timed events of one day, in minutes; events that overlap share the width.
 function pack(evs,d){const end=add(d,1),min=t=>t<=d?0:t>=end?1440:t.getHours()*60+t.getMinutes(),out=[];let group=[],until=0
  const close=()=>{const w=Math.max(0,...group.map(x=>x.c+1));group.forEach(x=>x.w=w);group=[]}
- for(const x of evs.filter(e=>!long(e)&&e.s<end&&(e.e>d||+e.s==+d)).map(e=>{const a=Math.min(min(e.s),1416);return{e,a,z:Math.max(min(e.e),a+24)}}).sort((x,y)=>x.a-y.a||y.z-x.z)){
+ for(const x of evs.filter(e=>!long(e)&&e.s<end&&(e.e>d||+e.s==+d)).map(e=>{const a=Math.min(min(e.s),1416);return{e,a,z:Math.max(min(e.e),a+15)}}).sort((x,y)=>x.a-y.a||y.z-x.z)){
   if(x.a>=until)close()
   let c=0;while(group.some(g=>g.c==c&&g.z>x.a))c++
   x.c=c;group.push(x);out.push(x);until=Math.max(group.length>1?until:0,x.z)}
  close();return out}
 // layout:end
-const chip=(x,row)=>`<button class="chip ${long(x.e)?'full':''}" data-i="${shown.indexOf(x.e)}" style="--c:${x.e.c};grid-area:${row}/${x.a+1}/auto/span ${x.n}" title="${esc(x.e.t)}">${esc((long(x.e)||innerWidth<620?'':clock(x.e.s)+' ')+x.e.t)}</button>`
+const chip=(x,row)=>`<button class="chip ${long(x.e)?'full':''}" data-i="${shown.indexOf(x.e)}" data-t="${topic(x.e)}" style="grid-area:${row}/${x.a+1}/auto/span ${x.n}" title="${esc(x.e.t)}">${esc((long(x.e)||innerWidth<620?'':clock(x.e.s)+' ')+x.e.t)}</button>`
 const dayBtn=(d,label)=>`<button class="dn" data-day="${+d}" aria-label="${esc(fmt(d,{weekday:'long',month:'long',day:'numeric'}))}">${label??d.getDate()}</button>`
 const grid0=()=>{const f=new Date(cur.getFullYear(),cur.getMonth(),1);return add(f,-f.getDay())}
 function drawMonth(){
@@ -568,17 +587,17 @@ function drawMonth(){
  $('mprev').ariaLabel='Previous '+mode;$('mnext').ariaLabel='Next '+mode
  $('miniT').textContent=fmt(cur,my)
  $('mini').innerHTML=range(7,first).map(d=>`<span>${esc(fmt(d,{weekday:'narrow'}))}</span>`).join('')+range(42,first).map(d=>`<button data-go="${+d}" class="${d.getMonth()==cur.getMonth()?'':'out'} ${same(d,now)?'now':''}"${same(d,cur)?' aria-current="date"':''} aria-label="${esc(fmt(d,{weekday:'long',month:'long',day:'numeric'}))}">${d.getDate()}</button>`).join('')
- $('cals').innerHTML=cals.map((c,i)=>`<label style="--c:${c.c}"><input type="checkbox" data-c="${i}" ${off.has(c.id)?'':'checked'}>${esc(c.name)}</label>`).join('')||'<p style="color:var(--soft);font-size:15px">Your calendars appear here</p>'
+ $('cals').innerHTML=cals.map((c,i)=>`<label><input type="checkbox" data-c="${i}" ${off.has(c.id)?'':'checked'}>${esc(c.name)}</label>`).join('')||'<p style="color:var(--soft);font-size:15px">Your calendars appear here</p>'
  if(mode=='month'){drawn=mode
   const weeks=range(6,first).map((_,i)=>add(first,i*7))
   $('grid').innerHTML=`<div class="wdays">${range(7,first).map(d=>`<span>${esc(fmt(d,{weekday:'short'}))}</span>`).join('')}</div>`+weeks.map(w=>{const l=lanes(shown,w,7),days=range(7,w)
    // four rows fit; a day with more shows three and a count
    const more=days.map((_,i)=>l.some(x=>x.l>3&&x.a<=i&&x.a+x.n>i)),hide=x=>x.l>3||x.l==3&&more.slice(x.a,x.a+x.n).some(Boolean)
-   return`<div class="wrow">${days.map((d,i)=>`<div class="cell ${d.getMonth()==cur.getMonth()?'':'out'} ${same(d,now)?'now':''}" data-new="${+d}" style="grid-column:${i+1}">${dayBtn(d)}</div>`).join('')}${l.filter(x=>!hide(x)).map(x=>chip(x,x.l+2)).join('')}${days.map((d,i)=>{const k=l.filter(x=>hide(x)&&x.a<=i&&x.a+x.n>i).length;return k?`<button class="chip more" data-day="${+d}" style="--c:#0000;grid-area:5/${i+1}">${k} more</button>`:''}).join('')}</div>`}).join('')
+   return`<div class="wrow">${days.map((d,i)=>`<div class="cell ${d.getMonth()==cur.getMonth()?'':'out'} ${same(d,now)?'now':''}" data-new="${+d}" style="grid-column:${i+1}">${dayBtn(d)}</div>`).join('')}${l.filter(x=>!hide(x)).map(x=>chip(x,x.l+2)).join('')}${days.map((d,i)=>{const k=l.filter(x=>hide(x)&&x.a<=i&&x.a+x.n>i).length;return k?`<button class="chip more" data-day="${+d}" style="grid-area:5/${i+1}">${k} more</button>`:''}).join('')}</div>`}).join('')
   return}
  const days=mode=='week'?range(7,wk0):[cur],was=$('grid').querySelector('.scroll')?.scrollTop
  $('grid').innerHTML=`<div class="top" style="--n:${days.length}"><div class="dhead">${days.map(d=>`<div class="${same(d,now)?'now':''}">${esc(fmt(d,{weekday:'short'}))}${dayBtn(d)}</div>`).join('')}</div><div class="allday">${lanes(shown.filter(long),days[0],days.length).map(x=>chip(x,x.l+1)).join('')}</div></div>
- <div class="scroll" tabindex="0" role="group" aria-label="Hours of the day"><div class="body" style="--n:${days.length}"><div class="gut" aria-hidden="true">${range(24,first).map((_,h)=>`<span>${esc(fmt(new Date(2026,0,1,h),{hour:'numeric'}))}</span>`).join('')}</div><div class="cols">${days.map(d=>`<div class="col" data-col="${+d}">${pack(shown,d).map(x=>`<button class="block ${x.z-x.a<40?'short':''}" data-i="${shown.indexOf(x.e)}" style="--c:${x.e.c};top:${x.a*.8}px;height:${(x.z-x.a)*.8-1}px;left:${x.c/x.w*100}%;width:calc(${100/x.w}% - 3px)" title="${esc(x.e.t)}"><b>${esc(x.e.t)}</b><span>${esc(span(x.e))}</span></button>`).join('')}${same(d,now)?'<div id="nowl"></div>':''}</div>`).join('')}</div></div></div>`
+ <div class="scroll" tabindex="0" role="group" aria-label="Hours of the day"><div class="body" style="--n:${days.length}"><div class="gut" aria-hidden="true">${range(24,first).map((_,h)=>`<span>${esc(fmt(new Date(2026,0,1,h),{hour:'numeric'}))}</span>`).join('')}</div><div class="cols">${days.map(d=>`<div class="col" data-col="${+d}">${pack(shown,d).map(x=>`<button class="block ${x.z-x.a<40?'short':''} ${x.z-x.a<20?'tiny':''}" data-i="${shown.indexOf(x.e)}" data-t="${topic(x.e)}" style="top:${x.a*.8}px;height:${(x.z-x.a)*.8-1}px;left:${x.c/x.w*100}%;width:calc(${100/x.w}% - 3px)" title="${esc(x.e.t)}"><b>${esc(x.e.t)}</b><span>${esc(span(x.e))}</span></button>`).join('')}${same(d,now)?'<div id="nowl"></div>':''}</div>`).join('')}</div></div></div>`
  nowLine()
  // opens an hour before now, or before the first event of another day
  const hours=days.some(d=>same(d,now))?[now.getHours()]:shown.filter(e=>!long(e)&&e.s>=days[0]&&e.s<add(days[0],days.length)).map(e=>e.s.getHours())
@@ -591,7 +610,7 @@ async function load(refresh){
  if(!mcp)return note('Open this page in Claude to see your calendar.')
  note('Loading your calendar…');at=Date.now();missed=[]
  try{
-  cals=((await call('list_calendars',{},refresh)).payload?.calendars||[]).map((c,i)=>({id:c.id,name:(c.summary||'Calendar').trim(),hol:/#holiday@/.test(c.id),c:/#holiday@/.test(c.id)?'#d92d20':tint[i%tint.length]}))
+  cals=((await call('list_calendars',{},refresh)).payload?.calendars||[]).map(c=>({id:c.id,name:(c.summary||'Calendar').trim(),hol:/#holiday@/.test(c.id)}))
   const t=day0(new Date());soon=await fetchRange(add(t,-t.getDay()),add(t,31),refresh);drawBrief();await loadMonth(refresh);await loadSchool(refresh)
   note(`Calendar updated at ${clock(new Date(at))}${missed.length?'.'+` Could not load ${missed.join(', ')}.`:''}`,'Refresh')
  }catch(e){if(denied.includes(e?.code)){soon=month=sfeed=null;drawBrief();drawMonth();drawSchool()}
