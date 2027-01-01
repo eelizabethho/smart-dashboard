@@ -48,7 +48,7 @@ a{color:inherit;text-decoration:none}
 .btn{border:0;border-radius:99px;background:var(--blue);color:#fff;font:600 15px/1 system-ui;font-family:inherit;min-height:44px;padding:0 20px;cursor:pointer}
 .btn.quiet{background:var(--fill);color:var(--ink)}.btn:hover{filter:brightness(.95)}
 #wbars{margin-top:auto;padding-top:20px;box-sizing:content-box}#wbars i{position:relative}#wbars b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font:600 12px/18px -apple-system,Inter,system-ui,sans-serif;color:var(--ink)}#wbars{gap:10px;height:auto;flex:1;min-height:180px;padding-top:28px}#wbars i{max-width:40px;margin-inline:auto}#wbars b{font-size:16px;line-height:24px}.dl{display:flex;gap:10px;font-size:14px;color:var(--soft);text-align:center;margin-top:-8px}.dl span{flex:1}.dl span:last-child{color:var(--ink);font-weight:600}
-#p-work section{gap:14px}
+#p-work section{gap:14px}#p-work .row{font-size:17px;padding:14px 0}#p-work .row small{font-size:15px;margin-top:2px}#p-work .row time{width:104px;white-space:nowrap}
 .todo.mail{background:none;border-radius:0;border-top:1px solid var(--line);margin:0;padding:0;font-size:17px}.todo.mail .tk{margin-left:-14px}.todo.mail small{font-size:15px;display:block;margin-top:2px}.todo.mail a{flex:1;padding:14px 0}.todo.mail b{display:block;font-weight:600;overflow-wrap:anywhere}.todo.mail a:hover b{color:var(--link)}#bundo button{border:0;background:none;font:inherit;font-weight:600;color:var(--link);min-height:44px;padding:0 6px;cursor:pointer}
 .a .bars{flex:1;height:auto;min-height:220px}
 /* ai news */
@@ -1345,7 +1345,7 @@ const site=u=>{try{const x=new URL(u);return x.protocol=='https:'?x.host.replace
 const topics=['model','feature','security','image','policy','chips','business','research']
 function readNews(answer,sources,now){
  let x;try{x=JSON.parse(answer.slice(answer.indexOf('{'),answer.lastIndexOf('}')+1))}catch{return null}
- const real=new Map((sources||[]).filter(s=>site(s?.url)).map(s=>[site(s.url),s.url])),str=(v,n)=>typeof v=='string'?v.trim().slice(0,n).replace(/\.$/,''):''
+ const real=new Map((sources||[]).filter(s=>site(s?.url)).map(s=>[site(s.url),s.url])),str=(v,n)=>typeof v=='string'?v.trim().slice(0,n).replace(/^((?:(?![.!?]\s).)*)\.$/,'$1'):''
  return recent((Array.isArray(x?.items)?x.items:[]).map((i,n)=>({about:i?.about=='Claude'?'Claude':'AI',topic:topics.includes(i?.topic)?i.topic:'feature',top:!n,title:str(i?.title,120),text:str(i?.text,300),date:str(i?.date,10),url:real.get(site(i?.url))})).filter(i=>i.title&&i.url),now)}
 function recent(items,now){
  const at=i=>{const [y,m,d]=(/^\d{4}-\d\d-\d\d$/.test(i.date)?i.date:'0-1-1').split('-');return+new Date(y,m-1,d)}
@@ -1362,7 +1362,7 @@ const art={
  chips:(a,b)=>[72,90,108].map(p=>`<path d="M92 ${p}h136" stroke="${b}" stroke-width="7"/><path d="M${p+70} 22v136" stroke="${b}" stroke-width="7"/>`).join('')+`<rect x="114" y="44" width="92" height="92" rx="12" fill="${a}"/><rect x="138" y="68" width="44" height="44" rx="6" fill="${b}"/>`,
  business:(a,b)=>[[86,50],[126,74],[166,62],[206,104]].map(([x,h],i)=>`<rect x="${x}" y="${150-h}" width="28" height="${h}" rx="5" fill="${i==3?b:a}"/>`).join(''),
  research:(a,b)=>`<path d="M196 116l38 36" stroke="${b}" stroke-width="16" stroke-linecap="round"/><circle cx="154" cy="80" r="50" fill="${a}"/><path d="M128 82l18 18 34-38" fill="none" stroke="${b}" stroke-width="9"/>`}
-const inks=[['#1e6ef4','#fff','#a9c8ff'],['#ffc53d','#1d1d1f','#fff'],['#0b3d91','#78aaff','#fff'],['#ff7a5c','#fff','#7a1f10'],['#bfe3d4','#0f5c49','#ff7a5c'],['#1d1d1f','#f5f5f7','#ffc53d'],['#cfc4ff','#35237d','#fff']]
+const inks=[['#1e6ef4','#fff','#a9c8ff'],['#ffc53d','#1d1d1f','#fff'],['#0b3d91','#78aaff','#fff'],['#ff7a5c','#fff','#7a1f10'],['#a9c8ff','#0b3d91','#fff'],['#0f5c49','#bfe3d4','#ffc53d'],['#cfc4ff','#35237d','#fff']]
 const cover=(i,n)=>{const [bg,a,b]=inks[n%inks.length];return`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-400" y="-400" width="1120" height="980" fill="${bg}"/>${(art[i.topic]||art.feature)(a,b)}</svg>`}
 const nsay=t=>{$('nsay').textContent=t;$('ngo').disabled=nbusy}
 function drawNews(){
