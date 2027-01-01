@@ -59,7 +59,7 @@ a{color:inherit;text-decoration:none}
 #news .lead{grid-column:1/-1}#news .lead h2{font-size:clamp(26px,3.4vw,40px);line-height:1.12}#news .lead p{font-size:18px}
 @media(min-width:900px){#news .lead{display:grid;grid-template-columns:3fr 2fr}#news .lead svg{height:100%;min-height:340px;aspect-ratio:auto}#news .lead>div{padding:36px;justify-content:center;gap:14px}}
 /* home */
-.joined #p-home{padding-bottom:24px}
+main.more{padding-bottom:40px}
 #p-home{--gap:16px}#p-home header{margin-bottom:16px}#p-home section{gap:12px;margin-bottom:var(--gap)}#p-home h2{font-size:26px}
 #btoday{font-size:clamp(22px,2.3vw,30px);line-height:1.4;letter-spacing:-.015em;font-weight:500;max-width:38em;margin-bottom:24px;text-wrap:pretty}
 
@@ -313,6 +313,74 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
   <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn">Save</button><button type="button" class="btn quiet" id="gf-no">Cancel</button><button type="button" class="btn quiet" id="gf-hide" style="margin-left:auto">Hide</button><button type="button" class="btn quiet" id="gf-del" style="color:var(--red)">Delete</button></div>
  </form></dialog>
 </main>
+<main id="p-work" hidden>
+ <header><h1>Work</h1><p><b id="wsent" style="font-weight:600"></b><span id="wsub"></span></p></header>
+ <div class="hnote" id="wnote" role="status" hidden></div>
+ <div class="duo">
+  <section><h2>Needs you <span>From your email</span></h2><div id="battn"></div><p class="sub" id="bundo" role="status" hidden></p></section>
+  <section><h2>Coming up</h2><div id="wint"></div></section>
+  <section style="grid-column:1/-1"><h2>Applications <span>Last 7 days</span></h2><div class="bars" id="wbars" role="img" aria-label="No applications loaded yet"></div><div class="dl" id="wdays" aria-hidden="true"></div><p class="sub" id="wlast" hidden></p></section>
+ </div>
+ <div class="foot"><span data-bwhen></span><button data-bgo>Refresh</button></div>
+</main>
+<main id="p-school" hidden>
+ <header><h1>School</h1><p><b id="sleft" style="font-weight:600"></b><span id="sleft2"></span></p></header>
+ <div class="note" role="status"></div>
+ <div class="sch">
+  <section><div class="bar"><h2 id="srange" aria-live="polite" style="font-size:24px"></h2><div class="arrows"><button id="sprev" aria-label="Previous week"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="snext" aria-label="Next week"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+   <div class="pie" id="spie"></div><button class="btn quiet" id="snow">Back to this week</button></section>
+  <section><div class="bar"><div class="seg" id="stabs" role="group" aria-label="Show"></div><button class="btn" id="sadd" disabled>Add task</button></div><p id="ssay" role="alert"></p><div id="slist"></div></section>
+ </div>
+ <section id="ssetup" hidden><h2>Connect Canvas <span>About two minutes, once</span></h2><ol>
+  <li>Open <a href="https://canvas.instructure.com/calendar" target="_blank" rel="noopener">your Canvas calendar</a>. Select Calendar Feed on the right side, then copy the link. Keep it private, because anyone who has it can see your calendar.</li>
+  <li>Open <a href="https://calendar.google.com/calendar/r/settings/addbyurl" target="_blank" rel="noopener">Add by URL in Google Calendar</a>, on a computer. Use the Google account that you connected to Claude. Paste the link and select Add calendar.</li>
+  <li>Keep the word Canvas in the calendar's name, because this page looks for it. Then come back and select Refresh.</li></ol>
+  <p>Google checks Canvas on its own schedule, so a new assignment can take up to a day to appear.</p></section>
+ <dialog class="sheet" id="sform" aria-labelledby="sf-t"><form><h2 id="sf-t"></h2>
+  <label>Task<input id="sf-name" required maxlength="120" autocomplete="off"></label>
+  <label>Course, if any<input id="sf-course" maxlength="40" list="sf-list" autocomplete="off"></label><datalist id="sf-list"></datalist>
+  <label>Due<input id="sf-date" type="date" required></label>
+  <p role="alert"></p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn">Save</button><button type="button" class="btn quiet" id="sf-no">Cancel</button><button type="button" class="btn quiet" id="sf-del" style="margin-left:auto;color:var(--red)">Delete</button></div>
+ </form></dialog>
+</main>
+<main id="p-news" hidden>
+ <header><h1>AI News</h1><p><b id="nwhen" style="font-weight:600"></b></p></header>
+ <div class="bar"><div class="seg" id="nseg" role="group" aria-label="Show"><button data-a="" aria-pressed="true">All</button><button data-a="Claude" aria-pressed="false">Claude</button><button data-a="AI" aria-pressed="false">Other AI</button></div></div>
+ <div id="news"></div>
+ <div class="foot"><span id="nsay" role="status"></span><button id="ngo">Update news</button></div>
+</main>
+<main id="p-health" hidden>
+ <header><h1>Health</h1><p><b id="hcount" style="font-weight:600"></b><span id="hcount2"></span></p></header>
+ <div class="hnote" id="hsay" role="status" hidden></div>
+ <div class="head" style="margin:0 0 16px;flex-wrap:wrap"><h2 id="hlday" aria-live="polite"></h2><div class="tools"><button class="btn quiet" id="hgoals" disabled>Set goals</button><div class="arrows"><button id="hprev" aria-label="Previous day"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hnext" aria-label="Next day"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
+ <div id="hlog"></div>
+ <section id="hfood"><div class="bar"><h2>Food <span id="hfd"></span></h2></div><div id="hfin" style="display:grid;gap:22px"></div></section>
+ <div class="head" style="margin:36px 0 16px"><h2>Plan</h2></div>
+ <div id="hplan">
+  <section class="hcal"><div><div class="bar" style="flex-wrap:nowrap"><select id="hmonth-s" aria-label="Month"></select><div class="arrows"><button id="hmp" data-mon="-1" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hmn" data-mon="1" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="hm" id="hmonth"></div><div class="hkey" aria-hidden="true"><span><i class="w"></i>Workout</span><span><i class="e"></i>Meals</span></div></div>
+  <div><h2 id="hpd" aria-live="polite"></h2><div id="hpday"></div></div></section>
+  <section><div class="bar"><h2>Meal plan <span id="hwk-t"></span></h2><div class="tools"><button class="btn quiet" id="hcopyw" data-copy="1">Copy the week before</button><div class="arrows"><button id="hwp" data-week="-1" aria-label="Previous week"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hwn" data-week="1" aria-label="Next week"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div><div class="wk" id="hwk"></div></section>
+  <section><h2>Workouts this week <span id="hplan-t"></span></h2><div id="hweek"></div><div id="hstart" hidden><p class="sub">General advice for adults is 150 minutes of moderate activity and two strength days a week. You can change any day.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="huse">Use this plan</button><button class="btn quiet" id="hown">Write my own</button></div></div></section>
+ </div>
+ <div class="head" style="margin:36px 0 16px"><h2>Apple Watch</h2></div>
+ <section id="hsetup" hidden><h2>Connect your watch <span>Free, about ten minutes, once</span></h2>
+  <h3>1. On your Mac, make a private inbox in Google</h3><ol>
+  <li>Open <a href="https://script.google.com/create" target="_blank" rel="noopener">a new Google script</a>. Use the Google account that you connected to Claude.</li>
+  <li>Delete the text in the editor, paste the script below, then save.</li>
+  <li>Select Deploy, New deployment, then the gear and Web app. Set Execute as to Me and Who has access to Anyone, then select Deploy.</li>
+  <li>Select Authorize access. Google warns that it has not verified the app, because the app is your own script. Select Advanced, then continue.</li>
+  <li>Copy the Web app URL and open it once. It should say Ready. Keep the URL private, because anyone who has it can send data to this page.</li></ol>
+  <textarea id="hscript" readonly rows="6" aria-label="Google script" spellcheck="false"></textarea><button class="btn quiet" id="hcopy" style="align-self:start">Copy script</button>
+  <h3>2. On your iPhone, add the shortcut</h3><ol>
+  <li>Open the file Health to Dashboard.shortcut, select Add Shortcut and paste your Web app URL when it asks.</li>
+  <li>Run it once. Allow access to each health type and to script.google.com.</li>
+  <li>In Shortcuts, open Automation and add a new one. Choose App, pick an app that you open once or twice a day, then choose Is Opened and Run Immediately. Select Health to Dashboard.</li></ol></section>
+ <div class="duo" id="hcards"></div>
+ <div class="hnote" id="hnote" role="status" style="margin:16px 0 0"></div>
+ <dialog class="sheet" id="hform" aria-labelledby="hf-t"><form><h2 id="hf-t"></h2><div id="hf-in"></div>
+  <p role="alert"></p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn">Save</button><button type="button" class="btn quiet" id="hf-no">Cancel</button><button type="button" class="btn quiet" id="hf-del" style="margin-left:auto;color:var(--red)">Delete</button></div>
+ </form></dialog>
+</main>
 <main id="p-finance" hidden>
  <header><h1>Finance</h1><p><b id="fdaily" style="font-weight:600"></b><span id="fdays"></span></p></header>
  <div class="note" id="fnote" role="status" hidden></div>
@@ -358,74 +426,6 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
   <p role="alert"></p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="fi-ok">Save</button><button type="button" class="btn quiet" data-no>Cancel</button><button type="button" class="btn quiet" id="fi-del" style="margin-left:auto;color:var(--red)">Delete</button></div>
  </form></dialog>
 </main>
-<main id="p-health" hidden>
- <header><h1>Health</h1><p><b id="hcount" style="font-weight:600"></b><span id="hcount2"></span></p></header>
- <div class="hnote" id="hsay" role="status" hidden></div>
- <div class="head" style="margin:0 0 16px;flex-wrap:wrap"><h2 id="hlday" aria-live="polite"></h2><div class="tools"><button class="btn quiet" id="hgoals" disabled>Set goals</button><div class="arrows"><button id="hprev" aria-label="Previous day"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hnext" aria-label="Next day"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
- <div id="hlog"></div>
- <section id="hfood"><div class="bar"><h2>Food <span id="hfd"></span></h2></div><div id="hfin" style="display:grid;gap:22px"></div></section>
- <div class="head" style="margin:36px 0 16px"><h2>Plan</h2></div>
- <div id="hplan">
-  <section class="hcal"><div><div class="bar" style="flex-wrap:nowrap"><select id="hmonth-s" aria-label="Month"></select><div class="arrows"><button id="hmp" data-mon="-1" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hmn" data-mon="1" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="hm" id="hmonth"></div><div class="hkey" aria-hidden="true"><span><i class="w"></i>Workout</span><span><i class="e"></i>Meals</span></div></div>
-  <div><h2 id="hpd" aria-live="polite"></h2><div id="hpday"></div></div></section>
-  <section><div class="bar"><h2>Meal plan <span id="hwk-t"></span></h2><div class="tools"><button class="btn quiet" id="hcopyw" data-copy="1">Copy the week before</button><div class="arrows"><button id="hwp" data-week="-1" aria-label="Previous week"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hwn" data-week="1" aria-label="Next week"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div><div class="wk" id="hwk"></div></section>
-  <section><h2>Workouts this week <span id="hplan-t"></span></h2><div id="hweek"></div><div id="hstart" hidden><p class="sub">General advice for adults is 150 minutes of moderate activity and two strength days a week. You can change any day.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="huse">Use this plan</button><button class="btn quiet" id="hown">Write my own</button></div></div></section>
- </div>
- <div class="head" style="margin:36px 0 16px"><h2>Apple Watch</h2></div>
- <section id="hsetup" hidden><h2>Connect your watch <span>Free, about ten minutes, once</span></h2>
-  <h3>1. On your Mac, make a private inbox in Google</h3><ol>
-  <li>Open <a href="https://script.google.com/create" target="_blank" rel="noopener">a new Google script</a>. Use the Google account that you connected to Claude.</li>
-  <li>Delete the text in the editor, paste the script below, then save.</li>
-  <li>Select Deploy, New deployment, then the gear and Web app. Set Execute as to Me and Who has access to Anyone, then select Deploy.</li>
-  <li>Select Authorize access. Google warns that it has not verified the app, because the app is your own script. Select Advanced, then continue.</li>
-  <li>Copy the Web app URL and open it once. It should say Ready. Keep the URL private, because anyone who has it can send data to this page.</li></ol>
-  <textarea id="hscript" readonly rows="6" aria-label="Google script" spellcheck="false"></textarea><button class="btn quiet" id="hcopy" style="align-self:start">Copy script</button>
-  <h3>2. On your iPhone, add the shortcut</h3><ol>
-  <li>Open the file Health to Dashboard.shortcut, select Add Shortcut and paste your Web app URL when it asks.</li>
-  <li>Run it once. Allow access to each health type and to script.google.com.</li>
-  <li>In Shortcuts, open Automation and add a new one. Choose App, pick an app that you open once or twice a day, then choose Is Opened and Run Immediately. Select Health to Dashboard.</li></ol></section>
- <div class="duo" id="hcards"></div>
- <div class="hnote" id="hnote" role="status" style="margin:16px 0 0"></div>
- <dialog class="sheet" id="hform" aria-labelledby="hf-t"><form><h2 id="hf-t"></h2><div id="hf-in"></div>
-  <p role="alert"></p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn">Save</button><button type="button" class="btn quiet" id="hf-no">Cancel</button><button type="button" class="btn quiet" id="hf-del" style="margin-left:auto;color:var(--red)">Delete</button></div>
- </form></dialog>
-</main>
-<main id="p-work" hidden>
- <header><h1>Work</h1><p><b id="wsent" style="font-weight:600"></b><span id="wsub"></span></p></header>
- <div class="hnote" id="wnote" role="status" hidden></div>
- <div class="duo">
-  <section><h2>Needs you <span>From your email</span></h2><div id="battn"></div><p class="sub" id="bundo" role="status" hidden></p></section>
-  <section><h2>Coming up</h2><div id="wint"></div></section>
-  <section style="grid-column:1/-1"><h2>Applications <span>Last 7 days</span></h2><div class="bars" id="wbars" role="img" aria-label="No applications loaded yet"></div><div class="dl" id="wdays" aria-hidden="true"></div><p class="sub" id="wlast" hidden></p></section>
- </div>
- <div class="foot"><span data-bwhen></span><button data-bgo>Refresh</button></div>
-</main>
-<main id="p-news" hidden>
- <header><h1>AI News</h1><p><b id="nwhen" style="font-weight:600"></b></p></header>
- <div class="bar"><div class="seg" id="nseg" role="group" aria-label="Show"><button data-a="" aria-pressed="true">All</button><button data-a="Claude" aria-pressed="false">Claude</button><button data-a="AI" aria-pressed="false">Other AI</button></div></div>
- <div id="news"></div>
- <div class="foot"><span id="nsay" role="status"></span><button id="ngo">Update news</button></div>
-</main>
-<main id="p-school" hidden>
- <header><h1>School</h1><p><b id="sleft" style="font-weight:600"></b><span id="sleft2"></span></p></header>
- <div class="note" role="status"></div>
- <div class="sch">
-  <section><div class="bar"><h2 id="srange" aria-live="polite" style="font-size:24px"></h2><div class="arrows"><button id="sprev" aria-label="Previous week"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="snext" aria-label="Next week"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-   <div class="pie" id="spie"></div><button class="btn quiet" id="snow">Back to this week</button></section>
-  <section><div class="bar"><div class="seg" id="stabs" role="group" aria-label="Show"></div><button class="btn" id="sadd" disabled>Add task</button></div><p id="ssay" role="alert"></p><div id="slist"></div></section>
- </div>
- <section id="ssetup" hidden><h2>Connect Canvas <span>About two minutes, once</span></h2><ol>
-  <li>Open <a href="https://canvas.instructure.com/calendar" target="_blank" rel="noopener">your Canvas calendar</a>. Select Calendar Feed on the right side, then copy the link. Keep it private, because anyone who has it can see your calendar.</li>
-  <li>Open <a href="https://calendar.google.com/calendar/r/settings/addbyurl" target="_blank" rel="noopener">Add by URL in Google Calendar</a>, on a computer. Use the Google account that you connected to Claude. Paste the link and select Add calendar.</li>
-  <li>Keep the word Canvas in the calendar's name, because this page looks for it. Then come back and select Refresh.</li></ol>
-  <p>Google checks Canvas on its own schedule, so a new assignment can take up to a day to appear.</p></section>
- <dialog class="sheet" id="sform" aria-labelledby="sf-t"><form><h2 id="sf-t"></h2>
-  <label>Task<input id="sf-name" required maxlength="120" autocomplete="off"></label>
-  <label>Course, if any<input id="sf-course" maxlength="40" list="sf-list" autocomplete="off"></label><datalist id="sf-list"></datalist>
-  <label>Due<input id="sf-date" type="date" required></label>
-  <p role="alert"></p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn">Save</button><button type="button" class="btn quiet" id="sf-no">Cancel</button><button type="button" class="btn quiet" id="sf-del" style="margin-left:auto;color:var(--red)">Delete</button></div>
- </form></dialog>
-</main>
 <fieldset id="dock" aria-label="Pages"></fieldset>
 <button id="look"></button>
 <script>
@@ -439,30 +439,35 @@ const local=d=>`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}T00
 // pages
 const nav=[['home','Home','<path d="M10.700 3.500a2 2 0 012.600 0l7 6a2 2 0 01.700 1.500V18a3 3 0 01-3 3h-3v-5a1 1 0 00-1-1h-4a1 1 0 00-1 1v5H6a3 3 0 01-3-3v-7a2 2 0 01.700-1.500z"/>'],
 ['goals','Goals','<path fill-rule="evenodd" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 3a7 7 0 110 14 7 7 0 010-14zm0 3.500a3.500 3.500 0 100 7 3.500 3.500 0 000-7z"/>'],
-['school','School','<path d="M12 3L1 9l11 6 9-4.900V16a1 1 0 002 0V9zM5 13.200V17c0 1.700 3.100 3.500 7 3.500s7-1.800 7-3.500v-3.800L12 17z"/>'],
 ['work','Work','<path fill-rule="evenodd" d="M8 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a3 3 0 013 3v9a3 3 0 01-3 3H6a3 3 0 01-3-3V9a3 3 0 013-3zm2 0h4V5a1 1 0 00-1-1h-2a1 1 0 00-1 1z"/>'],
+['school','School','<path d="M12 3L1 9l11 6 9-4.900V16a1 1 0 002 0V9zM5 13.200V17c0 1.700 3.100 3.500 7 3.500s7-1.800 7-3.500v-3.800L12 17z"/>'],
 ['news','AI News','<path fill-rule="evenodd" d="M5 4h11a2 2 0 012 2v2h1a2 2 0 012 2v7a3 3 0 01-3 3H6a3 3 0 01-3-3V6a2 2 0 012-2zm1 3v4h5V7zm7 0v2h2V7zm0 3.500v2h2v-2zM6 13.500v2h9v-2z"/>'],
 ['health','Health','<path d="M12 21S3 15.500 3 9.300A5 5 0 0112 6.300a5 5 0 019 3C21 15.500 12 21 12 21z"/>'],
 ['finance','Finance','<path fill-rule="evenodd" d="M6 4h11a2 2 0 012 2v1a2 2 0 012 2v9a2 2 0 01-2 2H6a3 3 0 01-3-3V7a3 3 0 013-3zm0 2a1 1 0 000 2h11V6zm11 6a1.500 1.500 0 100 3 1.500 1.500 0 000-3z"/>']]
 $('dock').innerHTML='<div id="me"><img src="me.svg" alt=""><b>Sample User</b></div>'+nav.map(([k,t,d],i)=>`<label class="${i==2||i==5?'gap':''}"><input type="radio" name="t" id="t-${k}" value="${k}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span>${t}</span></label>`).join('')
-// Trial: Goals sits below Home on one scrolling page. Set joined to false to make it a page of its own again.
-const joined=true,pair=k=>joined&&(k=='home'||k=='goals');let spot='',aim=0,hold=false
-const show=e=>{const h=location.hash.slice(1),k=nav.some(n=>n[0]==h)?h:'home',near=e&&pair(k)&&pair(spot)
- for(const [n] of nav)$('p-'+n).hidden=!(n==k||pair(k)&&pair(n))
- document.body.classList.toggle('joined',pair(k));spot=k;hold=joined&&k=='goals';aim=Date.now()+(near?1000:200);$('t-'+k).checked=true
- scrollTo({top:joined&&k=='goals'?$('p-goals').offsetTop:0,behavior:near?'auto':'instant'})
-  // the hours can only be scrolled while the calendar is on screen
- if(pair(k)&&!near||k=='home'&&!joined)setTimeout(()=>{drawn='';drawMonth();if(h=='calendar')$('full').scrollIntoView()})}
-// click, not change, so that choosing the current page again scrolls back to its start
+// Each group is one long page. Choosing a section scrolls to it, and the sidebar follows the scroll.
+const groups=[['home','goals'],['work','school','news'],['health','finance']],groupOf=k=>groups.find(g=>g.includes(k))
+let spot='',aim=0,hold=0
+// spot is the section in view; sections load their data when a 'spot' event names them
+const arrive=k=>{spot=k;$('t-'+k).checked=true;dispatchEvent(new Event('spot'))}
+const show=e=>{const h=location.hash.slice(1),k=nav.some(n=>n[0]==h)?h:'home',g=groupOf(k),near=e&&g==groupOf(spot),first=k==g[0]
+ for(const [n] of nav){const m=$('p-'+n);m.hidden=!g.includes(n);m.classList.toggle('more',n!=g.at(-1))}
+ hold=first?0:Date.now()+8000;aim=Date.now()+(near?1000:200)
+ scrollTo({top:first?0:$('p-'+k).offsetTop,behavior:near?'auto':'instant'})
+ // the hours can only be scrolled while the calendar is on screen
+ if(g[0]=='home'&&!near)setTimeout(()=>{drawn='';drawMonth();if(h=='calendar')$('full').scrollIntoView()})
+ arrive(k)}
+// click, not change, so that choosing the current section again scrolls back to its start
 $('dock').onclick=e=>{const k=e.target.value;if(!k)return;if(location.hash=='#'+k)show(e);else location.hash=k}
 addEventListener('hashchange',show);show()
-// Home grows while it loads, so Goals stays in place until the first touch, key or wheel
-for(const t of['wheel','touchstart','pointerdown','keydown'])addEventListener(t,()=>hold=false,{passive:true,capture:true})
-new ResizeObserver(()=>{if(hold&&Date.now()>aim-800)scrollTo({top:$('p-goals').offsetTop,behavior:'instant'})}).observe($('p-home'))
-// the sidebar follows the scroll, except while a click is still scrolling; Goals opens on today
-addEventListener('scroll',()=>{if(!pair(spot)||Date.now()<aim)return
- const y=$('p-goals').getBoundingClientRect().top/innerHeight,k=spot=='goals'?y>.6?'home':'goals':y<.4?'goals':'home'
- if(k!=spot){spot=k;$('t-'+k).checked=true;if(k=='goals')gend()}},{passive:true})
+// Sections grow while they load, so the chosen one stays in place for a few seconds, or until the first touch, key or wheel
+for(const t of['wheel','touchstart','pointerdown','keydown'])addEventListener(t,()=>hold=0,{passive:true,capture:true})
+const grown=new ResizeObserver(()=>{if(Date.now()<hold&&Date.now()>aim-800)scrollTo({top:$('p-'+spot).offsetTop,behavior:'instant'})});for(const [n] of nav)grown.observe($('p-'+n))
+addEventListener('scroll',()=>{if(Date.now()<Math.max(aim,hold))return
+ const g=groupOf(spot),y=i=>$('p-'+g[i]).getBoundingClientRect().top/innerHeight;let i=g.indexOf(spot)
+ while(i+1<g.length&&y(i+1)<.4)i++
+ while(i&&y(i)>.6)i--
+ if(g[i]!=spot)arrive(g[i])},{passive:true})
 // light or dark: the choice is kept in this browser; until one is made, the page follows Claude or the device
 const root=document.documentElement,sayLook=()=>{const d=root.dataset.look=='dark';$('look').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d?'M12 7a5 5 0 100 10 5 5 0 000-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM3.500 4.900l1.400-1.400 2.800 2.800-1.400 1.400zM16.300 17.700l1.400-1.400 2.800 2.800-1.400 1.400zM3.500 19.100l2.800-2.800 1.400 1.400-2.800 2.800zM16.300 6.300l2.800-2.800 1.400 1.400-2.800 2.800z':'M20.500 14.300A8.800 8.800 0 019.700 3.500 9 9 0 1020.500 14.300z'}"/></svg><span>${d?'Light mode':'Dark mode'}</span>`;$('look').ariaLabel=`Switch to ${d?'light':'dark'} mode`}
 let picked=''
@@ -585,7 +590,7 @@ $('grid').onclick=e=>{const t=e.target.closest('[data-i],[data-day],[data-new],[
  editEvent({s:at(half),e:at(half+2)})}
 const fresh=()=>{const n=new Date(),d=same(cur,n)?n:cur,h=same(cur,n)?n.getHours()+1:9,at=x=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),x);editEvent({s:at(h),e:at(h+1)})}
 $('mnew').onclick=fresh
-addEventListener('keydown',e=>{if($('p-home').hidden||spot=='goals'||$('ev').open||e.metaKey||e.ctrlKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
+addEventListener('keydown',e=>{if(spot!='home'||$('ev').open||e.metaKey||e.ctrlKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
  const f={d:()=>setMode('day'),w:()=>setMode('week'),m:()=>setMode('month'),t:()=>go(new Date()),j:()=>step(1),k:()=>step(-1),c:fresh}[e.key];if(f){e.preventDefault();f()}})
 
 // event window: details, then the form
@@ -733,7 +738,7 @@ async function loadGoals(){
  gdb.collection('goaldays').onSnapshot(...take('log',s=>Object.fromEntries(s.docs.map(d=>[d.id,d.data()]))))}
 // opening the page always starts on today, so taps never land on a day picked earlier
 const gend=()=>{gsel=day0(new Date());drawGoals();$('gyr').scrollLeft=1e4}
-addEventListener('hashchange',gend)
+addEventListener('spot',()=>{if(spot=='goals')gend()})
 gend();loadGoals()
 
 // finance: amounts are whole cents; finance/plan holds the plan, every other document is one bill, purchase or deposit
@@ -1016,7 +1021,7 @@ async function loadBank(refresh){
   basked=/^(not_in_manifest|approval_required|consent_required|not_granted)$/.test(c)
   bsay(({needs_reauth:'Your bank link needs you to sign in again in Claude, under Personal Finance.',server_not_connected:gone,server_not_found:gone,selection_required:'Claude needs you to choose which finance connection to use.',approval_required:allow,not_in_manifest:allow,not_granted:allow,consent_required:allow,blocked_by_policy:'Claude does not let this page read your accounts.',rate_limited:'Your accounts were read too often. Try again in a few minutes.',shape:'Your bank data came back in a form this page does not know.'}[c]||'Your accounts could not be read.')+(bank?' Showing the last numbers.':' Showing what you typed in.'),true)
  }finally{bbank=false;drawFinance()}}
-const openBank=()=>{if(location.hash=='#finance'&&!document.hidden)loadBank()}
+const openBank=()=>{if(spot=='finance'&&!document.hidden)loadBank()}
 // a refusal is remembered by Claude, so calling again is not enough: ask for the permission itself first
 async function askBank(){
  if(bbank)return
@@ -1025,7 +1030,7 @@ async function askBank(){
  await Promise.resolve(perms?.request?.(['mcp:'+banks[0]])).catch(()=>{});brefused=true
  await loadBank(true);if(bank)brefused=basked=false}
 $('fbank').lastElementChild.onclick=()=>basked?askBank():loadBank(true)
-addEventListener('hashchange',openBank);addEventListener('visibilitychange',openBank)
+addEventListener('spot',openBank);addEventListener('visibilitychange',openBank)
 
 // school: assignments come from the Canvas feed that Google Calendar subscribes to. The feed does not say what is
 // handed in, so school/<id> holds one task added here, or one tick on a Canvas item.
@@ -1180,8 +1185,8 @@ async function loadHealth(refresh){
   hnote(why(e).replaceAll('Google Calendar','Google Drive').replace('show your events','show your health data')+(Object.keys(hdays).length?' Showing the last data loaded.':''),'Try again')}}
 $('hscript').value=receiver
 $('hcopy').onclick=async()=>{$('hscript').select();let ok=false;try{await navigator.clipboard.writeText(receiver);ok=true}catch{ok=document.execCommand('copy')};$('hcopy').textContent=ok?'Copied':'Press Command C to copy'}
-const openHealth=()=>{if(location.hash=='#health'&&!document.hidden)loadHealth()}
-addEventListener('hashchange',openHealth);addEventListener('visibilitychange',openHealth);setInterval(openHealth,3600000)
+const openHealth=()=>{if(spot=='health'&&!document.hidden)loadHealth()}
+addEventListener('spot',openHealth);addEventListener('visibilitychange',openHealth);setInterval(openHealth,3600000)
 // health log: health/plan is the exercise week that repeats, health/goals the targets, and health/2026-12-31 one day:
 // water, sleep, weight, done, food:[what was eaten] and plan:{breakfast:what was planned}
 let hdb=null,hlog={},hsaw=null,hready=false,hsel=day0(new Date()),hbusy=0,hq=Promise.resolve(),hdo=null,hpick=day0(new Date())
@@ -1324,10 +1329,10 @@ function drawWork(){
  if(jobs)$('wbars').ariaLabel='Applications each day: '+days.map((d,i)=>`${md(d)}, ${per[i]}`).join('. ')
  const last=Math.max(...(jobs||[]).map(j=>+j.d).filter(d=>d<=Date.now()));$('wlast').hidden=!!sum||!isFinite(last);$('wlast').textContent=isFinite(last)?`Your tracker's last application is from ${md(new Date(last))}`:''
  drawInterviews()}
-const openWork=()=>{if(location.hash=='#work'&&!document.hidden){loadJobs()}}
-addEventListener('hashchange',openWork);addEventListener('visibilitychange',openWork)
+const openWork=()=>{if(spot=='work'&&!document.hidden){loadJobs()}}
+addEventListener('spot',openWork);addEventListener('visibilitychange',openWork)
 
-// AI news: Claude searches the web once a day, when Home or AI News is opened, and the result is saved in brief/news.
+// AI news: Claude searches the web once a day, when AI News comes into view, and the result is saved in brief/news.
 // The question holds nothing private, because search terms leave Claude.
 const newsAsk=now=>`Search the web for the latest AI news. Today is ${fmt(now,{dateStyle:'long'})}.
 Find up to 4 new Claude features or releases from Anthropic and up to 5 other important AI stories, all published in the last 14 days. Put the most important story first. Prefer official announcements and established news sites.
@@ -1382,8 +1387,8 @@ async function getNews(){
 $('ngo').onclick=getNews
 $('nseg').onclick=e=>{const b=e.target.closest('button');if(b){nshow=b.dataset.a;drawNews()}}
 // once a day by itself; after a failure it waits six hours or for the button
-addEventListener('hashchange',()=>maybeNews())
-function maybeNews(){if(nready&&!/^#(goals|school|work|health|finance)$/.test(location.hash)&&!document.hidden&&Date.now()-ntried>216e5&&!(news&&same(new Date(news.at),new Date())))getNews()}
+addEventListener('spot',()=>maybeNews())
+function maybeNews(){if(nready&&spot=='news'&&!document.hidden&&Date.now()-ntried>216e5&&!(news&&same(new Date(news.at),new Date())))getNews()}
 
 // brief: one Claude answer fills Home and Work, saved in brief/now so that opening the page again asks nothing
 const urgent=/interview|assessment|challenge|next step|offer|deadline|\bdue\b|expire|schedul|action required|reminder|respond|verify|payment/i,jobby=/application|applying|recruit|candidate/i
@@ -1504,7 +1509,7 @@ const tick=()=>{const n=new Date(),h=n.getHours()
 tick();setInterval(tick,1000);drawBrief();drawMonth();note('Connecting to your calendar…')
 setInterval(()=>{if(mcp&&!document.hidden)load()},600000)
 addEventListener('visibilitychange',()=>{if(mcp&&!document.hidden&&Date.now()-at>300000)load()})
-Promise.resolve(window.claude?.use?.('mcp')).catch(()=>null).then(m=>{mcp=m||null;load();openHealth();openWork();if(mcp)openBank();else if(location.hash=='#finance')bsay('Open this page in Claude, signed in, to see your accounts.')})
+Promise.resolve(window.claude?.use?.('mcp')).catch(()=>null).then(m=>{mcp=m||null;load();openHealth();openWork();if(mcp)openBank();else if(spot=='finance')bsay('Open this page in Claude, signed in, to see your accounts.')})
 }
 </script>
 </body></html>
