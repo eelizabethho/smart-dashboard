@@ -11,7 +11,7 @@ b=budget(plan,[...items,{kind:'save',amount:60000,date:'2026-02-11'}],now)
 assert.equal(b.left,69950) // saving more than planned lowers what is left
 b=budget(plan,[...items,{kind:'spend',amount:200000,date:'2026-02-28'}],new Date(2026,1,28))
 assert.equal(b.left,-100050);assert.equal(b.daily,0);assert.equal(b.days,1)
-const page=readFileSync(new URL('../index.html',import.meta.url),'utf8'),{recurring,bankItems,readBank,payee,asBills}=new Function(page.match(/function readBank[\s\S]*?\n(?=const asDay)/)[0]+'return{recurring,bankItems,readBank,payee,asBills}')()
+const page=readFileSync(new URL('../index.html',import.meta.url),'utf8'),{recurring,bankItems,readBank,payee,asBills,repeats,runway}=new Function(page.match(/function readBank[\s\S]*?\n(?=const asDay)/)[0]+'return{recurring,bankItems,readBank,payee,asBills,repeats,runway}')()
 const out=(name,cat,amount,...dates)=>dates.map(date=>({name,cat,amount,date,kind:'out'}))
 const moves=[...out('Music','Subscriptions',1000,'2025-12-05','2026-01-05','2026-02-05'),...out('Rent','Rent',90000,'2025-11-28','2025-12-28','2026-01-28'),...out('Cafe','Food',500,'2026-02-01','2026-02-03','2026-02-10'),{name:'To savings',cat:'Transfer',kind:'move',amount:20000,date:'2026-02-02'},{name:'Pay',cat:'Income',kind:'in',amount:150000,date:'2026-02-01'}]
 assert.deepEqual(recurring(moves,now).map(x=>[x.name,x.next,x.bill]),[['Music','2026-03-05',false],['Rent','2026-02-28',true]])
@@ -46,4 +46,11 @@ assert.equal(budget(plan,asBills([{...sub('Gym',1500),from:'2026-02-24'},{kind:'
 const wash=out('Corner Shop','Shopping',900,'2026-01-09','2026-02-09');assert.equal(bankItems({moves:wash},[],now).all.length,1);assert.equal(bankItems({moves:wash},[{kind:'hide',name:'Corner Shop'}],now).all.length,0)
 assert.equal(bankItems({moves:out('Tool Co','Shopping',800,'2025-12-20','2026-01-20')},[sub('Tool',700)],now).items.find(x=>x.kind=='bill').amount,800)
 assert.ok(payee(sub('Apple',300),{name:'iCloud Subscription',amount:300}))
+// a plan without income: bills come out first, and money that has not arrived yet cannot be spent early
+const d=(m,x)=>new Date(2026,m,x),from=d(1,1),lasts=(w,cash,out,pay,end)=>{for(let t=from,c=cash;t<=end;t=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)){c-=w/7;for(const x of out)if(+x.date==+t)c-=x.amount;if(c<-1)return false;for(const x of pay)if(+x.date==+t)c+=x.amount}return true}
+assert.deepEqual(repeats(d(0,31),100,d(3,1)).map(x=>x.date.getDate()),[31,28,31]);assert.equal(repeats(d(1,7),100,d(11,31),true).length,1)
+let way=runway(70000,[],[],d(1,28),from);assert.equal(way.weeks,4);assert.equal(way.week,17500)
+way=runway(70000,repeats(d(1,10),10000,d(1,28)),[],d(1,28),from);assert.equal(way.week,15000)
+assert.equal(runway(5000,repeats(d(1,10),10000,d(1,28)),[],d(1,28),from).short,5000)
+for(const pay of[[],repeats(d(2,15),80000,d(4,31)),repeats(d(1,20),5000,d(4,31))]){const out=[...repeats(d(1,24),1500,d(4,31)),...repeats(d(1,3),12000,d(4,31)),{date:d(1,7),amount:4900}],w=runway(180000,out,pay,d(4,31),from).week;assert.ok(lasts(w,180000,out,pay,d(4,31)));assert.ok(!lasts(w+200,180000,out,pay,d(4,31)))}
 console.log('ok')
