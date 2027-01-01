@@ -24,6 +24,6 @@ assert.match(plainBrief([ev(at(15),at(16))],now),/^Next is Event at 3/)
 const readNews=new Function(html.split('// news:start')[1].split('// news:end')[0]+'return readNews')()
 const story=(title,date,url)=>({about:'AI',title,text:'It shipped.',date,url}),from=[{url:'https://www.example.com/a/'},{url:'https://example.com/old'},{url:'https://example.com/next'},{url:'javascript:alert(1)'}]
 const read=readNews('Here: '+JSON.stringify({items:[story('Older','2026-12-28','https://example.com/a'),story('New','2027-01-03','https://example.com/a?ref=x'),story('Invented','2027-01-03','https://example.com/made-up'),story('Old','2026-11-01','https://example.com/old'),story('Future','2027-02-01','https://example.com/next'),story('No date','','https://example.com/a'),story('Script','2027-01-03','javascript:alert(1)'),null]}),from,now)
-assert.deepEqual(read.map(x=>x.title),['New','Older'],'news needs a real source and a recent date, newest first')
+assert.deepEqual(read.map(x=>x.title),['Older','New'],'news needs a real source and a recent date; the top story leads')
 assert.equal(read[0].text,'It shipped');assert.equal(read[0].url,from[0].url,'links come from the search, never from the answer');assert.equal(readNews('no json',from,now),null)
 console.log('ok')
