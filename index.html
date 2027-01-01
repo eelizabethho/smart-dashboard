@@ -1287,7 +1287,7 @@ async function loadHealth(refresh){
   const got=readHealth(files.length?fileText(await drive('download_file_content',{fileId:files[0].id,exportMimeType:'text/csv'},refresh)):'')
   if(me!=hturn)return
   hdays=got.days;const any=Object.keys(hdays).length,none=[['steps','steps'],['energy','Move'],['exercise','Exercise'],['stand','Stand']].filter(([n])=>!Object.values(hdays).some(d=>d[n]!=null)).map(x=>x[1])
-  $('hsetup').hidden=!!any;drawHealth()
+  $('hsetup').hidden=!!any;drawLog()
   hnote(any?`Synced ${fmt(new Date(got.at),{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${none.length?`. Your shortcut has not sent: ${none.join(', ')}`:''}`:files.length?'Google is ready. Run the shortcut on your iPhone.':'Not set up yet','Refresh')
  }catch(e){if(me!=hturn)return
   if(denied.includes(e?.code)){hdays={};drawHealth()}
@@ -1324,9 +1324,11 @@ function weightPace(lb,date,last,now){
  return date<from?{from}:{ok:true}}
 // plan:end
 const hsay=t=>{$('hsay').hidden=!t;$('hsay').textContent=t}
+// the weekly plan, or an empty one when this week has workouts of its own
+const ownPlan=now=>hlog.plan?.days||(Array.from({length:7},(_,i)=>add(now,i-now.getDay())).some(d=>hlog[key(d)]?.workout)?[]:null)
 function drawLog(){
- const now=day0(new Date()),f=document.activeElement?.id,own=hlog.plan?.days,{week}=hdaysOf(hlog,own||(hready?starter:[]),now),{month}=hdaysOf(hlog,own||[],now,hmon),did=week.filter(x=>x.done).length,due=week.filter(x=>x.text).length
- $('hcount').textContent=own?`${did} of ${plural(due,'workout')}`:'';$('hcount2').textContent=own?'This week':''
+ const now=day0(new Date()),f=document.activeElement?.id,own=ownPlan(now),{week}=hdaysOf(hlog,own||(hready?starter:[]),now),{month}=hdaysOf(hlog,own||[],now,hmon),did=week.filter(x=>x.done).length,due=week.filter(x=>x.text).length
+ $('hcount').textContent=own?`${did} of ${plural(due,'active day')}`:'';$('hcount2').textContent=own?'This week':''
  $('hplan-t').textContent=!hready?'':own?'':'Suggested';$('hstart').hidden=!hready||!!own
  $('hweek').innerHTML=!hready?'<p class="sub">Your plan will appear here</p>':week.map((x,i)=>{const day=esc(fmt(x.d,{weekday:'long'})),t=`<time>${x.now?'Today':esc(fmt(x.d,{weekday:'short'}))}</time><b class="${x.text?'':'off'}">${esc(x.text||'Rest')}</b>`
   return`<div class="todo hw ${x.now?'now':''}">${own?`${x.text&&!x.next?`<button class="tk" id="hd-${i}" data-done="${i}" aria-pressed="${!!x.done}" aria-label="${day} done: ${esc(x.text)}"></button>`:'<span style="width:48px;flex:none"></span>'}<button class="nm" id="hp-${i}" data-plan="${i}" aria-label="Change ${day}: ${esc(x.text||'Rest')}">${t}</button>`:`<div class="nm">${t}</div>`}</div>`}).join('')
@@ -1349,7 +1351,7 @@ function drawLog(){
  const sun=add(hpick,-hpick.getDay()),w=Array.from({length:7},(_,i)=>add(sun,i)),pk=key(hpick),dp=hlog[pk]||{},todo=hdaysOf({[pk]:dp},own||[],now,hpick).month[hpick.getDate()-1]
  $('hpd').textContent=fmt(hpick,{weekday:'long',month:'long',day:'numeric'})
  const line=(id,data,small,text,side='')=>`<button class="row" id="${id}" ${data} ${off}><span><small>${small}</small><b>${esc(text)}</b></span><span>${esc(side)}</span></button>`
- $('hpday').innerHTML=[todo.text&&line('hpw',`data-work="${pk}"`,'Workout',todo.text,todo.done?'Done':''),...meals.map(m=>{const x=dp.plan?.[m];return x&&line('hpm-'+m,`data-slot="${m}" data-on="${pk}"`,m,x.text,x.kcal!=null?x.kcal+' kcal':'')}),dp.note&&line('hnoteb',`data-note="${pk}"`,'Note',dp.note),...(dp.targets||[]).map(t=>line('ht-'+esc(t.id),`data-target="${esc(t.id)}"`,t.type=='weighin'?'Weigh-in':'Target',t.type=='weighin'?(dp.weight!=null?dp.weight+' lb':'Planned'):markText(t),habits.includes(t.type)&&hpick<=now?soFar(t,hpick)+' so far':''))].filter(Boolean).join('')||'<p class="sub">Nothing planned yet</p>'
+ $('hpday').innerHTML=[todo.text&&line('hpw',`data-work="${pk}"`,'Workout',todo.text,todo.done?'Done':''),...meals.map(m=>{const x=dp.plan?.[m];return x&&line('hpm-'+m,`data-slot="${m}" data-on="${pk}"`,m,x.text,x.kcal!=null?x.kcal+' kcal':'')}),dp.note&&line('hnoteb',`data-note="${pk}"`,'Note',dp.note),...(dp.targets||[]).map(t=>line('ht-'+esc(t.id),`data-target="${esc(t.id)}"`,t.type=='weighin'?'Weigh-in':'Target',t.type=='weighin'?(dp.weight!=null?dp.weight+' lb':'Planned'):markText(t),habits.includes(t.type)&&hpick<=now&&soFar(t,hpick)!=null?soFar(t,hpick)+' so far':''))].filter(Boolean).join('')||'<p class="sub">Nothing planned yet</p>'
  if(hpace?.k!=pk)hpace=null
  $('hpace').innerHTML=hpace?`<p class="sub">This is faster than the usual safe pace of about 1 lb a week. Water weight can move a few pounds either way.</p><button class="btn quiet" id="hlater" data-later="1">Move to ${esc(fmt(new Date(hpace.to+'T00:00'),{month:'long',day:'numeric'}))}</button>`:''
  $('htadd').disabled=!hready
@@ -1383,7 +1385,7 @@ function askWork(d,every){
   if(v.every)await hwrite('plan',o=>({days:(o.days||Array(7).fill('')).map((t,n)=>n==wd?text:t)}))
   if(!v.every||hlog[k]?.workout!=null)await hwrite(k,()=>({workout:v.every?null:text}))},own!=null&&(()=>hwrite(k,()=>({workout:null}))))}
 $('hweek').onclick=e=>{const b=e.target.closest('button');if(!b)return
- const x=hdaysOf(hlog,hlog.plan.days,new Date()).week[+(b.dataset.done??b.dataset.plan)]
+ const x=hdaysOf(hlog,ownPlan(day0(new Date()))||[],new Date()).week[+(b.dataset.done??b.dataset.plan)]
  if(b.dataset.done)return hput(key(x.d),()=>({done:x.done?'':x.text}))
  askWork(x.d,true)}
 // show a month, with today picked when it is there and the first day when it is not
@@ -1440,11 +1442,11 @@ Lunch:[['Chicken, rice, broccoli and avocado bowl',600,40,65,20],['Turkey and ch
 Dinner:[['Salmon, potatoes and green beans',620,38,55,28],['Beef and vegetable stir-fry with rice',640,38,72,22],['Bean and vegetable chili with rice and cheese',630,28,90,18],['Chicken fajitas with peppers, beans and tortillas',650,42,70,22]],
 Snacks:[['Apple with peanut butter',300,7,32,16],['Cheese, crackers and grapes',290,10,32,13],['Hummus with pita and cucumber',280,9,36,11],['Trail mix and a glass of milk',340,14,32,17]]}
 // targets for a day: [name in the form, how it reads, largest amount, step]
-const aims={water:['Water, cups that day',v=>plural(v,'cup')+' of water',40,1],sleep:['Sleep, hours that night',v=>plural(v,'hour')+' of sleep',24,.5],meals:['Regular meals that day',v=>plural(v,'meal'),6,1],workouts:['Workouts that week',v=>plural(v,'workout')+' that week',14,1],weight:['Weight',v=>v+' lb'],weighin:['Weigh-in',()=>'Weigh-in']},habits=['water','sleep','meals','workouts']
+const aims={water:['Water, cups that day',v=>plural(v,'cup')+' of water',40,1],sleep:['Sleep, hours that night',v=>plural(v,'hour')+' of sleep',24,.5],meals:['Regular meals that day',v=>plural(v,'meal'),6,1],workouts:['Workouts that week',v=>plural(v,'workout')+' that week',14,1],steps:['Steps that day',v=>v.toLocaleString()+' steps',100000,1],weight:['Weight',v=>v+' lb'],weighin:['Weigh-in',()=>'Weigh-in']},habits=['steps','water','sleep','meals','workouts']
 let hpace=null
 const markText=t=>aims[t.type]?.[1](t.value)||''
 const lastLb=()=>{const k=Object.keys(hlog).filter(x=>/^\d{4}-/.test(x)&&x<=key(new Date())&&hlog[x].weight!=null).sort().at(-1);return k&&hlog[k].weight}
-const soFar=(t,d)=>{const o=hlog[key(d)]||{};return t.type=='meals'?new Set((o.food||[]).map(mealOf)).size:t.type=='workouts'?Array.from({length:d.getDay()+1},(_,i)=>add(d,-i)).filter(x=>hlog[key(x)]?.done).length:o[t.type]||0}
+const soFar=(t,d)=>{const o=hlog[key(d)]||{};return t.type=='steps'?hdays?.[key(d)]?.steps?.toLocaleString():t.type=='meals'?new Set((o.food||[]).map(mealOf)).size:t.type=='workouts'?Array.from({length:d.getDay()+1},(_,i)=>add(d,-i)).filter(x=>hlog[key(x)]?.done).length:o[t.type]||0}
 const tooLow='That is below a healthy weight, so it is not saved here. A doctor or dietitian can help you choose a goal.'
 // one target of each kind a day
 const withMark=x=>o=>({targets:[...(o.targets||[]).filter(y=>y.id!=x.id&&y.type!=x.type),x]}),noMark=t=>o=>({targets:(o.targets||[]).filter(y=>y.id!=t.id)}),say=x=>{throw Object.assign(Error('form'),{say:x})}
