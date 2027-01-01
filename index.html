@@ -204,9 +204,12 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-o
 .wt .aim b{position:absolute;right:0;bottom:4px;font-size:13px;font-weight:600;color:var(--soft)}.wt .ends{position:absolute;top:100%;left:0;right:0;margin-top:8px}
 #hfood{gap:22px}.fch{display:grid;gap:28px}.pv{display:grid;gap:14px;align-content:center}.pv p{display:flex;justify-content:space-between;gap:12px;font-weight:600}.pv p span{color:var(--soft);font-weight:400;font-size:15px;font-variant-numeric:tabular-nums}.pv div{display:grid;gap:3px;margin-top:6px;min-height:9px;border-radius:99px}.pv div:empty{background:var(--ghost)}.pv i{height:9px;min-width:2px;border-radius:99px;background:var(--blue)}
 .meals{display:grid;gap:12px}.meals>div{background:var(--top);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}.meals h3{font-size:18px}.meals .row{padding:8px 0}.meals .exp{color:var(--soft);font-size:15px;overflow-wrap:anywhere}.meals .exp b{display:block;font-weight:500;color:var(--ink)}.meals .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.meals .btn{padding:0 16px}
-.wk{display:grid;gap:8px}.wk>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wk h3{grid-column:1/-1;font-size:16px;margin-top:8px}.wk h3.now{color:var(--link)}.wk .hd{display:none}.wk button{display:flex;flex-direction:column;border:0;border-radius:14px;background:var(--top);color:inherit;font:inherit;font-size:15px;text-align:left;padding:10px 14px;min-height:60px;cursor:pointer;overflow-wrap:anywhere}.wk button:hover{background:var(--fill)}.wk small{display:block;font-size:13px;color:var(--soft)}.wk b{font-weight:500}.wk .off{color:var(--soft)}
+/* the week's meals: a column a day on a wide screen, a list of days on a phone */
+.wk>div{display:grid;gap:8px;padding:14px 0;border-top:1px solid var(--line);align-content:start}.wk h3{display:flex;align-items:baseline;gap:6px;font-size:16px;font-weight:600}.wk h3 span{font-weight:400;color:var(--soft);font-size:14px}.wk h3.now,.wk h3.now span{color:var(--link)}.wk button{border:0;border-radius:16px;color:inherit;font:inherit;font-size:15px;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.wk .ml{display:grid;gap:3px;padding:12px 14px;background:var(--top)}.wk .ml:hover{background:var(--fill)}.wk small{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft)}.wk b{font-weight:600;line-height:1.3}.wk svg{width:16px;height:16px;flex:none;fill:none;stroke:light-dark(#b85600,#ff9f0a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wk>div:not(:has(.ml)),.wk .free{display:none}.wk .none{color:var(--soft)}
 @media(min-width:620px){.meals{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1000px){.fch{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}.meals{grid-template-columns:repeat(4,minmax(0,1fr))}.wk>div,.wk .hd{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr))}.wk h3{grid-column:auto;margin:0;align-self:center}.wk .hd{color:var(--soft);font-size:14px;font-weight:600;padding-top:4px}.wk .hd span{padding-left:14px}.wk button .ml{display:none}}
+@media(min-width:1000px){.fch{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}.meals{grid-template-columns:repeat(4,minmax(0,1fr))}.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.wk>div,.wk>div:not(:has(.ml)){display:flex;flex-direction:column;border:0;padding:0}.wk h3{padding:0 4px 4px}.wk .ml{padding:12px}.wk .free{display:block;flex:1;min-height:48px;padding:12px;background:none;color:transparent}.wk .free:hover,.wk .free:focus-visible{background:var(--top);color:var(--soft)}.wk .none{grid-column:1/-1;padding:0 4px}}
 #hf-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#hf-in label:not(.half){grid-column:1/-1}#hf-in .ck{display:flex;align-items:center;gap:10px;min-height:44px}#hf-in .ck input{width:20px;height:20px;accent-color:var(--blue)}
 #hsetup{margin-bottom:12px}#hsetup textarea{width:100%;border:0;border-radius:14px;padding:14px;background:var(--top);color:var(--ink);font:13px/1.45 ui-monospace,Menlo,monospace;resize:vertical}#hsetup ol{margin:0;padding-left:22px;display:grid;gap:10px}#hsetup a{color:var(--link);font-weight:600}
 
@@ -370,7 +373,7 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
  <div id="hplan">
   <section class="hcal"><div><div class="bar" style="flex-wrap:nowrap"><select id="hmonth-s" aria-label="Month"></select><div class="arrows"><button id="hmp" data-mon="-1" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hmn" data-mon="1" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="hm" id="hmonth"></div><div class="hkey" aria-hidden="true"><span><i class="w"></i>Workout</span><span><i class="e"></i>Meals</span><span><i class="t"></i>Target or note</span></div></div>
   <div><h2 id="hpd" aria-live="polite"></h2><div id="hpday"></div><div id="hpace" role="status"></div><div><select class="btn quiet" id="htadd" aria-label="Add to this day" disabled><option value="">Add</option><option value="weight">Weight</option><option value="weighin">Weigh-in</option><option value="workout">Workout</option><optgroup label="Meal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option></optgroup><option value="note">Note</option><option value="habit">Habit target</option></select></div></div></section>
-  <section><div class="bar"><h2>Meal plan <span id="hwk-t"></span></h2><div class="tools"><button class="btn quiet" id="hcopyw" data-copy="1">Copy the week before</button><div class="arrows"><button id="hwp" data-week="-1" aria-label="Previous week"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hwn" data-week="1" aria-label="Next week"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div><div class="wk" id="hwk"></div></section>
+  <section><div class="bar"><h2>Meal plan <span id="hwk-t"></span></h2><div class="tools"><button class="btn quiet" id="hcopyw" data-copy="1">Copy the week before</button><button class="btn" id="hmadd" data-madd="1" disabled>Add meal</button><div class="arrows"><button id="hwp" data-week="-1" aria-label="Previous week"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="hwn" data-week="1" aria-label="Next week"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div><div class="wk" id="hwk"></div></section>
   <section><h2>Workouts this week <span id="hplan-t"></span></h2><div id="hweek"></div><div id="hstart" hidden><p class="sub">General advice for adults is 150 minutes of moderate activity and two strength days a week. You can change any day.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="huse">Use this plan</button><button class="btn quiet" id="hown">Write my own</button></div></div></section>
  </div>
  <div class="head" style="margin:36px 0 16px"><h2>Apple Watch</h2></div>
@@ -1345,7 +1348,8 @@ function drawLog(){
  $('hpace').innerHTML=hpace?`<p class="sub">This is faster than the usual safe pace of about 1 lb a week. Water weight can move a few pounds either way.</p><button class="btn quiet" id="hlater" data-later="1">Move to ${esc(fmt(new Date(hpace.to+'T00:00'),{month:'long',day:'numeric'}))}</button>`:''
  $('htadd').disabled=!hready
  $('hwk-t').textContent=`${short(sun)} to ${short(w[6])}`;$('hcopyw').disabled=!hready||!copyWeek(sun).length
- $('hwk').innerHTML=`<div class="hd" aria-hidden="true"><span></span>${meals.map(m=>`<span>${m}</span>`).join('')}</div>${w.map((d,i)=>`<div><h3 class="${same(d,now)?'now':''}">${same(d,now)?'Today':esc(`${fmt(d,{weekday:'short'})} ${d.getDate()}`)}</h3>${meals.map(m=>{const x=hlog[key(d)]?.plan?.[m];return`<button id="hm-${i}-${m}" data-slot="${m}" data-on="${key(d)}" aria-label="${esc(`${fmt(d,{weekday:'long'})} ${m.toLowerCase()}: ${x?.text||'nothing planned'}`)}" ${off}><small class="ml">${m}</small><b class="${x?'':'off'}">${x?esc(x.text):'+'}</b>${x?`<small>${esc(facts(x))}</small>`:''}</button>`}).join('')}</div>`).join('')}`
+ $('hmadd').disabled=!hready
+ {const any=w.some(fed);$('hwk').innerHTML=w.map((d,i)=>{const day=fmt(d,{weekday:'long'});return`<div><h3 class="${same(d,now)?'now':''}">${esc(fmt(d,{weekday:'short'}))} <span>${same(d,now)?'Today':d.getDate()}</span></h3>${meals.map(m=>{const x=hlog[key(d)]?.plan?.[m];return x?`<button class="ml" id="hm-${i}-${m}" data-slot="${m}" data-on="${key(d)}" aria-label="${esc(`${day} ${m.toLowerCase()}: ${x.text}`)}" ${off}><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${mealIcon[m]}"/></svg>${m}</small><b>${esc(x.text)}</b><small>${esc(facts(x))}</small></button>`:''}).join('')}<button class="free" id="hmf-${i}" data-madd="${key(d)}" aria-label="Add a meal on ${day}" ${off}>Add a meal</button></div>`}).join('')+(any||!hready?'':'<p class="none">No meals planned this week</p>')}
  drawHealth()
  if(f&&$(f)!=document.activeElement)$(f)?.focus({preventScroll:true})}
 // make turns the stored day into the fields to change, so two devices never overwrite each other's day
@@ -1356,10 +1360,11 @@ function hput(k,make){
  hlog={...hlog,[k]:{...hlog[k],...make(hlog[k]||{})}};hbusy++;drawLog()
  hq=hq.then(()=>hwrite(k,make)).then(()=>hsay(''),()=>hsay('That did not save. Please try again.')).then(()=>{if(!--hbusy&&hsaw){hlog=hsaw;drawLog()}})}
 // one small form for every entry; fields are [name, label, value, input attributes, class]
-function hask(title,fields,save,del,tips=[]){
+function hideas(tips){
  $('hf-ideas').hidden=!tips.length;$('hf-ideas').lastElementChild.innerHTML=tips.map(([t,c],i)=>`<button type="button" class="row" data-i="${i}"><b>${esc(t)}</b><span class="sub">${c}</span></button>`).join('')
- $('hf-ideas').onclick=e=>{const x=tips[e.target.closest('button')?.dataset.i];if(x)['text',...macros].forEach((n,i)=>$('hform').querySelector(`[name=${n}]`).value=x[i])}
- $('hf-t').textContent=title;$('hf-in').innerHTML=fields.map(([n,l,v,a,c=''])=>{const t=Array.isArray(a)?`<select name="${n}">${a.map(([x,y])=>`<option value="${x}" ${x==v?'selected':''}>${esc(y)}</option>`).join('')}</select>`:`<input name="${n}" value="${esc(v)}" autocomplete="off" ${a}>`;return`<label class="${c}">${c=='ck'?t+l:l+t}</label>`}).join('')
+ $('hf-ideas').onclick=e=>{const x=tips[e.target.closest('button')?.dataset.i];if(x)['text',...macros].forEach((n,i)=>$('hform').querySelector(`[name=${n}]`).value=x[i])}}
+function hask(title,fields,save,del,tips=[]){
+ hideas(tips);$('hf-t').textContent=title;$('hf-in').innerHTML=fields.map(([n,l,v,a,c=''])=>{const t=Array.isArray(a)?`<select name="${n}">${a.map(([x,y])=>`<option value="${x}" ${x==v?'selected':''}>${esc(y)}</option>`).join('')}</select>`:`<input name="${n}" value="${esc(v)}" autocomplete="off" ${a}>`;return`<label class="${c}">${c=='ck'?t+l:l+t}</label>`}).join('')
  $('hf-del').hidden=!del;$('hform').querySelector('[role=alert]').textContent='';hdo={save,del};$('hform').showModal()}
 $('hform').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),to=hdo.save;fsave($('hform'),()=>to(v))}
 $('hf-no').onclick=()=>$('hform').close();$('hf-del').onclick=()=>fsave($('hform'),hdo.del)
@@ -1379,7 +1384,7 @@ $('hweek').onclick=e=>{const b=e.target.closest('button');if(!b)return
 const goMonth=d=>{const t=day0(new Date());hmon=d;hpick=t.getMonth()==d.getMonth()&&t.getFullYear()==d.getFullYear()?t:d;drawLog()}
 $('hmonth-s').onchange=e=>goMonth(new Date(e.target.value+'T00:00'))
 $('hplan').onclick=e=>{const b=e.target.closest('button');if(!b)return
- const {mon,pick,week,copy,work,slot,on,note,target,later}=b.dataset
+ const {mon,pick,week,copy,work,slot,on,note,target,later,madd}=b.dataset
  if(mon)return goMonth(new Date(hmon.getFullYear(),hmon.getMonth()+ +mon,1))
  if(pick||week){hpick=pick?new Date(pick+'T00:00'):add(hpick,7*week);hmon=new Date(hpick.getFullYear(),hpick.getMonth(),1);return drawLog()}
  if(copy)return copyWeek(add(hpick,-hpick.getDay())).forEach(([d,l])=>hput(d,o=>({plan:{...l,...Object.fromEntries(Object.entries(o.plan||{}).filter(x=>x[1]))}})))
@@ -1387,10 +1392,22 @@ $('hplan').onclick=e=>{const b=e.target.closest('button');if(!b)return
  if(later){const {k,x,to}=hpace;b.disabled=true;return moveMark(k,to,x).then(()=>{hpace=null;hsay('');drawLog()},()=>{b.disabled=false;hsay('That did not save. Please try again.')})}
  if(target){const t=hlog[key(hpick)]?.targets?.find(t=>t.id==target);return t&&(habits.includes(t.type)?askTarget(hpick,t):askMark(hpick,t.type,t))}
  if(note)return askNote(note)
+ if(madd)return addMeal(madd=='1'?null:madd)
  if(slot)askMeal(slot,on)}
+const dayName=d=>fmt(d,{weekday:'short',month:'short',day:'numeric'}),firstFree=k=>meals.find(m=>!hlog[k]?.plan?.[m])||meals[0]
+// Add meal: choose the day and the meal in the form
+function addMeal(k){
+ const sun=add(hpick,-hpick.getDay()),days=Array.from({length:7},(_,i)=>key(add(sun,i)));k??=key(hpick)
+ const slot=firstFree(k)
+ hask('Add a meal',[['on','Day',k,days.map(x=>[x,dayName(new Date(x+'T00:00'))]),'half'],['slot','Meal',slot,meals.map(m=>[m,m]),'half'],...dish(null,'What you plan to eat'),['rest','Use for the rest of this week too','1','type="checkbox"','ck']],v=>{
+  if(hlog[v.on]?.plan?.[v.slot])say(`${v.slot} is already planned that day. Select it in the week to change it.`)
+  return saveMeal(v.slot,v.on,v)},null,ideas[slot])
+ const pick=n=>$('hform').querySelector(`[name=${n}]`)
+ pick('on').onchange=e=>{pick('slot').value=firstFree(e.target.value);hideas(ideas[pick('slot').value])};pick('slot').onchange=e=>hideas(ideas[e.target.value])}
+async function saveMeal(slot,on,v){const d=new Date(on+'T00:00'),x=dishOf(v);for(let n=0;n<=(v.rest?6-d.getDay():0);n++)await hwrite(key(add(d,n)),o=>({plan:{...o.plan,[slot]:x}}))}
 function askMeal(slot,on){
- const d=new Date(on+'T00:00'),left=6-d.getDay(),was=hlog[on]?.plan?.[slot],put=x=>o=>({plan:{...o.plan,[slot]:x}})
- hask(`${fmt(d,{weekday:'long'})} ${slot.toLowerCase()}`,[...dish(was,'What you plan to eat'),...(left?[['rest','Use for the rest of this week too','1','type="checkbox"','ck']]:[])],async v=>{const x=dishOf(v);for(let n=0;n<=(v.rest?left:0);n++)await hwrite(key(add(d,n)),put(x))},was&&(()=>hwrite(on,put(null))),ideas[slot])}
+ const d=new Date(on+'T00:00'),left=6-d.getDay(),was=hlog[on]?.plan?.[slot]
+ hask(`${fmt(d,{weekday:'long'})} ${slot.toLowerCase()}`,[...dish(was,'What you plan to eat'),...(left?[['rest','Use for the rest of this week too','1','type="checkbox"','ck']]:[])],v=>saveMeal(slot,on,v),was&&(()=>hwrite(on,o=>({plan:{...o.plan,[slot]:null}}))),ideas[slot])}
 const askNote=k=>hask(`Note for ${fmt(new Date(k+'T00:00'),{month:'long',day:'numeric'})}`,[['text','Note',hlog[k]?.note,'maxlength="300" required']],v=>hwrite(k,()=>({note:v.text.trim()})),hlog[k]?.note&&(()=>hwrite(k,()=>({note:''}))))
 $('htadd').onchange=e=>{const v=e.target.value,k=key(hpick);e.target.value=''
  if(v=='workout')askWork(hpick);else if(v=='note')askNote(k);else if(v=='habit')askTarget(hpick);else if(meals.includes(v))askMeal(v,k);else if(v)askMark(hpick,v,hlog[k]?.targets?.find(t=>t.type==v))}
@@ -1410,6 +1427,7 @@ function weightChart(p,goal){
 <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${w?`<polygon points="0 100 ${pts} 100 100" fill="#1e6ef4" opacity=".14"/><polyline points="${pts}" fill="none" stroke="#1e6ef4" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`:''}</svg>${p.map(([t,v])=>`<i style="left:${x(t)}%;bottom:${y(v)}%" title="${md(t)}: ${esc(v)} lb"></i>`).join('')}<div class="ends" ${w?'':'style="justify-content:center"'}><span>${md(a)}</span>${w?`<span>${md(p.at(-1)[0])}</span>`:''}</div></div>`}
 // the meals to copy into a week: only slots that are still empty
 const copyWeek=sun=>Array.from({length:7},(_,i)=>add(sun,i)).flatMap(d=>{const from=hlog[key(add(d,-7))]?.plan||{},to=hlog[key(d)]?.plan||{},add0=Object.fromEntries(meals.filter(m=>from[m]&&!to[m]).map(m=>[m,from[m]]));return Object.keys(add0).length?[[key(d),add0]]:[]})
+const mealIcon={Breakfast:'M3 18h18M7 18a5 5 0 0110 0M12 5v4M4.5 10.500l2 2M19.500 10.500l-2 2',Lunch:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400',Dinner:'M20 14.500A8.500 8.500 0 019.500 4 8.500 8.500 0 1020 14.500z',Snacks:'M12 8c-2-1.800-7-1.300-7 4 0 4.500 3 8.500 5 8.500 1 0 1.300-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8.500 0-5.300-5-5.800-7-4zM12 8c0-2.500 1-4 3-5'}
 // balanced meals to plan: text, then kcal, protein, carbs and fat, all estimates for one full serving
 const ideas={Breakfast:[['Greek yogurt, granola, berries and almonds',460,25,55,16],['Scrambled eggs, whole-grain toast, avocado and fruit',480,22,45,24],['Oatmeal with milk, banana and peanut butter',480,18,65,16],['Tofu scramble with peppers, potatoes and toast',470,24,52,18]],
 Lunch:[['Chicken, rice, broccoli and avocado bowl',600,40,65,20],['Turkey and cheese sandwich, carrots with hummus, apple',610,36,72,20],['Lentil soup, whole-grain bread, salad with olive oil',600,26,78,20],['Tuna pasta with peas and tomatoes',590,38,72,17]],
