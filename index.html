@@ -42,6 +42,7 @@ section{background:var(--card);border-radius:32px;padding:28px;display:flex;flex
 .arrows{display:flex;gap:10px;flex:none}
 .arrows button{width:44px;height:44px;border:0;border-radius:50%;background:var(--fill);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s}
 .arrows button:hover{background:var(--fill2)}
+.arrows button:disabled{opacity:.5}#mload:disabled svg{animation:turn 1s linear infinite}@keyframes turn{to{rotate:1turn}}@media(prefers-reduced-motion:reduce){#mload:disabled svg{animation:none}}.later{display:block;width:100%;min-height:44px;padding:0 12px 10px!important;font-size:15px!important;font-weight:600!important;color:var(--link)!important}
 .arrows svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 a{color:inherit;text-decoration:none}
 .note,.hnote{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:var(--soft);font-size:15px;margin:-12px 0 20px}
@@ -297,6 +298,7 @@ a.row span{overflow-wrap:anywhere}a.row span:last-child{color:var(--soft)}a.row 
  <div class="cal" id="full"><section>
    <div class="bar"><h2 id="mname" aria-live="polite">Calendar</h2><div class="tools">
     <div class="seg" id="modes" role="group" aria-label="View"><button data-m="day">Day</button><button data-m="week">Week</button><button data-m="month">Month</button></div>
+    <div class="arrows"><button id="mload" aria-label="Refresh calendar" title="Refresh calendar"><svg viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 11-2.200-5.300L20 9.400M20 4.500v4.900h-4.900"/></svg></button></div>
     <button class="btn quiet" id="mtoday">Today</button>
     <div class="arrows"><button id="mprev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="mnext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <button class="btn" id="mnew">Create</button></div></div>
@@ -503,7 +505,7 @@ device.addEventListener('change',follow);new MutationObserver(follow).observe(ro
 // calendar
 const S='Google Calendar'
 const denied=['needs_reauth','server_not_connected','selection_required','not_in_manifest','blocked_by_policy','approval_required','consent_required','not_granted','capability_disabled','capability_removed','held_export','user_changed']
-let mcp=null,cals=[],soon=null,month=null,cur=day0(new Date()),turn=0,wrote=0,at=0,missed=[]
+let mcp=null,cals=[],soon=null,month=null,cur=day0(new Date()),turn=0,wrote=0,at=0,asked=0,missed=[]
 const why=e=>({needs_reauth:'Reconnect Google Calendar in Claude under Settings, Connectors.',server_not_connected:'Google Calendar is not connected. Add it in Claude under Settings, Connectors.',selection_required:'Choose which Google Calendar connection to use when Claude asks.',not_in_manifest:'Google Calendar is not allowed for this page.',consent_required:'Allow Google Calendar to show your events.',approval_required:'Allow Google Calendar to show your events.',blocked_by_policy:'Google Calendar is unavailable for this page.',rate_limited:'Google Calendar is busy. Wait a moment, then try again.',held_export:e?.message}[e?.code]||'Google Calendar did not respond.')
 const note=(t,btn)=>document.querySelectorAll('.note:not([id])').forEach(n=>{n.hidden=btn=='Refresh'&&n.parentNode.id=='p-home';n.innerHTML=`<span>${esc(t)}</span>${btn?`<button class="btn quiet">${btn}</button>`:''}`;const b=n.querySelector('button');if(b)b.onclick=()=>load(true)})
 const norm=(e,c)=>{
@@ -595,8 +597,10 @@ function drawMonth(){
    const more=days.map((_,i)=>l.some(x=>x.l>3&&x.a<=i&&x.a+x.n>i)),hide=x=>x.l>3||x.l==3&&more.slice(x.a,x.a+x.n).some(Boolean)
    return`<div class="wrow">${days.map((d,i)=>`<div class="cell ${d.getMonth()==cur.getMonth()?'':'out'} ${same(d,now)?'now':''}" data-new="${+d}" style="grid-column:${i+1}">${dayBtn(d)}</div>`).join('')}${l.filter(x=>!hide(x)).map(x=>chip(x,x.l+2)).join('')}${days.map((d,i)=>{const k=l.filter(x=>hide(x)&&x.a<=i&&x.a+x.n>i).length;return k?`<button class="chip more" data-day="${+d}" style="grid-area:5/${i+1}">${k} more</button>`:''}).join('')}</div>`}).join('')
   return}
+ // on a phone the day view opens on today, which can be over while tomorrow is full
+ const next=add(cur,1),ahead=mode=='day'&&same(cur,now)&&!shown.some(e=>!long(e)&&e.e>now&&e.s<next)?shown.filter(e=>!long(e)&&same(e.s,next)):[],later=ahead.length?`<button class="later" data-day="${+next}">Tomorrow: ${plural(ahead.length,'event')}, from ${clock(ahead[0].s)} ›</button>`:''
  const days=mode=='week'?range(7,wk0):[cur],was=$('grid').querySelector('.scroll')?.scrollTop
- $('grid').innerHTML=`<div class="top" style="--n:${days.length}"><div class="dhead">${days.map(d=>`<div class="${same(d,now)?'now':''}">${esc(fmt(d,{weekday:'short'}))}${dayBtn(d)}</div>`).join('')}</div><div class="allday">${lanes(shown.filter(long),days[0],days.length).map(x=>chip(x,x.l+1)).join('')}</div></div>
+ $('grid').innerHTML=`<div class="top" style="--n:${days.length}"><div class="dhead">${days.map(d=>`<div class="${same(d,now)?'now':''}">${esc(fmt(d,{weekday:'short'}))}${dayBtn(d)}</div>`).join('')}</div><div class="allday">${lanes(shown.filter(long),days[0],days.length).map(x=>chip(x,x.l+1)).join('')}</div></div>${later}
  <div class="scroll" tabindex="0" role="group" aria-label="Hours of the day"><div class="body" style="--n:${days.length}"><div class="gut" aria-hidden="true">${range(24,first).map((_,h)=>`<span>${esc(fmt(new Date(2026,0,1,h),{hour:'numeric'}))}</span>`).join('')}</div><div class="cols">${days.map(d=>`<div class="col" data-col="${+d}">${pack(shown,d).map(x=>`<button class="block ${x.z-x.a<40?'short':''} ${x.z-x.a<20?'tiny':''}" data-i="${shown.indexOf(x.e)}" data-t="${topic(x.e)}" style="top:${x.a*.8}px;height:${(x.z-x.a)*.8-1}px;left:${x.c/x.w*100}%;width:calc(${100/x.w}% - 3px)" title="${esc(x.e.t)}"><b>${esc(x.e.t)}</b><span>${esc(span(x.e))}</span></button>`).join('')}${same(d,now)?'<div id="nowl"></div>':''}</div>`).join('')}</div></div></div>`
  nowLine()
  // opens an hour before now, or before the first event of another day
@@ -608,13 +612,15 @@ async function loadMonth(refresh){
  const got=await fetchRange(first,add(first,42),refresh);if(me==turn){month=got;drawMonth()}}
 async function load(refresh){
  if(!mcp)return note('Open this page in Claude to see your calendar.')
- note('Loading your calendar…');at=Date.now();missed=[]
+ if(!soon)note('Loading your calendar…')
+ const mine=at=asked=Date.now();missed=[];$('mload').disabled=true
  try{
   cals=((await call('list_calendars',{},refresh)).payload?.calendars||[]).map(c=>({id:c.id,name:(c.summary||'Calendar').trim(),hol:/#holiday@/.test(c.id)}))
   const t=day0(new Date());soon=await fetchRange(add(t,-t.getDay()),add(t,31),refresh);drawBrief();await loadMonth(refresh);await loadSchool(refresh)
   note(`Calendar updated at ${clock(new Date(at))}${missed.length?'.'+` Could not load ${missed.join(', ')}.`:''}`,'Refresh')
  }catch(e){if(denied.includes(e?.code)){soon=month=sfeed=null;drawBrief();drawMonth();drawSchool()}
   note(why(e)+(soon?' Showing the last events loaded.':''),'Try again')}
+ if(asked==mine)$('mload').disabled=false
  calTried=true;maybeBrief()}
 const go=d=>{const old=+grid0();cur=day0(d);if(+grid0()==old&&month)return drawMonth()
  month=null;if(!mcp||!cals.length)return drawMonth();loadMonth().catch(e=>note(why(e),'Try again'))}
@@ -633,6 +639,7 @@ $('grid').onclick=e=>{const t=e.target.closest('[data-i],[data-day],[data-new],[
  editEvent({s:at(half),e:at(half+2)})}
 const fresh=()=>{const n=new Date(),d=same(cur,n)?n:cur,h=same(cur,n)?n.getHours()+1:9,at=x=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),x);editEvent({s:at(h),e:at(h+1)})}
 $('mnew').onclick=fresh
+$('mload').onclick=()=>load(true)
 addEventListener('keydown',e=>{if(spot!='home'||$('ev').open||e.metaKey||e.ctrlKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
  const f={d:()=>setMode('day'),w:()=>setMode('week'),m:()=>setMode('month'),t:()=>go(new Date()),j:()=>step(1),k:()=>step(-1),c:fresh}[e.key];if(f){e.preventDefault();f()}})
 
@@ -1747,9 +1754,11 @@ const tick=()=>{const n=new Date(),h=n.getHours()
  $('day').textContent=fmt(n,{weekday:'long',month:'long',day:'numeric'});$('now').textContent=clock(n);nowLine()
  if(!same(n,today)){if(same(gsel,today))gsel=day0(n);if(same(hsel,today))hsel=day0(n);if(same(cur,today)){cur=day0(n);month=null}today=day0(n);btried=false;drawHome();drawMonth();drawGoals();drawFinance();drawSchool();drawWork();drawLog();if(mcp)load()}}
 tick();setInterval(tick,1000);drawBrief();drawMonth();note('Connecting to your calendar…')
-setInterval(()=>{if(mcp&&!document.hidden)load()},600000)
-addEventListener('visibilitychange',()=>{if(mcp&&!document.hidden&&Date.now()-at>300000)load()})
-Promise.resolve(window.claude?.use?.('mcp')).catch(()=>null).then(m=>{mcp=m||null;load();openHealth();openWork();if(mcp)openBank();else if(spot=='finance')bsay('Open this page in Claude, signed in, to see your accounts.')})
+// Events also change outside this page, so it skips the saved copy when it opens, every five minutes, and each time Home is looked at again
+const again=ms=>{if(mcp&&!document.hidden&&Date.now()-asked>ms)load(true)}
+setInterval(()=>again(6e4),300000)
+addEventListener('visibilitychange',()=>again(3e4));addEventListener('focus',()=>again(3e4));addEventListener('spot',()=>{if(spot=='home')again(3e4)})
+Promise.resolve(window.claude?.use?.('mcp')).catch(()=>null).then(m=>{mcp=m||null;load(true);openHealth();openWork();if(mcp)openBank();else if(spot=='finance')bsay('Open this page in Claude, signed in, to see your accounts.')})
 }
 </script>
 </body></html>
