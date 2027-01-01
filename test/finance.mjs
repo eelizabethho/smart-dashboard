@@ -11,7 +11,7 @@ b=budget(plan,[...items,{kind:'save',amount:60000,date:'2026-02-11'}],now)
 assert.equal(b.left,69950) // saving more than planned lowers what is left
 b=budget(plan,[...items,{kind:'spend',amount:200000,date:'2026-02-28'}],new Date(2026,1,28))
 assert.equal(b.left,-100050);assert.equal(b.daily,0);assert.equal(b.days,1)
-const page=readFileSync(new URL('../index.html',import.meta.url),'utf8'),{recurring,bankItems,readBank,payee,asBills,repeats,runway,spare,mark,sorted}=new Function(page.match(/function readBank[\s\S]*?\n(?=const asDay)/)[0]+'return{recurring,bankItems,readBank,payee,asBills,repeats,runway,spare,mark,sorted}')()
+const page=readFileSync(new URL('../index.html',import.meta.url),'utf8'),{recurring,bankItems,readBank,payee,asBills,repeats,runway,spare,fit,mark,sorted}=new Function(page.match(/function readBank[\s\S]*?\n(?=const asDay)/)[0]+'return{recurring,bankItems,readBank,payee,asBills,repeats,runway,spare,fit,mark,sorted}')()
 const out=(name,cat,amount,...dates)=>dates.map(date=>({name,cat,amount,date,kind:'out'}))
 const moves=[...out('Music','Subscriptions',1000,'2025-12-05','2026-01-05','2026-02-05'),...out('Rent','Rent',90000,'2025-11-28','2025-12-28','2026-01-28'),...out('Cafe','Food',500,'2026-02-01','2026-02-03','2026-02-10'),{name:'To savings',cat:'Transfer',kind:'move',amount:20000,date:'2026-02-02'},{name:'Pay',cat:'Income',kind:'in',amount:150000,date:'2026-02-01'}]
 assert.deepEqual(recurring(moves,now).map(x=>[x.name,x.next,x.bill]),[['Music','2026-03-05',false],['Rent','2026-02-28',true]])
@@ -65,4 +65,5 @@ for(const pay of[[],repeats(d(2,15),80000,d(4,31)),repeats(d(1,20),5000,d(4,31))
  assert.deepEqual(to(l,[{tx:'1',key:'x',to:'me'},{tx:'4',key:'x',to:'gone'}]),['me','subs','bills',''])
  assert.deepEqual(to(l,[{tx:'pending-4',key:mark(l[3]),to:'me'}]),['f','subs','bills','me']) // posted under a new id
  assert.deepEqual(to([...l,mv('6','Gift Shop',700)],[{tx:'4',key:mark(l[3]),to:'me'}]),['f','subs','bills','me',''])}
+assert.deepEqual(fit([{amount:5000},{amount:2000},{amount:0}],3600).map(x=>x.amount),[2500,1000,0]);assert.deepEqual(fit([{amount:5000}],-900).map(x=>x.amount),[0])
 console.log('ok')

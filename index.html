@@ -821,6 +821,8 @@ function spare(free,secs,by,end,now,fresh){
  const more=same?0:(end.getFullYear()-now.getFullYear())*12+end.getMonth()-now.getMonth()-1+end.getDate()/size(end)
  const rest=fresh?all*part:secs.reduce((n,x)=>n+Math.max(0,x.amount-(by[x.id]||0)),0)
  return(free-rest-all*more)/(more+part)}
+// the same split, lowered to whole $5 steps that fit
+const fit=(secs,base)=>{const all=secs.reduce((n,x)=>n+x.amount,0);return secs.map(x=>({...x,amount:all>0?Math.min(x.amount,Math.floor(Math.max(0,base)*x.amount/all/500)*500):0}))}
 // a charge keeps the section picked for it. Its id changes when it stops being pending, so the same shop and amount that month is the fallback
 const mark=x=>{let h=7;for(const c of words(x.name).join(' ')+x.amount+x.date.slice(0,7))h=Math.imul(h,31)+c.codePointAt(0)|0;return(h>>>0).toString(36)}
 // only the obvious ones are guessed: known subscriptions, known bills, and food
@@ -852,7 +854,7 @@ function stretch(p,real,now){
  for(const x of seen.filter(x=>!x.maybe||typed.some(y=>y.kind=='sub'&&payee(y,x))))put(x.name,asDay(x.next),x.amount)
  for(const x of typed)if(/^(bill|sub|year)$/.test(x.kind)&&(x.kind=='year'||!seen.some(y=>payee(x,y)&&(!y.maybe||x.kind=='sub'))))put(x.name,x.day||x.from||x.date?nextOf(x,now):first,x.amount,x.kind=='year')
  const pay=p.pay&&p.payFrom?repeats(asDay(p.payFrom),p.pay,end).filter(x=>x.date>today):[]
- return{cash,card,end,bills:sum(out,x=>x.amount),pay:sum(pay,x=>x.amount),...(cash!==null&&card!==null&&end>=today?runway(cash-card,out,pay,end,now):{})}}
+ return{cash,card,end,guess:(p.guess||[]).filter(k=>k=='cash'?!bank:owed.includes(null)||!cards.length&&!loose.length),bills:sum(out,x=>x.amount),pay:sum(pay,x=>x.amount),...(cash!==null&&card!==null&&end>=today?runway(cash-card,out,pay,end,now):{})}}
 function drawFinance(){
  const now=new Date(),stash=(fitems||[]).reduce((n,x)=>n+(x.kind=='have'&&x.save?x.amount:0),0),p={income:0,save:0,start:0,goal:0,...fplan},real=bank&&bankItems(bank,fitems||[],now)
  if(bank)p.start=bank.accounts.some(x=>x.type=='savings')?bank.accounts.reduce((n,x)=>n+(x.type=='savings'?x.amount:0),0):p.start+(fitems||[]).reduce((n,x)=>n+(x.kind=='save'?x.amount:0),0)
@@ -960,7 +962,8 @@ function drawBudget({b,real,live,sure,recd,stash,now}){
  if(!fitems)return
  const pct=S?Math.min(100,100*used/S):0;$('fpie').innerHTML=`<circle cx="100" cy="100" r="86" stroke="var(--ghost)"/>${pct>.5?`<circle cx="100" cy="100" r="86" pathLength="100" stroke="var(--${left<0?'red':'blue'})" stroke-dasharray="${pct} 100"/>`:''}`
  $('fleft').textContent=money(Math.abs(left));$('fleft-s').textContent=`${left<0?'over':'left'} of ${money(S)}`
- $('fsum').innerHTML=roomSay(room(fplan,secs,!on||fplan.since==k))+basis(fplan)
+ const fresh=!on||fplan.since==k,v=room(fplan,secs,fresh),low=v<=-100?fit(secs,room(fplan,[],fresh)):[]
+ $('fsum').innerHTML=roomSay(v)+(total(low)?`<p>These would fit: ${low.map(x=>`${esc(x.name)} ${money(x.amount)}`).join(', ')}</p><button type="button" class="btn" style="justify-self:start" data-fit>Review lower amounts</button>`:low.length?'<p>Nothing is left for sections after your card, bills and subscriptions. Cancelling a subscription or adding pay would change this</p>':'')+basis(fplan)
  const line=(n,v,a,say)=>`<p><span>${esc(n)}</span><span>${say}</span></p><div class="track" aria-hidden="true"><i style="width:${a?Math.min(100,100*v/a):v?100:0}%${v>a?';background:var(--red)':''}"></i></div>`
  const fix=(n,id,a)=>a?`<div>${line(n,Math.min(by[id]||0,a),a,`${money(a)} <small>fixed, ${money(by[id]||0)} paid</small>`)}</div>`:''
  $('frows').innerHTML=fix('Subscriptions','subs',subsum)+fix('Other bills','bills',billsum)+secs.map(x=>{const v=by[x.id]||0,l=x.amount-v;return`<button data-sec="${esc(x.id)}">${line(x.name,v,x.amount,l<0?`<span style="color:var(--red)">${money(-l)} over</span> <small>of ${money(x.amount)}</small>`:`${money(l)} left <small>of ${money(x.amount)}</small>`)}</button>`}).join('')
@@ -972,7 +975,8 @@ const chips=(x,i,more)=>`<div class="chips">${[...secsOf(),...(more?[{id:'subs',
 const roomSay=v=>v===null?'<b>Card bill or money missing</b><p>Select “What this is based on” and add it to check that you can afford this</p>':Math.abs(v)<100?'<b>Everything is assigned</b>':v>0?`<b>${money(whole(v))} a month not assigned</b><p>Leave it as a cushion, or add it to a section</p>`:`<b style="color:var(--red)">${money(-whole(v))} a month too much</b><p>Your sections add up to more than you can afford. Lower one or more</p>`
 function basis(p){
  const r=p.mode=='month'?null:stretch(p,fctx.real,fctx.now),owe=total((fitems||[]).filter(x=>x.kind=='owe')),keep=[fctx.stash&&`${money(fctx.stash)} saved outside your bank`,owe&&`${money(owe)} you owe`].filter(Boolean).join(' and ')
- return`<p>${r?r.end<day0(fctx.now)?'The date your money should last to has passed. Choose a new one':r.card===null||r.cash===null?'':`Your ${money(r.card)} card balance, your subscriptions and your bills come out first`:'Your savings, subscriptions and bills come out of your pay first'}</p>${keep?`<p>Not counted: ${keep}</p>`:''}<button type="button" class="btn quiet" style="justify-self:start;margin-top:6px" data-plan="mode">What this is based on</button>`}
+ const est=r?r.guess.map(x=>x=='card'?`Your ${money(r.card)} card bill`:`Your ${money(r.cash)} in the bank`):[]
+ return`${est.length?`<p style="color:var(--ink);background:var(--hover);border-radius:12px;padding:10px 14px"><b style="font-size:15px">Estimate</b><br>${est.join(' and ')} ${est.length>1?'are guesses':'is a guess'}. Replace ${est.length>1?'them':'it'} with the real ${est.length>1?'amounts':'amount'}</p><button type="button" class="btn" style="justify-self:start" data-plan="${r.guess[0]}">Enter the real ${est.length>1?'amounts':'amount'}</button>`:''}<p>${r?r.end<day0(fctx.now)?'The date your money should last to has passed. Choose a new one':r.card===null||r.cash===null?'':`Your ${money(r.card)} card balance, your subscriptions and your bills come out first`:'Your savings, subscriptions and bills come out of your pay first'}</p>${keep?`<p>Not counted: ${keep}</p>`:''}<button type="button" class="btn quiet" style="justify-self:start;margin-top:6px" data-plan="mode">What this is based on</button>`}
 function drawSec(id){
  const x=secsOf().find(y=>y.id==id);if(!x)return $('fsec').close()
  const l=fctx.mine.filter(y=>y.to==id),v=total(l);$('fsec').dataset.id=id;$('fc-t').textContent=x.name;$('fc-s').textContent=v>x.amount?`${money(v-x.amount)} over your ${money(x.amount)} for the month`:`${money(x.amount-v)} left of ${money(x.amount)} this month`
@@ -1034,13 +1038,14 @@ $('p-finance').onclick=e=>{const b=e.target.closest('button');if(!b)return
  else if('hand' in b.dataset)fopen('spend',null,$('fsec').dataset.id)
  else if(b.dataset.charge)seeCharge(fsorted.find(x=>x.id==b.dataset.charge))
  else if(b.dataset.put){const x=b.dataset.put=='seen'?$('fs-to').charge:floosel[b.dataset.put];b.parentNode.querySelectorAll('button').forEach(y=>y.disabled=true);place(x,b.dataset.to).then(()=>b.dataset.put=='seen'&&$('fseen').close()).catch(()=>{b.parentNode.querySelectorAll('button').forEach(y=>y.disabled=false);fsay('That did not save. Please try again.')})}
+ else if('fit' in b.dataset){const k=mkey(fctx.now);draft=fit(secsOf(),room(fplan,[],fplan.from>k||fplan.since==k)).map(x=>({...x,own:true}));fediting=true;$('fs-rows').textContent='';drawFinance()}
  else if('secadd' in b.dataset){draft.push({id:'s'+Date.now().toString(36),name:'',amount:0,own:true});drawStart();$('fs-rows').lastElementChild.firstElementChild.focus()}
  else if(b.dataset.rm){draft.splice(b.dataset.rm,1);$('fs-rows').textContent='';drawStart()}
  else if('secno' in b.dataset){fediting=false;draft=null;drawFinance()}
  else if('card' in b.dataset){fopen('card');$('fi-name').value=b.dataset.card}else if('ask' in b.dataset)askBank();else if('again' in b.dataset)loadBank(true);else if(b.dataset.seen)openSeen(fseen[b.dataset.seen]);else if(b.dataset.id){const x=fitems.find(i=>i.id==b.dataset.id);if(x.kind=='hide'){b.disabled=true;fdb.doc('finance/'+x.id).delete().catch(()=>{b.disabled=false;fsay('That did not save. Please try again.')})}else fopen(x.kind=='maybe'?'sub':x.kind,x)}else if('no' in b.dataset)b.closest('dialog').close()}
 $('fall').onclick=()=>{fmore=true;drawFinance()}
 const formPlan=()=>{
- const v=k=>$('fp-'+k).value,n=k=>cents(v(k)),maybe=k=>v(k)===''?null:n(k),base={...fplan,mode:v('mode'),start:n('start'),goal:n('goal')};delete base.id
+ const v=k=>$('fp-'+k).value,n=k=>cents(v(k)),maybe=k=>v(k)===''?null:n(k),base={...fplan,mode:v('mode'),start:n('start'),goal:n('goal')};delete base.id;if(base.guess)base.guess=base.guess.filter(k=>$('fp-'+k+'l').hidden)
  return base.mode=='month'?{...base,income:n('income'),save:n('save')}:{...base,until:v('until'),card:maybe('card'),useSavings:$('fp-use').checked,pay:n('pay'),payFrom:v('payfrom')||null,...(bank?{}:{cash:maybe('cash'),...(fplan&&maybe('cash')===(fplan.cash??null)?{}:{cashAt:Date.now()})})}}
 function planForm(){
  const mode=$('fp-mode').value;$('fplan').querySelectorAll('[data-mode]').forEach(x=>x.hidden=x.dataset.mode!=mode)
