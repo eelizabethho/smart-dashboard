@@ -11,7 +11,7 @@ b=budget(plan,[...items,{kind:'save',amount:60000,date:'2026-02-11'}],now)
 assert.equal(b.left,69950) // saving more than planned lowers what is left
 b=budget(plan,[...items,{kind:'spend',amount:200000,date:'2026-02-28'}],new Date(2026,1,28))
 assert.equal(b.left,-100050);assert.equal(b.daily,0);assert.equal(b.days,1)
-const page=readFileSync(new URL('../index.html',import.meta.url),'utf8'),{recurring,bankItems,readBank,payee,asBills,repeats,runway}=new Function(page.match(/function readBank[\s\S]*?\n(?=const asDay)/)[0]+'return{recurring,bankItems,readBank,payee,asBills,repeats,runway}')()
+const page=readFileSync(new URL('../index.html',import.meta.url),'utf8'),{recurring,bankItems,readBank,payee,asBills,repeats,runway,spare,mark,sorted}=new Function(page.match(/function readBank[\s\S]*?\n(?=const asDay)/)[0]+'return{recurring,bankItems,readBank,payee,asBills,repeats,runway,spare,mark,sorted}')()
 const out=(name,cat,amount,...dates)=>dates.map(date=>({name,cat,amount,date,kind:'out'}))
 const moves=[...out('Music','Subscriptions',1000,'2025-12-05','2026-01-05','2026-02-05'),...out('Rent','Rent',90000,'2025-11-28','2025-12-28','2026-01-28'),...out('Cafe','Food',500,'2026-02-01','2026-02-03','2026-02-10'),{name:'To savings',cat:'Transfer',kind:'move',amount:20000,date:'2026-02-02'},{name:'Pay',cat:'Income',kind:'in',amount:150000,date:'2026-02-01'}]
 assert.deepEqual(recurring(moves,now).map(x=>[x.name,x.next,x.bill]),[['Music','2026-03-05',false],['Rent','2026-02-28',true]])
@@ -53,4 +53,16 @@ let way=runway(70000,[],[],d(1,28),from);assert.equal(way.weeks,4);assert.equal(
 way=runway(70000,repeats(d(1,10),10000,d(1,28)),[],d(1,28),from);assert.equal(way.week,15000)
 assert.equal(runway(5000,repeats(d(1,10),10000,d(1,28)),[],d(1,28),from).short,5000)
 for(const pay of[[],repeats(d(2,15),80000,d(4,31)),repeats(d(1,20),5000,d(4,31))]){const out=[...repeats(d(1,24),1500,d(4,31)),...repeats(d(1,3),12000,d(4,31)),{date:d(1,7),amount:4900}],w=runway(180000,out,pay,d(4,31),from).week;assert.ok(lasts(w,180000,out,pay,d(4,31)));assert.ok(!lasts(w+200,180000,out,pay,d(4,31)))}
+// sections: what is free, spread over the months, is exactly what can be promised
+{const end=d(4,31),now=d(1,1),near=(a,b)=>assert.ok(Math.abs(a-b)<1,`${a} ${b}`),sec=n=>[{id:'a',amount:n}]
+ near(spare(40000,[],{},end,now,true),10000);near(spare(40000,sec(10000),{},end,now),0);near(spare(40000,sec(12000),{},end,now),-2000)
+ near(spare(35000,sec(10000),{a:5000},end,now),0) // what was spent already left the bank, so it is not set aside twice
+ near(spare(28000,sec(10000),{a:12000},end,now),-500);near(spare(10000,sec(10000),{},d(1,28),now),0)
+ assert.ok(Number.isFinite(spare(100,sec(50),{},now,now)))}
+{const secs=[{id:'f',name:'Food',amount:1},{id:'me',name:'Me',amount:1}],mv=(id,name,amount,cat='General merchandise',kind='out')=>({id,name,amount,cat,kind,date:'2026-02-03'}),to=(m,tags=[])=>sorted(m,tags,secs,[{kind:'sub',name:'Tune Stream',amount:1000}],[{kind:'bill',name:'Sample Rent'}]).map(x=>x.to)
+ const l=[mv('1','Green Grocer',500,'Food and drink'),mv('2','Tune Stream',1000),mv('3','Sample Rent Apartments',9),mv('4','Gift Shop',700),mv('5','Card payment',900,'Loan payments','move')]
+ assert.deepEqual(to(l),['f','subs','bills',''])
+ assert.deepEqual(to(l,[{tx:'1',key:'x',to:'me'},{tx:'4',key:'x',to:'gone'}]),['me','subs','bills',''])
+ assert.deepEqual(to(l,[{tx:'pending-4',key:mark(l[3]),to:'me'}]),['f','subs','bills','me']) // posted under a new id
+ assert.deepEqual(to([...l,mv('6','Gift Shop',700)],[{tx:'4',key:mark(l[3]),to:'me'}]),['f','subs','bills','me',''])}
 console.log('ok')
